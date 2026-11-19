@@ -775,7 +775,14 @@ export function FounderSlide({ vertical = false }) {
     { num: "50+",       label: "Heritage\nStories" },
     { num: "Countless", label: "Objects\nPreserved" },
   ];
-  const cell = (i) => ["pb-3 pr-3 border-r border-b","pb-3 pl-3 border-b","pt-3 pr-3 border-r","pt-3 pl-3"][i];
+
+  // mobile stats cross
+  const cell = (i) => [
+    "pb-3 pr-3 border-r border-b",
+    "pb-3 pl-3 border-b",
+    "pt-3 pr-3 border-r",
+    "pt-3 pl-3",
+  ][i];
 
   // desktop stats cross — paddings scale with the stage
   const dCell = [
@@ -799,28 +806,40 @@ export function FounderSlide({ vertical = false }) {
           For over two decades, <strong>Narendra Singh Bijoliya</strong> has followed a simple belief:
         </p>
         <p className={`${body} mt-2 font-bold`}>
-          "The finest things are made to last if someone cares enough to preserve them."
+          “The finest things are made to last if someone cares enough to preserve them.”
         </p>
 
         <div className="mt-4"><CTA>Meet the Founder</CTA></div>
 
-        <div className="mt-4 grid grid-cols-2 w-[70%]">
-          {stats.map((s, i) => (
-            <div key={s.num} className={`${cell(i)} border-[#2b2b2b]/30`}>
-              <p className={`${T} text-[18px] font-bold leading-none ${ORANGE}`}>{s.num}</p>
-              <p className={`${eyebrow} mt-1 whitespace-pre-line`}>{s.label}</p>
-            </div>
-          ))}
+        {/* stats (left) + quote (right) */}
+        <div className="mt-5 flex items-center gap-4">
+          <div className="grid w-[58%] shrink-0 grid-cols-2">
+            {stats.map((s, i) => (
+              <div key={s.num} className={`${cell(i)} border-[#2b2b2b]/30`}>
+                <p className={`${T} text-[18px] font-bold leading-none ${ORANGE}`}>{s.num}</p>
+                <p className={`${eyebrow} mt-1 whitespace-pre-line`}>{s.label}</p>
+              </div>
+            ))}
+          </div>
+          <p className={`${T} text-[11px] font-bold leading-[1.7] ${MAROON}`}>
+            “The finest things were<br />made to last<br />if someone cares enough<br />to keep them.”
+          </p>
         </div>
 
-        <div className="relative flex-1 mt-4 min-h-[160px]">
-          <img src="/images/founder-right.png" alt="Founder"
-            className="absolute bottom-0 right-0 w-[55%] object-contain" />
-          <div className="absolute bottom-[40%] left-0 max-w-[45%]">
-            <p className={`${T} text-[11px] font-bold leading-[1.6] ${MAROON}`}>
-              "The finest things were made to last if someone cares enough to keep them."
+        {/* founders image + names */}
+        <div className="relative mt-auto flex flex-col items-center pt-4">
+          <img
+            src="/images/founder-right.png"
+            alt="Founders"
+            className="h-auto w-[92%] object-contain"
+          />
+          <div className="mt-1 grid w-[92%] grid-cols-2">
+            <p className={`${cursive} text-center text-[12px] leading-[1.5] ${ORANGE}`}>
+              Vikramaditya Singh<br />Bijoliya
             </p>
-            <p className={`${cursive} text-[11px] ${ORANGE} mt-1`}>Vikramaditya Singh Bijoliya</p>
+            <p className={`${cursive} text-center text-[12px] leading-[1.5] ${ORANGE}`}>
+              Vikramaditya Singh<br />Bijoliya
+            </p>
           </div>
         </div>
       </div>
@@ -830,19 +849,24 @@ export function FounderSlide({ vertical = false }) {
         <Px speed={0} className={`absolute ${BLEED_L} bottom-[calc(var(--u)*6.2)] w-[15.5%]`}>
           <img src="/images/founder-left.png" alt="" className="h-auto w-full object-contain translate-x-[-23.5%]" />
         </Px>
+
         <Px speed={5} className="absolute left-[18.4%] top-[calc(var(--u)*1.8)] z-10">
           <p className={eyebrow}>The Story Behind the Treasure</p>
         </Px>
+
         <Px speed={5} className="absolute left-[18.4%] top-[calc(var(--u)*4.5)] z-10">
           <h2 className={`${h2} ${MAROON}`}>A Lifetime<br /><span className={ORANGE}>Of Collecting Stories</span></h2>
         </Px>
+
         <Px speed={6} className="absolute left-[18.4%] top-[calc(var(--u)*15.2)] z-10 w-[36%]">
-          <p className={body}>For over two decades, <strong>Narendra Singh Bijoliya</strong> has followed a simple belief:</p>
-          <p className={`${body} mt-[calc(var(--u)*1.6)] font-bold`}>"The finest things are made to last if someone cares enough to preserve them."</p>
+          <p className={body}>For over two decades, <strong>Vikramaditya Singh Bijoliya</strong> has followed a simple belief:</p>
+          <p className={`${body} mt-[calc(var(--u)*1.6)] font-bold`}>“The finest things are made to last if someone cares enough to preserve them.”</p>
         </Px>
+
         <Px speed={6} className="absolute left-[18.4%] top-[calc(var(--u)*22.7)] z-10">
           <CTA>Meet the Founder</CTA>
         </Px>
+
         <Px speed={7} className="absolute left-[18.4%] top-[calc(var(--u)*26.5)] z-10 w-[21%]">
           <div className="grid grid-cols-[40%_60%]">
             {stats.map((s, i) => (
@@ -853,15 +877,32 @@ export function FounderSlide({ vertical = false }) {
             ))}
           </div>
         </Px>
-        <Px speed={10} className="absolute left-[46%] top-[calc(var(--u)*29)] z-10">
+
+        {/* Middle quote — right of stats, left aligned, no name */}
+        <Px speed={10} className="absolute left-[42.2%] top-[calc(var(--u)*25.3)] z-10">
           <p className={`${T} text-[clamp(11px,calc(var(--u)*1.2),18px)] font-bold leading-[1.7] ${MAROON}`}>
-            "The finest things were made to last<br />if someone cares enough to keep them."
+            “The finest things were<br />made to last<br />if someone cares enough<br />to keep them.”
           </p>
-          <p className={`${cursive} mt-[calc(var(--u)*0.6)] pl-[calc(var(--u)*1.6)] text-[clamp(12px,calc(var(--u)*1.5),22px)] ${ORANGE}`}>Vikramaditya Singh Bijoliya</p>
         </Px>
-        <Px speed={0} className="absolute bottom-[calc(var(--u)*8.5)] right-[5.5%] w-[27.5%]">
-          <img src="/images/founder-right.png" alt="Founder" className="h-auto w-full object-contain" />
+
+        {/* Founders image */}
+        <Px speed={0} className="absolute bottom-[calc(var(--u)*8.2)] right-[2%] w-[40%]">
+          <img src="/images/founder-right.png" alt="Founders" className="h-auto w-full object-contain" />
         </Px>
+
+        {/* Name under the man */}
+        <Px speed={11} className="absolute left-[72.4%] top-[calc(var(--u)*36.8)] z-10 -translate-x-1/2 text-center">
+          <p className={`${cursive} whitespace-nowrap leading-[1.5] text-[clamp(12px,calc(var(--u)*1.5),22px)] ${ORANGE}`}>
+            Vikramaditya Singh<br />Bijoliya
+          </p>
+        </Px>
+
+        {/* Name under the woman */}
+        {/* <Px speed={11} className="absolute left-[87.5%] top-[calc(var(--u)*36.8)] z-10 -translate-x-1/2 text-center">
+          <p className={`${cursive} whitespace-nowrap leading-[1.5] text-[clamp(12px,calc(var(--u)*1.5),22px)] ${ORANGE}`}>
+            Vikramaditya Singh<br />Bijoliya
+          </p>
+        </Px> */}
       </Stage>
 
       <SlideNav active={3} hidden={vertical} />
