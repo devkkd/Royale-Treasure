@@ -727,9 +727,9 @@ export function StorySlide({ vertical = false }) {
 
       {/* ── DESKTOP ── */}
       <Stage>
-        <Px speed={0} className={`absolute ${BLEED_L} bottom-[calc(var(--u)*8)] w-[15.3%] overflow-hidden`}>
+        {/* <Px speed={0} className={`absolute ${BLEED_L} bottom-[calc(var(--u)*8)] w-[15.3%] overflow-hidden`}>
           <img src="/images/story-left.png" alt="" className="h-auto w-full object-contain translate-x-[-33.5%]" />
-        </Px>
+        </Px> */}
         <Px speed={5} className="absolute left-[17.8%] top-[calc(var(--u)*1.8)] z-10">
           <p className={eyebrow}>The Beginning</p>
         </Px>
