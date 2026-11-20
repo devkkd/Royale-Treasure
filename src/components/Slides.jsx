@@ -803,7 +803,7 @@ export function FounderSlide({ vertical = false }) {
         </h2>
 
         <p className={`${body} mt-4`}>
-          For over two decades, <strong>Narendra Singh Bijoliya</strong> has followed a simple belief:
+          For over two decades, <strong>Vikramaditya Singh Bijoliya</strong> has followed a simple belief:
         </p>
         <p className={`${body} mt-2 font-bold`}>
           “The finest things are made to last if someone cares enough to preserve them.”
