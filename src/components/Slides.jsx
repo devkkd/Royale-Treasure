@@ -675,7 +675,7 @@ export function HeroSlide({ vertical = false }) {
         <Px speed={4} className="absolute left-[18.5%] top-[calc(var(--u)*16)] z-10">
           <p className={`${cursive} text-[clamp(14px,calc(var(--u)*1.55),22px)]`}>Objects hold the stories<br />we forgot.</p>
         </Px>
-        <Px speed={0} className={`absolute ${BLEED_R} bottom-[calc(var(--u)*7.5)] w-[56%]`}>
+        <Px speed={0} className={`absolute ${BLEED_R} bottom-[calc(var(--u)*4.5)] w-[56%]`}>
           <img src="/images/hero-right.png" alt="Heritage palace" className="h-auto w-full object-contain" />
         </Px>
         <Px speed={3} className="absolute bottom-[calc(var(--u)*1.7)] left-[44.8%] z-10">
@@ -838,7 +838,7 @@ export function FounderSlide({ vertical = false }) {
               Vikramaditya Singh<br />Bijoliya
             </p>
             <p className={`${cursive} text-center text-[12px] leading-[1.5] ${ORANGE}`}>
-              Vikramaditya Singh<br />Bijoliya
+              Padmini Kumari
             </p>
           </div>
         </div>
@@ -891,18 +891,18 @@ export function FounderSlide({ vertical = false }) {
         </Px>
 
         {/* Name under the man */}
-        <Px speed={11} className="absolute left-[72.4%] top-[calc(var(--u)*36.8)] z-10 -translate-x-1/2 text-center">
+        <Px speed={11} className="absolute left-[70.4%] top-[calc(var(--u)*36.8)] z-10 -translate-x-1/2 text-center">
           <p className={`${cursive} whitespace-nowrap leading-[1.5] text-[clamp(12px,calc(var(--u)*1.5),22px)] ${ORANGE}`}>
             Vikramaditya Singh<br />Bijoliya
           </p>
         </Px>
 
         {/* Name under the woman */}
-        {/* <Px speed={11} className="absolute left-[87.5%] top-[calc(var(--u)*36.8)] z-10 -translate-x-1/2 text-center">
+        <Px speed={11} className="absolute left-[89.5%] top-[calc(var(--u)*36.8)] z-10 -translate-x-1/2 text-center">
           <p className={`${cursive} whitespace-nowrap leading-[1.5] text-[clamp(12px,calc(var(--u)*1.5),22px)] ${ORANGE}`}>
-            Vikramaditya Singh<br />Bijoliya
+           Padmini Kumari
           </p>
-        </Px> */}
+        </Px>
       </Stage>
 
       <SlideNav active={3} hidden={vertical} />
