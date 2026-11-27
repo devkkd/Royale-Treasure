@@ -26,7 +26,7 @@ export default function Home() {
       <ThreeDoors/>
       <Philosophy/>
       <Testimonials/>
-      <InstagramFeed/>
+      {/* <InstagramFeed/> */}
     </main>
   );
 }
