@@ -827,19 +827,19 @@ export function FounderSlide({ vertical = false }) {
         </div>
 
         {/* founders image + names */}
-        <div className="relative mt-auto flex flex-col items-center pt-4">
+        <div className="relative mt-auto flex ml-4  pt-4">
           <img
             src="/images/founder-right.png"
             alt="Founders"
-            className="h-auto w-[92%] object-contain"
+            className="h-auto w-[42%]  object-contain"
           />
-          <div className="mt-1 grid w-[92%] grid-cols-2">
+          <div className=" flex w-[42%] ml-6 text-center items-center ">
             <p className={`${cursive} text-center text-[12px] leading-[1.5] ${ORANGE}`}>
               Vikramaditya Singh<br />Bijoliya
             </p>
-            <p className={`${cursive} text-center text-[12px] leading-[1.5] ${ORANGE}`}>
+            {/* <p className={`${cursive} text-center text-[12px] leading-[1.5] ${ORANGE}`}>
               Padmini Kumari
-            </p>
+            </p> */}
           </div>
         </div>
       </div>
@@ -886,23 +886,23 @@ export function FounderSlide({ vertical = false }) {
         </Px>
 
         {/* Founders image */}
-        <Px speed={0} className="absolute bottom-[calc(var(--u)*8.2)] right-[2%] w-[40%]">
+        <Px speed={0} className="absolute bottom-[calc(var(--u)*4.2)] right-[2%] w-[25%]">
           <img src="/images/founder-right.png" alt="Founders" className="h-auto w-full object-contain" />
         </Px>
 
         {/* Name under the man */}
-        <Px speed={11} className="absolute left-[70.4%] top-[calc(var(--u)*36.8)] z-10 -translate-x-1/2 text-center">
+        <Px speed={11} className="absolute left-[87.4%] top-[calc(var(--u)*37.8)] z-10 -translate-x-1/2 text-center">
           <p className={`${cursive} whitespace-nowrap leading-[1.5] text-[clamp(12px,calc(var(--u)*1.5),22px)] ${ORANGE}`}>
             Vikramaditya Singh<br />Bijoliya
           </p>
         </Px>
 
         {/* Name under the woman */}
-        <Px speed={11} className="absolute left-[89.5%] top-[calc(var(--u)*36.8)] z-10 -translate-x-1/2 text-center">
+        {/* <Px speed={11} className="absolute left-[89.5%] top-[calc(var(--u)*36.8)] z-10 -translate-x-1/2 text-center">
           <p className={`${cursive} whitespace-nowrap leading-[1.5] text-[clamp(12px,calc(var(--u)*1.5),22px)] ${ORANGE}`}>
            Padmini Kumari
           </p>
-        </Px>
+        </Px> */}
       </Stage>
 
       <SlideNav active={3} hidden={vertical} />

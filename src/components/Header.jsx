@@ -9,15 +9,16 @@ import { usePathname } from "next/navigation";
 const SLIDE5_VH = 400;
 
 const leftLinks = [
-  { label: "The Story",      href: "#story",      slide: 2 },  // StorySlide = slide index 1 (100vh)
-  { label: "The Collection", href: "#collection", slide: 3 },
-  { label: "The Spaces",     href: "#spaces",     slide: 4 },  // SpacesSlide = slide index 4 (400vh)
+  { label: "Story",      href: "#story",      slide: 2 },  // StorySlide = slide index 1 (100vh)
+  { label: "Collection", href: "#collection", slide: 3 },
+  { label: "Spaces",     href: "#spaces",     slide: 4 },  // SpacesSlide = slide index 4 (400vh)
   { label: "What We Do",     href: "#what-we-do", slide: null },
+   { label: "Shop Heritage", href: "/shop-heritage", slide: null },
 ];
 
 const rightLinks = [
-  { label: "Shop Heritage", href: "/shop-heritage", slide: null },
-  { label: "The Legacy",    href: "/legacy",         slide: null },
+  { label: "Legacy",    href: "/legacy",         slide: null },
+  { label: "Heritage Curator", href: "/heritage-curator", slide: null },
   { label: "Visit",         href: "/contact-us",     slide: null },
 ];
 
@@ -87,11 +88,13 @@ export default function Header() {
   return (
     <>
       {/* ── Header ── */}
-      <header className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-500 ease-in-out ${
-          solidBg
-            ? "bg-[#f2ede8] border-b border-[#2b2b2b]/15 shadow-sm"
-            : "bg-transparent border-b border-transparent"
-        }`}>
+     <header
+  className={`fixed top-0 left-0 right-0 z-50 w-full transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-in-out ${
+    solidBg
+      ? "border-b border-[#2b2b2b]/10 bg-[#f8f4ec]/90 shadow-[0_8px_30px_-16px_rgba(0,0,0,0.25)] supports-[backdrop-filter]:bg-[#f8f4ec]/45 supports-[backdrop-filter]:backdrop-blur-xl supports-[backdrop-filter]:backdrop-saturate-150"
+      : "border-b border-transparent bg-transparent backdrop-blur-none"
+  }`}
+>
         <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-6 py-2 lg:px-8">
 
           {/* Left nav (desktop) */}
