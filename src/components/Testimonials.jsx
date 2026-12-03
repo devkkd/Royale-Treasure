@@ -80,7 +80,7 @@ export default function Testimonials({ duration = 50 }) {
       </div>
 
       {/* ── Marquee: same list rendered 3x (4 cards alone are narrower than a wide screen), track moves one set (-33.33%) then loops seamlessly ── */}
-      <div className="rt-marquee mt-[4.7vw] overflow-hidden max-md:mt-8">
+      <div className="rt-marquee mt-[4.7vw]  max-md:mt-8">
         <div className="rt-track ml-[5.1%] flex w-max items-stretch">
           {[...testimonials, ...testimonials, ...testimonials].map((t, i) => (
             <div key={i} aria-hidden={i >= testimonials.length ? "true" : undefined} className="flex">

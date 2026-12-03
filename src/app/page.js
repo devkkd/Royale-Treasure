@@ -1,5 +1,6 @@
 import HorizontalScroller from "@/components/HorizontalScroller";
 import InstagramFeed from "@/components/InstagramFeed";
+import OurPartners from "@/components/OurPartners";
 import Philosophy from "@/components/Philosophy";
 import {
   HeroSlide,
@@ -25,6 +26,7 @@ export default function Home() {
       <WhatWeDo/>
       <ThreeDoors/>
       <Philosophy/>
+      <OurPartners/>
       <Testimonials/>
       {/* <InstagramFeed/> */}
     </main>
