@@ -1,39 +1,41 @@
 // ─── Partner Names ────────────────────────────────────────────────────────────
 const partners = [
-  "The Aranya Nature Retreat Ranthambore",
-  "The Johari, Jaipur",
+  "The Aranya Nature Retreat, Ranthambore",
+  "The Johri, Jaipur",
   "Biscopwali, Mumbai",
-  "Choki Dhani, Jaipur",
-  "Fairmount Jaipur",
-  "Infinity Rann Of Kutch",
-  "Jaadu London",
-  "JSA Hyderabad",
+  "Chokhi Dhani, Jaipur",
+  "Fairmont Jaipur",
+  "Infinity Rann of Kutch",
+  "Jaadu, London",
+  "JSA, Hyderabad",
   "Kanha Earth Lodge",
-  "Kalanjali Shop Pune",
-  "Khetri Palace Ramakrishna Mission",
-  "Kingdom Of Dreams, Gurugram",
-  "Kings Lodge - Bandhavgarh - M.P",
+  "Kalanjali Shop, Pune",
+  "Khetri Palace, Ramakrishna Mission",
+  "Kingdom of Dreams, Gurugram",
+  "Kings Lodge, Bandhavgarh, Madhya Pradesh",
   "Castle Mandawa",
-  "House Mandolai Seychelles East Africa",
-  "Mumbai Airport Terminal 2",
+  "House Mandolai, Seychelles, East Africa",
+  "Mumbai Airport, Terminal 2",
   "Pench Tree Lodge",
-  "Raj mahal Palace, Jaipur",
+  "Rajmahal Palace, Jaipur",
   "Samode Hotels",
-  "Stained Glass Lounge's Thane -Mumbai",
-  "Ta Blu - Hotel Clarks Amer",
-  "Tapri Jaipur",
-  "The Bagh Ranthambore",
-  "Tiger Lagoon Resort Bandhavgarh",
-  "Kanota court yard saffron stay",
+  "Stained Glass Lounge, Thane, Mumbai",
+  "Ta Blu, Hotel Clarks Amer",
+  "Tapri, Jaipur",
+  "The Bagh, Ranthambore",
+  "Tiger Lagoon Resort, Bandhavgarh",
+  "Kanota Courtyard Saffron Stay",
   "Singh Vilas, Ranthambore",
-  "Dev Villas Ranthambore",
+  "Dev Villas, Ranthambore",
   "Cotton, Jaipur",
   "Spice Court, Jaipur",
   "Soma Shop, Jaipur",
   "Mandawa Haveli",
   "Infinity Kanha Wilderness",
-  "Infinity Resorts Bandhavgarh",
+  "Infinity Resorts, Bandhavgarh",
   "Infinity Resorts, Kaziranga",
+  "Décor Partner – Jaipur Literature Festival (18 Years)",
+  "Décor Partner – Jaigarh Heritage Festival (2 Years)",
 ];
 
 const rowOne = partners.slice(0, 17);
@@ -110,7 +112,7 @@ export default function OurPartners({ duration = 110 }) {
           Associations
         </p>
         <h2 className="mt-[1.2vw] font-['Times_New_Roman'] text-[clamp(22px,2.65vw,44px)] font-normal uppercase leading-[1.2] text-[#651A1A]">
-          Our Partners
+          Our PRESTIGEIOUS CLINTS
         </h2>
       </div>
 
