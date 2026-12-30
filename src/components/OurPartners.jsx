@@ -1,72 +1,68 @@
-// ─── Partner Names ────────────────────────────────────────────────────────────
+"use client";
+
+// ─── Partner Names & Logos ────────────────────────────────────────────────────
 const partners = [
-  "The Aranya Nature Retreat, Ranthambore",
-  "The Johri, Jaipur",
-  "Biscopwali, Mumbai",
-  "Chokhi Dhani, Jaipur",
-  "Fairmont Jaipur",
-  "Infinity Rann of Kutch",
-  "Jaadu, London",
-  "JSA, Hyderabad",
-  "Kanha Earth Lodge",
-  "Kalanjali Shop, Pune",
-  "Khetri Palace, Ramakrishna Mission",
-  "Kingdom of Dreams, Gurugram",
-  "Kings Lodge, Bandhavgarh, Madhya Pradesh",
-  "Castle Mandawa",
-  "House Mandolai, Seychelles, East Africa",
-  "Mumbai Airport, Terminal 2",
-  "Pench Tree Lodge",
-  "Rajmahal Palace, Jaipur",
-  "Samode Hotels",
-  "Stained Glass Lounge, Thane, Mumbai",
-  "Ta Blu, Hotel Clarks Amer",
-  "Tapri, Jaipur",
-  "The Bagh, Ranthambore",
-  "Tiger Lagoon Resort, Bandhavgarh",
-  "Kanota Courtyard Saffron Stay",
-  "Singh Vilas, Ranthambore",
-  "Dev Villas, Ranthambore",
-  "Cotton, Jaipur",
-  "Spice Court, Jaipur",
-  "Soma Shop, Jaipur",
-  "Mandawa Haveli",
-  "Infinity Kanha Wilderness",
-  "Infinity Resorts, Bandhavgarh",
-  "Infinity Resorts, Kaziranga",
-  "Décor Partner – Jaipur Literature Festival (18 Years)",
-  "Décor Partner – Jaigarh Heritage Festival (2 Years)",
+  { name: "The Johri", logo: "/images/Brand Logos/02 The Johri Jaipur.png" },
+  { name: "Chokhi Dhani", logo: "/images/Brand Logos/04 Chokhi Dhani Jaipur.png" },
+  { name: "Fairmont", logo: "/images/Brand Logos/05 Fairmont Jaipur.png" },
+  { name: "Infinity Rann", logo: "/images/Brand Logos/06 Infinity Rann of Kutch.png" },
+  { name: "Kanha Lodge", logo: "/images/Brand Logos/09 Kanha Earth Lodge.png" },
+  { name: "Kalanjali", logo: "/images/Brand Logos/10 Kalanjali.png" },
+  { name: "Kings Lodge", logo: "/images/Brand Logos/13 Kings Lodge Bandhavgarh.png" },
+  { name: "Castle Mandawa", logo: "/images/Brand Logos/14 Castle Mandawa.png" },
+  { name: "Pench Lodge", logo: "/images/Brand Logos/17 Pench Tree Lodge.png" },
+  { name: "Rajmahal", logo: "/images/Brand Logos/18 Rajmahal Palace.png" },
+  { name: "Samode", logo: "/images/Brand Logos/19 Samode Hotels.png" },
+  { name: "Tapri", logo: "/images/Brand Logos/22 Tapri Jaipur.png" },
+  { name: "The Bagh", logo: "/images/Brand Logos/23 The Bagh Ranthambore.png" },
+  { name: "SaffronStays", logo: "/images/Brand Logos/25 SaffronStays Kanota.png" },
+  { name: "Singh Vilas", logo: "/images/Brand Logos/26 Singhvilas Ranthambore.png" },
+  { name: "Dev Villas", logo: "/images/Brand Logos/27 Dev Vilas Ranthambore.png" },
+  { name: "Cotton", logo: "/images/Brand Logos/28 Cottons Jaipur.png" },
+  { name: "Soma Shop", logo: "/images/Brand Logos/30 Soma Shop Jaipur.png" },
+  { name: "Mandawa", logo: "/images/Brand Logos/31 Mandawa Haveli.png" },
+  { name: "Infinity Kanha", logo: "/images/Brand Logos/32 Infinity Kanha Wilderness.png" },
+  { name: "Infinity Resorts", logo: "/images/Brand Logos/33 Infinity Resorts Bandhavgarh.png" },
 ];
 
-const rowOne = partners.slice(0, 17);
-const rowTwo = partners.slice(17);
+// ─── Logo Card Component ──────────────────────────────────────────────────────
+function PartnerCard({ partner }) {
+  return (
+    <div className="flex flex-col items-center gap-2 px-4 md:px-6 flex-shrink-0">
+      {/* Logo Container */}
+      <div className="relative w-[80px] md:w-[100px] h-[80px] md:h-[100px] bg-white flex items-center justify-center  overflow-hidden hover:border-[#B5651D] transition-all duration-300">
+        <img
+          src={partner.logo}
+          alt={partner.name}
+          className="max-w-[80%] max-h-[80%] object-contain"
+          onError={(e) => {
+            e.target.style.display = "none";
+          }}
+        />
+      </div>
 
+      {/* Partner Name */}
+      <p className="font-['Times_New_Roman'] text-[clamp(8px,0.75vw,11px)] text-center leading-[1.2] text-[#2b2b2b] whitespace-nowrap">
+        {partner.name}
+      </p>
+    </div>
+  );
+}
+
+// ─── Marquee Row Component ────────────────────────────────────────────────────
 function MarqueeRow({ items, direction = "left", duration = 90 }) {
   const trackClass =
     direction === "left" ? "rt-partners-track-left" : "rt-partners-track-right";
 
   return (
-    <div className="rt-partners-marquee overflow-hidden py-3 max-md:py-2">
+    <div className="rt-partners-marquee overflow-hidden py-6 md:py-8">
       <div
-        className={`${trackClass} flex w-max items-center`}
+        className={`${trackClass} flex w-max items-center gap-2 md:gap-4`}
         style={{ animationDuration: `${duration}s` }}
       >
-        {[...items, ...items].map((name, i) => (
-          <div
-            key={`${name}-${i}`}
-            aria-hidden={i >= items.length ? "true" : undefined}
-            className="flex shrink-0 items-center"
-          >
-            <span className="whitespace-nowrap border border-[#2b2b2b]/25 px-[clamp(16px,1.8vw,28px)] py-[clamp(8px,0.85vw,13px)] font-['Times_New_Roman'] text-[clamp(13px,1.25vw,20px)] tracking-[0.02em] text-[#2b2b2b] transition-colors duration-300 hover:border-[#651A1A]/50 hover:text-[#651A1A]">
-              {name}
-            </span>
-            <span
-              aria-hidden="true"
-              className="mx-[clamp(10px,1.2vw,18px)] text-[clamp(10px,0.8vw,13px)] text-[#B5651D]/70"
-            >
-              ◆
-            </span>
-          </div>
+        {/* Duplicate items for seamless loop */}
+        {[...items, ...items].map((partner, i) => (
+          <PartnerCard key={`${partner.name}-${i}`} partner={partner} />
         ))}
       </div>
     </div>
@@ -74,9 +70,9 @@ function MarqueeRow({ items, direction = "left", duration = 90 }) {
 }
 
 // ─── Section ──────────────────────────────────────────────────────────────────
-export default function OurPartners({ duration = 110 }) {
+export default function OurPartners() {
   return (
-    <section className="relative w-full overflow-hidden pb-[2.2vw] pt-[5vw] max-md:pb-4 max-md:pt-14">
+    <section className="relative w-full overflow-hidden py-[6vw] md:py-[8vw]">
       <style>{`
         @keyframes rt-partners-left {
           from { transform: translate3d(0, 0, 0); }
@@ -89,10 +85,12 @@ export default function OurPartners({ duration = 110 }) {
         .rt-partners-track-left {
           animation: rt-partners-left linear infinite;
           will-change: transform;
+          backface-visibility: hidden;
         }
         .rt-partners-track-right {
           animation: rt-partners-right linear infinite;
           will-change: transform;
+          backface-visibility: hidden;
         }
         .rt-partners-marquee:hover .rt-partners-track-left,
         .rt-partners-marquee:hover .rt-partners-track-right {
@@ -107,19 +105,32 @@ export default function OurPartners({ duration = 110 }) {
       `}</style>
 
       {/* ── Heading ── */}
-      <div className="px-[5%] text-center">
+      <div className="px-[5%] text-center mb-[2vw]">
         <p className="font-['Times_New_Roman'] text-[clamp(9px,0.9vw,14px)] uppercase leading-[1.2] text-[#2b2b2b]">
           Associations
         </p>
-        <h2 className="mt-[1.2vw] font-['Times_New_Roman'] text-[clamp(22px,2.65vw,44px)] font-normal uppercase leading-[1.2] text-[#651A1A]">
-          Our PRESTIGEIOUS CLINTS
+        <h2 className="mt-[0.8vw] font-['Times_New_Roman'] text-[clamp(28px,3vw,48px)] font-normal uppercase leading-[1.2] text-[#651A1A]">
+          Our Prestigious Clients
         </h2>
       </div>
 
-      {/* ── Dual Marquee ── */}
-      <div className="mt-[3.2vw] [mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)] max-md:mt-6">
-        <MarqueeRow items={rowOne} direction="left" duration={duration} />
-        <MarqueeRow items={rowTwo} direction="right" duration={duration + 10} />
+      {/* ── Marquee Rows ── */}
+      <div className="[mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
+        <MarqueeRow items={partners.slice(0, 11)} direction="left" duration={120} />
+        <MarqueeRow items={partners.slice(11)} direction="right" duration={130} />
+      </div>
+
+      {/* ── Divider ── */}
+      <div className="mt-[4vw] px-[5%]">
+        <div className="h-px w-full bg-gradient-to-r from-transparent via-[#E8CBC7] to-transparent" />
+      </div>
+
+      {/* ── Additional Partners ── */}
+      <div className="mt-[4vw] px-[5%] text-center">
+        <p className="font-['Times_New_Roman'] text-[clamp(10px,0.95vw,14px)] leading-[1.6] text-[#2b2b2b] max-w-[800px] mx-auto">
+          Also worked with <strong>Kingdom of Dreams</strong>, <strong>Jaipur Literature Festival</strong> (18 Years), 
+          <strong>Jaigarh Heritage Festival</strong>, <strong>Mumbai Airport Terminal 2</strong>, and many more prestigious institutions.
+        </p>
       </div>
     </section>
   );

@@ -21,7 +21,7 @@ export default function Home() {
         <StorySlide />
         <FounderSlide />
         <CollectionSlide />
-        <SpacesSlide />
+        {/* <SpacesSlide /> */}
       </HorizontalScroller>
       <WhatWeDo/>
       <ThreeDoors/>

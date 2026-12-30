@@ -6,9 +6,9 @@ const doors = [
   {
     title: "Royale Treasure",
     text: "Objects & Interiors, Given New Rooms to Live in.",
-    img: "/images/doors-royale.png",
+    img: "/images/collection-right.png",
     alt: "Royale Treasure",
-    imgW: "md:w-[18.2vw]", // image widths follow the Figma sizes
+    imgW: "md:w-[15.2vw]", // image widths follow the Figma sizes
   },
   {
     title: "Fort in Rajasthan",

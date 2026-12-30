@@ -1,21 +1,112 @@
 // app/shop-heritage/[slug]/page.jsx
 import { notFound } from "next/navigation";
 import ProductDetail from "@/components/ProductDetail";
-import { products, getProduct, getRelated } from "@/data/products";
+import { products as staticProducts } from "@/data/products";
+
+// Allow blocking route for instant navigation
+export const instant = false;
+
+function getProduct(slug) {
+  return staticProducts.find((p) => p.slug === slug);
+}
+
+function getRelated(slug) {
+  const product = getProduct(slug);
+  if (!product) return [];
+  return staticProducts
+    .filter((p) => p.slug !== slug && p.category === product.category)
+    .slice(0, 3);
+}
 
 export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
+  return staticProducts.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const p = getProduct(slug);
-  return p ? { title: `${p.title} | Royale Treasure`, description: p.tagline } : {};
+  const title = p?.title || p?.name;
+  return p ? { title: `${title} | Royale Treasure`, description: p.tagline } : {};
 }
 
 export default async function Page({ params }) {
-  const { slug } = await params; // works on Next 14 and 15
-  const product = getProduct(slug);
+  const { slug } = await params;
+  
+  // Try to fetch from public API first
+  let allProducts = [];
+  try {
+    console.log("🔍 [slug] page: Fetching products from API for slug:", slug);
+    const res = await fetch(`http://localhost:3000/api/products`, {
+      cache: "no-store",
+    });
+    if (res.ok) {
+      allProducts = await res.json();
+      console.log("✅ API products fetched:", allProducts.length, "products");
+    }
+  } catch (err) {
+    console.log("❌ API fetch failed, using static data", err);
+  }
+  
+  // Use API products if available, otherwise static
+  let product = allProducts.length > 0 
+    ? allProducts.find((p) => p.slug === slug)
+    : getProduct(slug);
+  
+  if (product) {
+    console.log("📄 Found product:", {
+      name: product.name || product.title,
+      slug: product.slug,
+      hasMainImage: !!product.mainImage,
+      hasImages: !!product.images && product.images.length > 0,
+      imagesLength: product.images ? product.images.length : 0,
+    });
+  } else {
+    console.log("⚠️ Product not found for slug:", slug);
+  }
+  
   if (!product) notFound();
-  return <ProductDetail product={product} related={getRelated(slug)} />;
+  
+  // Transform product to match ProductDetail expectations
+  // Priority: images array > mainImage > empty array
+  let imagesArray = [];
+  if (product.images && product.images.length > 0) {
+    imagesArray = product.images;
+  } else if (product.mainImage) {
+    imagesArray = [product.mainImage];
+  }
+  
+  const transformedProduct = {
+    ...product,
+    title: product.title || product.name,
+    images: imagesArray,
+    intro: product.intro || [product.description || ""],
+    details: product.details || {
+      lead: "Heritage Piece",
+      paragraphs: [product.description || ""],
+      features: [product.material, product.period, product.origin].filter(Boolean),
+    },
+    care: product.care || {
+      intro: "Proper care is essential to preserve this heritage piece.",
+      tips: [
+        { title: "Handling", text: "Handle with clean, dry hands." },
+        { title: "Storage", text: "Store in a cool, dry place away from direct sunlight." },
+      ],
+      note: { title: "Important", text: "For specific care instructions, contact us." },
+    },
+    delivery: product.delivery || {
+      intro: "We provide secure and careful delivery of all products.",
+      items: [
+        { title: "Domestic", text: "Pan-India delivery available" },
+        { title: "International", text: "Available for select locations" },
+      ],
+      closing: "Contact us for shipping quotes.",
+    },
+  };
+
+  console.log("✨ Transformed product images:", {
+    count: transformedProduct.images.length,
+    first: transformedProduct.images[0] ? transformedProduct.images[0].substring(0, 50) : "none",
+  });
+
+  return <ProductDetail product={transformedProduct} related={[]} />;
 }

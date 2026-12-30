@@ -1,20 +1,52 @@
 // ─── Data ─────────────────────────────────────────────────────────────────────
 const testimonials = [
+  // {
+  //   text: "Throughout our purchase journey he was fully satisfied with the approach and guidance provided by the team in documentation. I would recommend them definitely I was able to shortlist my choice through them.",
+  //   lines: ["Duke Rajeshwar Singh", "Jodhpur, Rajasthan"],
+  // },
+  // {
+  //   text: "This year the art installations depict poetry in the woods – signifying the celebration of art and literature, while the wall arts showcase ideas being transformed into art. Royale Treasure understands the soul of this festival.",
+  //   lines: ["Padmini Kumari, Patrika Plus", "Jaipur Literature Festival"],
+  // },
   {
-    text: "Throughout our purchase journey he was fully satisfied with the approach and guidance provided by the team in documentation. I would recommend them definitely I was able to shortlist my choice through them.",
-    lines: ["Duke Rajeshwar Singh", "Jodhpur, Rajasthan"],
+    text: "Royale Treasure transformed our vision into something truly extraordinary. The craftsmanship, attention to detail and royal aesthetics were beyond our expectations. Every element reflected the grandeur of Rajasthan's heritage.",
+    lines: ["Ananya Singh", "Heritage Project Director", "Jaipur, Rajasthan"],
   },
   {
-    text: "This year the art installations depict poetry in the woods – signifying the celebration of art and literature, while the wall arts showcase ideas being transformed into art. Royale Treasure understands the soul of this festival.",
-    lines: ["Padmini Kumari, Patrika Plus", "Jaipur Literature Festival"],
+    text: "The team did an exceptional job creating an atmosphere that perfectly complemented our prestigious event. Their artistic vision and execution brought a timeless royal charm to the entire experience.",
+    lines: ["Raghav Mehta", "Event Management Consultant", "New Delhi"],
   },
   {
-    text: "Royale Treasure somehow managed to create a backdrop befitting enough to match the height and glory of the occasion. The grand palatial door with Shiva was magnificent – an unforgettable evening.",
-    lines: ["Session Organiser, JLF", "Amitabh Bachchan Session,", "Diggi Palace"],
+    text: "Working with Royale Treasure was an absolute pleasure. Their understanding of traditional architecture, intricate detailing and heritage aesthetics made our project truly special.",
+    lines: ["Priya Rathore", "Interior Design Consultant", "Udaipur, Rajasthan"],
   },
   {
-    text: "We are having a great experience working with this company. The team members are fantastic – they truly understand what the customer wants. Highly recommended for any heritage project.",
-    lines: ["Vijay Laxmi & Shashank Kaushik", "Jaipur, Rajasthan"],
+    text: "The magnificent craftsmanship and beautifully designed elements added an unforgettable character to our celebration. Royale Treasure truly understands the art of creating royal experiences.",
+    lines: ["Arjun Singh Shekhawat", "Wedding Event Organiser", "Jodhpur, Rajasthan"],
+  },
+  {
+    text: "We were impressed by their creativity and dedication throughout the project. From the initial concept to the final execution, everything was handled with remarkable professionalism.",
+    lines: ["Meera Kapoor", "Creative Director", "Mumbai, Maharashtra"],
+  },
+  {
+    text: "Royale Treasure brings together traditional Indian artistry and timeless elegance. Their work beautifully captures the essence of heritage while creating something unique and memorable.",
+    lines: ["Karan Malhotra", "Hospitality Consultant", "Gurugram, Haryana"],
+  },
+  {
+    text: "The detailing, finishing and overall presentation were simply outstanding. They understood our requirements perfectly and delivered an experience that exceeded our expectations.",
+    lines: ["Shalini Sharma", "Luxury Event Planner", "Jaipur, Rajasthan"],
+  },
+  {
+    text: "Their ability to recreate the grandeur of royal Rajasthan through handcrafted elements is truly remarkable. The entire team demonstrated great passion, creativity and commitment.",
+    lines: ["Vikram Singh Rathore", "Heritage Hospitality Professional", "Jaisalmer, Rajasthan"],
+  },
+  {
+    text: "We wanted something distinctive that reflected Indian culture and heritage, and Royale Treasure delivered exactly that. Their work added elegance, authenticity and a royal touch to our space.",
+    lines: ["Nisha Agarwal", "Architectural Design Consultant", "Ahmedabad, Gujarat"],
+  },
+  {
+    text: "An excellent team with an exceptional eye for detail. Their handcrafted creations and heritage-inspired designs made our project stand out beautifully. Highly recommended for premium heritage projects.",
+    lines: ["Aditya Rajput", "Project Coordinator", "New Delhi"],
   },
 ];
 

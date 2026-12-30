@@ -1,0 +1,270 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import AdminLayout from "@/components/AdminLayout";
+import ProductModal from "@/components/admin/ProductModal";
+import { FiPlus, FiEdit2, FiTrash2 } from "react-icons/fi";
+
+export default function AdminProducts() {
+  const router = useRouter();
+  const [user, setUser] = useState(null);
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [showModal, setShowModal] = useState(false);
+  const [editingId, setEditingId] = useState(null);
+  const [editingProduct, setEditingProduct] = useState(null);
+
+  useEffect(() => {
+    verifyAndFetch();
+  }, []);
+
+  const verifyAndFetch = async () => {
+    const token = localStorage.getItem("adminToken");
+    if (!token) {
+      router.push("/admin/login");
+      return;
+    }
+
+    try {
+      const verifyRes = await fetch("/api/admin/verify", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      if (!verifyRes.ok) {
+        localStorage.removeItem("adminToken");
+        router.push("/admin/login");
+        return;
+      }
+
+      const userData = await verifyRes.json();
+      setUser(userData.user);
+
+      const productsRes = await fetch("/api/admin/products", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      if (productsRes.ok) {
+        const data = await productsRes.json();
+        setProducts(data);
+      }
+    } catch (err) {
+      console.error("Error:", err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleOpenModal = (product = null) => {
+    if (product) {
+      setEditingProduct(product);
+      setEditingId(product.id);
+    } else {
+      setEditingProduct(null);
+      setEditingId(null);
+    }
+    setShowModal(true);
+  };
+
+  const handleCloseModal = () => {
+    setShowModal(false);
+    setEditingId(null);
+    setEditingProduct(null);
+  };
+
+  const handleSubmit = async (formData) => {
+    const token = localStorage.getItem("adminToken");
+    const method = editingId ? "PUT" : "POST";
+    const url = editingId
+      ? `/api/admin/products/${editingId}`
+      : "/api/admin/products";
+
+    try {
+      const res = await fetch(url, {
+        method,
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (res.ok) {
+        await verifyAndFetch();
+        handleCloseModal();
+      } else {
+        alert("Failed to save product");
+      }
+    } catch (err) {
+      console.error("Error:", err);
+      alert("Error saving product");
+    }
+  };
+
+  const handleDelete = async (id) => {
+    if (!confirm("Are you sure you want to delete this product?")) return;
+
+    const token = localStorage.getItem("adminToken");
+    try {
+      const res = await fetch(`/api/admin/products/${id}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      if (res.ok) {
+        await verifyAndFetch();
+      } else {
+        alert("Failed to delete product");
+      }
+    } catch (err) {
+      console.error("Error:", err);
+      alert("Error deleting product");
+    }
+  };
+
+  if (loading) {
+    return (
+      <AdminLayout user={user}>
+        <div className="flex items-center justify-center h-64"
+          style={{ color: "var(--color-royal)" }}>
+          <div className="text-lg">Loading...</div>
+        </div>
+      </AdminLayout>
+    );
+  }
+
+  return (
+    <AdminLayout user={user}>
+      <div>
+        <div className="flex justify-between items-center mb-8">
+          <div>
+            <h1
+              className="text-3xl font-bold"
+              style={{ color: "var(--color-royal)" }}
+            >
+              Products Management
+            </h1>
+            <p style={{ color: "var(--color-royal-brown-mid)" }}>
+              Manage your heritage collection products ({products.length})
+            </p>
+          </div>
+          <button
+            onClick={() => handleOpenModal()}
+            className="flex items-center gap-2 px-6 py-3 rounded-lg font-bold text-white transition hover:opacity-90 shadow-lg"
+            style={{ background: "var(--color-royal)" }}
+          >
+            <FiPlus size={20} />
+            Add Product
+          </button>
+        </div>
+
+        {/* Product Modal */}
+        <ProductModal
+          isOpen={showModal}
+          onClose={handleCloseModal}
+          onSubmit={handleSubmit}
+          initialData={editingProduct}
+          isEditing={editingId !== null}
+        />
+
+        {/* Products List */}
+        {products.length === 0 ? (
+          <div
+            className="rounded-lg p-12 border text-center"
+            style={{
+              background: "var(--color-royal-cream)",
+              borderColor: "var(--color-royal-border)",
+            }}
+          >
+            <FiPlus
+              size={48}
+              style={{
+                color: "var(--color-royal-gold)",
+                margin: "0 auto 15px",
+              }}
+            />
+            <p
+              className="text-lg font-semibold mb-4"
+              style={{ color: "var(--color-royal-brown)" }}
+            >
+              No products yet
+            </p>
+            <p
+              className="mb-6"
+              style={{ color: "var(--color-royal-brown-mid)" }}
+            >
+              Create your first product to get started!
+            </p>
+            <button
+              onClick={() => handleOpenModal()}
+              className="inline-flex items-center gap-2 px-6 py-2 rounded-lg font-bold text-white transition hover:opacity-90"
+              style={{ background: "var(--color-royal)" }}
+            >
+              <FiPlus size={18} />
+              Create First Product
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-4">
+            {products.map((product) => (
+              <div
+                key={product.id}
+                className="rounded-lg p-6 border hover:shadow-lg transition flex justify-between items-start md:items-center gap-4"
+                style={{
+                  background: "var(--color-royal-cream)",
+                  borderColor: "var(--color-royal-border)",
+                }}
+              >
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 mb-2">
+                    <h3
+                      className="text-lg font-bold truncate"
+                      style={{ color: "var(--color-royal)" }}
+                    >
+                      {product.name}
+                    </h3>
+                    {product.featured && (
+                      <span className="text-xl">⭐</span>
+                    )}
+                  </div>
+                  <p
+                    className="text-sm truncate"
+                    style={{ color: "var(--color-royal-brown-mid)" }}
+                  >
+                    {product.price ||
+                      (product.priceRange
+                        ? `₹${product.priceRange.min.toLocaleString()} - ₹${product.priceRange.max.toLocaleString()}`
+                        : "Price TBD")}
+                  </p>
+                  <p
+                    className="text-xs mt-1"
+                    style={{ color: "var(--color-royal-brown-mid)" }}
+                  >
+                    {product.tagline || product.description?.substring(0, 50)}
+                  </p>
+                </div>
+
+                <div className="flex gap-2 flex-shrink-0">
+                  <button
+                    onClick={() => handleOpenModal(product)}
+                    className="p-3 rounded-lg hover:bg-gray-200 transition"
+                    title="Edit"
+                  >
+                    <FiEdit2 size={18} style={{ color: "var(--color-royal)" }} />
+                  </button>
+                  <button
+                    onClick={() => handleDelete(product.id)}
+                    className="p-3 rounded-lg hover:bg-gray-200 transition"
+                    title="Delete"
+                  >
+                    <FiTrash2 size={18} style={{ color: "#ef4444" }} />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </AdminLayout>
+  );
+}

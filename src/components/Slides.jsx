@@ -560,7 +560,7 @@ const eyebrow = `${T} text-[10px] sm:text-[11px] lg:text-[clamp(9px,calc(var(--u
 const body    = `${T} text-[12px] sm:text-[13px] lg:text-[clamp(11px,calc(var(--u)*0.97),15px)] leading-[1.65] text-[#2b2b2b]`;
 const h2      = `${T} font-normal uppercase text-[22px] sm:text-[28px] lg:text-[clamp(20px,calc(var(--u)*2.65),46px)] leading-[1.2]`;
 const h1      = `${T} font-normal uppercase text-[28px] sm:text-[36px] lg:text-[clamp(28px,calc(var(--u)*3.9),66px)] leading-[1.1]`;
-const cursive = "font-['Cedarville_Cursive'] text-[#2b2b2b]/60 leading-[1.6]";
+const cursive = "font-['Cedarville_Cursive'] text-[#2b2b2b]/90 leading-[1.6]";
 const MAROON  = "text-[#651A1A]";
 const ORANGE  = "text-[#B45F16]";
 
@@ -579,7 +579,7 @@ const CTA = ({ children, column = false }) => (
 );
 
 // ─── Slide Nav ────────────────────────────────────────────────────────────────
-function SlideNav({ active, total = 5, hidden = false }) {
+function SlideNav({ active, total = 4, hidden = false }) {
   if (hidden) return null;
   return (
     <div className="absolute bottom-[3%] right-[4%] z-20 flex items-center gap-[2vw] lg:gap-[1.1vw]">
@@ -637,7 +637,7 @@ export function HeroSlide({ vertical = false }) {
           <img src="/images/hero-left.png" alt="Royal Treasure store"
             className="absolute bottom-1 left-0 w-[62%] object-contain" />
           <p className={`${cursive} text-[11px] absolute left-[8%] top-[30%] z-10 max-w-[30%]`}>
-            Objects hold the stories we forgot.
+            A thing of beauty is a joy forever
           </p>
           <img src="/images/hero-right.png" alt="Heritage palace"
             className="absolute  -top-[9%] right-0 w-[65%] object-contain" />
@@ -646,7 +646,7 @@ export function HeroSlide({ vertical = false }) {
         <div className="mt-auto pt-2">
           <p className={eyebrow}>A World, Collected Over Time.</p>
           <div className="my-1 h-px w-[40vw] bg-[#2b2b2b]/30" />
-          <p className={eyebrow}>Jaipur, Rajasthan · India</p>
+          {/* <p className={eyebrow}>Jaipur, Rajasthan · India</p> */}
         </div>
       </div>
 
@@ -672,17 +672,17 @@ export function HeroSlide({ vertical = false }) {
         <Px speed={0} className="absolute bottom-0 left-[-5%] w-[40%]">
           <img src="/images/hero-left.png" alt="Royal Treasure store" className="h-auto w-full object-contain" />
         </Px>
-        <Px speed={4} className="absolute left-[18.5%] top-[calc(var(--u)*16)] z-10">
-          <p className={`${cursive} text-[clamp(14px,calc(var(--u)*1.55),22px)]`}>Objects hold the stories<br />we forgot.</p>
+        <Px speed={4} className="absolute left-[18.5%] top-[calc(var(--u)*13)] z-10">
+          <p className={`${cursive} text-[clamp(24px,calc(var(--u)*1.55),22px)]`}>A thing of beauty is a <br />joy forever.</p>
         </Px>
-        <Px speed={0} className={`absolute ${BLEED_R} bottom-[calc(var(--u)*4.5)] w-[56%]`}>
-          <img src="/images/hero-right.png" alt="Heritage palace" className="h-auto w-full object-contain" />
+        <Px speed={0} className={`absolute ${BLEED_R} bottom-[calc(var(--u)*7.5)] w-[56%]`}>
+          <img src="/images/right.png" alt="Heritage palace" className="h-auto w-full object-contain" />
         </Px>
         <Px speed={3} className="absolute bottom-[calc(var(--u)*1.7)] left-[44.8%] z-10">
           <p className={eyebrow}>A World, Collected Over Time.</p>
           <div className="my-[calc(var(--u)*0.9)] h-px w-[calc(var(--u)*14)] bg-[#2b2b2b]/40" />
-          <p className={eyebrow}>Jaipur, Rajasthan · India</p>
-          <p className={eyebrow}>26.9124° N · 75.7873° E</p>
+          {/* <p className={eyebrow}>Jaipur, Rajasthan · India</p>
+          <p className={eyebrow}>26.9124° N · 75.7873° E</p> */}
         </Px>
       </Stage>
 
@@ -822,7 +822,7 @@ export function FounderSlide({ vertical = false }) {
             ))}
           </div>
           <p className={`${T} text-[11px] font-bold leading-[1.7] ${MAROON}`}>
-            “The finest things were<br />made to last<br />if someone cares enough<br />to keep them.”
+            “A thing of beauty is a joy forever”
           </p>
         </div>
 
@@ -857,6 +857,13 @@ export function FounderSlide({ vertical = false }) {
         <Px speed={5} className="absolute left-[18.4%] top-[calc(var(--u)*4.5)] z-10">
           <h2 className={`${h2} ${MAROON}`}>A Lifetime<br /><span className={ORANGE}>Of Collecting Stories</span></h2>
         </Px>
+        {/* Middle quote — right of stats, left aligned, no name */}
+        <Px speed={10} className="absolute  left-[18.4%] top-[calc(var(--u)*11)] z-10">
+          <p className={`${T} text-[clamp(11px,calc(var(--u)*2.2),38px)] font-bold leading-[1.7] ${MAROON}`}>
+           “A thing of beauty is a joy forever”
+          </p>
+        </Px>
+
 
         <Px speed={6} className="absolute left-[18.4%] top-[calc(var(--u)*15.2)] z-10 w-[36%]">
           <p className={body}>For over two decades, <strong>Vikramaditya Singh Bijoliya</strong> has followed a simple belief:</p>
@@ -866,7 +873,7 @@ export function FounderSlide({ vertical = false }) {
         <Px speed={6} className="absolute left-[18.4%] top-[calc(var(--u)*22.7)] z-10">
           <CTA>Meet the Founder</CTA>
         </Px>
-
+ 
         <Px speed={7} className="absolute left-[18.4%] top-[calc(var(--u)*26.5)] z-10 w-[21%]">
           <div className="grid grid-cols-[40%_60%]">
             {stats.map((s, i) => (
@@ -878,12 +885,7 @@ export function FounderSlide({ vertical = false }) {
           </div>
         </Px>
 
-        {/* Middle quote — right of stats, left aligned, no name */}
-        <Px speed={10} className="absolute left-[42.2%] top-[calc(var(--u)*25.3)] z-10">
-          <p className={`${T} text-[clamp(11px,calc(var(--u)*1.2),18px)] font-bold leading-[1.7] ${MAROON}`}>
-            “The finest things were<br />made to last<br />if someone cares enough<br />to keep them.”
-          </p>
-        </Px>
+       
 
         {/* Founders image */}
         <Px speed={0} className="absolute bottom-[calc(var(--u)*4.2)] right-[2%] w-[25%]">
@@ -923,9 +925,9 @@ export function CollectionSlide({ vertical = false }) {
         <h2 className={`${h2} ${MAROON} mt-2`}>
           Every Object<br /><span className={ORANGE}>Has Lived a Life</span>
         </h2>
-        <p className={`${body} font-bold mt-4`}>Some have travelled across generations.</p>
-        <p className={`${body} mt-1`}>Some have witnessed changing homes and disappearing traditions.</p>
-        <p className={`${body} mt-1`}>Some were forgotten. Until they were found again.</p>
+        <p className={`${body} font-bold mt-4`}>Some are treasured examples of lost craftsmanship.</p>
+        <p className={`${body} mt-1`}>Some embody centuries of cultural heritage and artistic tradition.</p>
+        <p className={`${body} mt-1`}>Each is a masterpiece. Each deserves to be cherished.</p>
         <div className="mt-4">
           <Link href="/shop-heritage" className={`${eyebrow} flex items-center gap-2 hover:opacity-70 transition-opacity duration-300`}>
             <span>Explore the Collection</span>
@@ -953,11 +955,11 @@ export function CollectionSlide({ vertical = false }) {
           <h2 className={`${h2} ${MAROON}`}>Every Object<br /><span className={ORANGE}>Has Lived a Life</span></h2>
         </Px>
         <Px speed={6} className="absolute left-[29.3%] top-[calc(var(--u)*2.2)] z-10 w-[17%]">
-          <p className={`${body} font-bold`}>Some have travelled across generations.</p>
-          <p className={body}>Some have witnessed changing homes and disappearing traditions.</p>
-          <p className={body}>Some were forgotten. Until they were found again.</p>
+          <p className={`${body} font-bold`}>Some are treasured examples of lost craftsmanship.</p>
+          <p className={body}>Some embody centuries of cultural heritage and artistic tradition.</p>
+          <p className={body}>Each is a masterpiece. Each deserves to be cherished.</p>
         </Px>
-        <Px speed={6} className="absolute left-[29.3%] top-[calc(var(--u)*11.5)] z-10">
+        <Px speed={6} className="absolute left-[29.3%] top-[calc(var(--u)*12.5)] z-10">
           <Link href="/shop-heritage" className={`${eyebrow} flex flex-col items-start gap-1 hover:opacity-70 transition-opacity duration-300`}>
             <span>Explore the Collection</span>
             <Arrow />

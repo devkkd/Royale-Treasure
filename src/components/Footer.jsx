@@ -175,7 +175,7 @@ export default function Footer() {
             <A href="tel:+911414035354">0141 4035354</A>
           </p>
           <p className={`${small} mt-[1.35vw]`}>
-            <A href="mailto:info@royaltreasure.com">info@royaltreasure.com</A><br />
+            {/* <A href="mailto:info@royaltreasure.com">info@royaltreasure.com</A><br /> */}
             <A href="mailto:theroyaleindia@gmail.com">theroyaleindia@gmail.com</A>
           </p>
           <p className={`${small} mt-[1.35vw]`}>
@@ -224,7 +224,7 @@ export default function Footer() {
           <div className={`${small} flex flex-col gap-2`}>
             <A href="tel:+919829065354">+91 9829065354</A>
             <A href="tel:+919413345495">+91 9413345495</A>
-            <A href="mailto:info@royaltreasure.com">info@royaltreasure.com</A>
+            {/* <A href="mailto:info@royaltreasure.com">info@royaltreasure.com</A> */}
             <A href="mailto:theroyaleindia@gmail.com">theroyaleindia@gmail.com</A>
             <A href="https://www.royaltreasure.com">www.royaltreasure.com</A>
           </div>

@@ -89,7 +89,7 @@ export default function Header() {
     <>
       {/* ── Header ── */}
      <header
-  className={`fixed top-0 left-0 right-0 z-50 w-full transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-in-out ${
+  className={`fixed top-0 left-0 right-0 z-50 border w-full transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-in-out ${
     solidBg
       ? "border-b border-[#2b2b2b]/10 bg-[#f8f4ec]/90 shadow-[0_8px_30px_-16px_rgba(0,0,0,0.25)] supports-[backdrop-filter]:bg-[#f8f4ec]/45 supports-[backdrop-filter]:backdrop-blur-xl supports-[backdrop-filter]:backdrop-saturate-150"
       : "border-b border-transparent bg-transparent backdrop-blur-none"
@@ -117,7 +117,7 @@ export default function Header() {
               width={160}
               height={130}
               priority
-              className="h-auto w-[110px] lg:w-[180px]"
+              className="h-auto w-[110px] lg:w-[280px]"
             />
           </Link>
 
