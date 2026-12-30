@@ -84,12 +84,12 @@ export default function HorizontalScroller({ children, smooth = 0.07 }) {
       style={{ height: `${count * 100}svh` }}
     >
       {/* sticky viewport — pinned while user scrolls through the scroller */}
-      <div className="sticky top-0 h-[100svh] overflow-hidden">
+      <div className="sticky top-0 h-[100svh] overflow-clip">
         {/* horizontal track — shifted left/right by transform */}
         <div
           ref={trackRef}
-          className="flex h-full will-change-transform"
-          style={{ width: `${count * 100}%` }}
+          className="flex h-full"
+          style={{ width: `${count * 100}%`, willChange: "transform" }}
         >
           {slides.map((slide, i) => (
             <div

@@ -498,7 +498,6 @@ export const Px = ({ speed = 10, className = "", style = {}, children }) => (
     style={{
       transform: `translate3d(calc(var(--o, 0) * ${speed}vw), 0, 0)`,
       willChange: "transform",
-      backfaceVisibility: "hidden",
       ...style,
     }}
   >
@@ -542,7 +541,7 @@ function Stage({ children }) {
     >
       <div
         className="relative shrink-0"
-        style={{ width: "calc(var(--u) * 100)", height: `calc(var(--u) * ${STAGE_H})` }}
+        style={{ width: "calc(var(--u) * 100)", height: `calc(var(--u) * ${STAGE_H})`, clipPath: "inset(0)" }}
       >
         {children}
       </div>
