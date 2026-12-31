@@ -18,7 +18,7 @@ const leftLinks = [
 
 const rightLinks = [
   { label: "Legacy",    href: "/legacy",         slide: null },
-  { label: "Heritage Curator", href: "/heritage-curator", slide: null },
+  { label: "Founding Team", href: "/founding-team", slide: null },
   { label: "Visit",         href: "/contact-us",     slide: null },
 ];
 
@@ -114,10 +114,10 @@ export default function Header() {
             <Image
               src="/logo.png"
               alt="Royale Treasure"
-              width={160}
-              height={130}
+              width={120}
+              height={100}
               priority
-              className="h-auto w-[110px] lg:w-[280px]"
+              className="h-auto border w-[110px] lg:w-[220px]"
             />
           </Link>
 

@@ -2,6 +2,7 @@
 import { notFound } from "next/navigation";
 import ProductDetail from "@/components/ProductDetail";
 import { products as staticProducts } from "@/data/products";
+import { getProductMetadata, generateSchemaScript } from "@/lib/seo";
 
 // Allow blocking route for instant navigation
 export const instant = false;
@@ -24,9 +25,29 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const p = getProduct(slug);
-  const title = p?.title || p?.name;
-  return p ? { title: `${title} | Royale Treasure`, description: p.tagline } : {};
+  
+  // Try to fetch from API first
+  let product = null;
+  try {
+    const res = await fetch(`http://localhost:3000/api/products`, {
+      cache: "no-store",
+    });
+    if (res.ok) {
+      const allProducts = await res.json();
+      product = allProducts.find((p) => p.slug === slug);
+    }
+  } catch (err) {
+    console.log("API fetch failed for metadata");
+  }
+  
+  // Fallback to static data
+  if (!product) {
+    product = getProduct(slug);
+  }
+  
+  if (!product) return {};
+  
+  return getProductMetadata(product);
 }
 
 export default async function Page({ params }) {
@@ -108,5 +129,19 @@ export default async function Page({ params }) {
     first: transformedProduct.images[0] ? transformedProduct.images[0].substring(0, 50) : "none",
   });
 
-  return <ProductDetail product={transformedProduct} related={[]} />;
+  // Import schema function
+  const { getProductSchema } = await import("@/lib/seo");
+  const schema = getProductSchema(product);
+
+  return (
+    <>
+      {schema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      )}
+      <ProductDetail product={transformedProduct} related={[]} />
+    </>
+  );
 }

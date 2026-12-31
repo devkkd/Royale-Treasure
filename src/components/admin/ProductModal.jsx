@@ -29,6 +29,12 @@ export default function ProductModal({
       condition: "Good",
       status: "in-stock",
       featured: false,
+      seo: {
+        metaTitle: "",
+        metaDescription: "",
+        keywords: "",
+        schema: "Product",
+      },
     };
   }
 
@@ -49,6 +55,12 @@ export default function ProductModal({
         condition: initialData.condition || "Good",
         status: initialData.status || "in-stock",
         featured: initialData.featured || false,
+        seo: initialData.seo || {
+          metaTitle: "",
+          metaDescription: "",
+          keywords: "",
+          schema: "Product",
+        },
       });
       setErrors({});
     } else {
@@ -66,6 +78,12 @@ export default function ProductModal({
       setFormData({
         ...formData,
         dimensions: { ...formData.dimensions, [field]: value },
+      });
+    } else if (name.startsWith("seo.")) {
+      const field = name.split(".")[1];
+      setFormData({
+        ...formData,
+        seo: { ...formData.seo, [field]: value },
       });
     } else {
       setFormData({
@@ -471,6 +489,85 @@ export default function ProductModal({
             >
               Mark as Featured Product ⭐
             </label>
+          </div>
+
+          {/* SEO Section */}
+          <div className="mb-8">
+            <h3
+              className="text-lg font-semibold mb-4"
+              style={{ color: "var(--color-royal)" }}
+            >
+              SEO Settings (Optional)
+            </h3>
+            <div className="grid grid-cols-1 gap-4">
+              <div>
+                <label
+                  className="block text-sm font-semibold mb-2"
+                  style={{ color: "var(--color-royal-brown)" }}
+                >
+                  Meta Title
+                </label>
+                <input
+                  type="text"
+                  name="seo.metaTitle"
+                  value={formData.seo?.metaTitle || ""}
+                  onChange={handleInputChange}
+                  placeholder="e.g., Marquee Dining Hall - Heritage Furniture | Royale Treasure"
+                  className="w-full px-4 py-2 rounded border focus:outline-none transition"
+                  style={{ borderColor: "var(--color-royal-border)" }}
+                  disabled={loading}
+                  maxLength="60"
+                />
+                <p className="text-xs text-gray-500 mt-1">
+                  {formData.seo?.metaTitle?.length || 0}/60 characters (ideal for search engines)
+                </p>
+              </div>
+
+              <div>
+                <label
+                  className="block text-sm font-semibold mb-2"
+                  style={{ color: "var(--color-royal-brown)" }}
+                >
+                  Meta Description
+                </label>
+                <textarea
+                  name="seo.metaDescription"
+                  value={formData.seo?.metaDescription || ""}
+                  onChange={handleInputChange}
+                  placeholder="e.g., Discover this exquisite heritage dining furniture piece. Handcrafted excellence with timeless appeal."
+                  rows="3"
+                  className="w-full px-4 py-2 rounded border focus:outline-none transition"
+                  style={{ borderColor: "var(--color-royal-border)" }}
+                  disabled={loading}
+                  maxLength="160"
+                />
+                <p className="text-xs text-gray-500 mt-1">
+                  {formData.seo?.metaDescription?.length || 0}/160 characters (ideal for search engines)
+                </p>
+              </div>
+
+              <div>
+                <label
+                  className="block text-sm font-semibold mb-2"
+                  style={{ color: "var(--color-royal-brown)" }}
+                >
+                  Keywords
+                </label>
+                <input
+                  type="text"
+                  name="seo.keywords"
+                  value={formData.seo?.keywords || ""}
+                  onChange={handleInputChange}
+                  placeholder="e.g., heritage furniture, dining hall, antique, handcrafted"
+                  className="w-full px-4 py-2 rounded border focus:outline-none transition"
+                  style={{ borderColor: "var(--color-royal-border)" }}
+                  disabled={loading}
+                />
+                <p className="text-xs text-gray-500 mt-1">
+                  Separate keywords with commas
+                </p>
+              </div>
+            </div>
           </div>
 
           {/* Footer - Action Buttons */}

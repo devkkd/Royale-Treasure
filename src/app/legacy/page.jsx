@@ -97,7 +97,7 @@ export default function LegacyPage() {
   return (
     <main className="relative w-full overflow-hidden">
       {/* ───────────────── HERO / INTRO SECTION ───────────────── */}
-      <section className="flex flex-col gap-6 px-6 py-16 max-lg:items-center max-lg:text-center lg:py-24">
+      <section className="flex flex-col gap-6 px-6 py-16 max-lg:items-center max-lg:text-center lg:py-24 lg:pl-20 lg:pt-60">
         <Reveal>
           <h1 className={h1}>Our Legacy</h1>
         </Reveal>
@@ -119,7 +119,29 @@ export default function LegacyPage() {
           </p>
         </Reveal>
       </section>
+   {/* ───────────────── SECTION A : What we believe in ───────────────── */}
+      <section className="flex flex-col lg:flex-row gap-8 lg:gap-12 px-6 py-1 max-lg:items-center max-lg:text-center">
+        <Reveal className="lg:w-1/2 flex flex-col justify-center">
+          <p className={eyebrow}>What We Believe In</p>
+          <h2 className={`${h2} mt-3 lg:mt-[1.5vw]`}>
+            Heritage is not a style,
+            <br />
+            it is a responsibility
+          </h2>
+          <p className={`${bodyS} mt-4 lg:mt-[1.8vw]`}>
+            <Lines
+              lines={[
+                "We believe every historic space, antique object, and handcrafted piece deserves an",
+                "approach that understands its past before shaping its future.",
+              ]}
+            />
+          </p>
+        </Reveal>
 
+        <Reveal delay={120} className="lg:w-1/2">
+          <img src="/images/legacy/1.png" alt="Heritage interior" className="h-auto w-full object-contain" />
+        </Reveal>
+      </section>
       {/* ───────────────── EXPERTISE HEADING ───────────────── */}
       <section className="px-6 py-8 lg:py-12 border-t border-[#2b2b2b]/10">
         <Reveal>
@@ -156,29 +178,7 @@ export default function LegacyPage() {
         ))}
       </section>
 
-      {/* ───────────────── SECTION A : What we believe in ───────────────── */}
-      <section className="flex flex-col lg:flex-row gap-8 lg:gap-12 px-6 py-16 lg:py-24 max-lg:items-center max-lg:text-center">
-        <Reveal className="lg:w-1/2 flex flex-col justify-center">
-          <p className={eyebrow}>What We Believe In</p>
-          <h2 className={`${h2} mt-3 lg:mt-[1.5vw]`}>
-            Heritage is not a style,
-            <br />
-            it is a responsibility
-          </h2>
-          <p className={`${bodyS} mt-4 lg:mt-[1.8vw]`}>
-            <Lines
-              lines={[
-                "We believe every historic space, antique object, and handcrafted piece deserves an",
-                "approach that understands its past before shaping its future.",
-              ]}
-            />
-          </p>
-        </Reveal>
-
-        <Reveal delay={120} className="lg:w-1/2">
-          <img src="/images/legacy/1.png" alt="Heritage interior" className="h-auto w-full object-contain" />
-        </Reveal>
-      </section>
+   
 
       {/* ───────────────── SECTION B : Rooted in Rajasthan ───────────────── */}
       <section className="flex flex-col lg:flex-row-reverse gap-8 lg:gap-12 px-6 py-16 lg:py-24 max-lg:items-center max-lg:text-center bg-[#f8f4ec]">
