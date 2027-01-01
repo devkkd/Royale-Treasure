@@ -4,6 +4,10 @@ import ClientWrapper from "@/components/ClientWrapper";
 export const metadata = {
   title: "Royale Treasure",
   description: "Uncovering Stories, Preserved Through Time",
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/favicon.ico",
+  },
 };
 
 export default function RootLayout({ children }) {
