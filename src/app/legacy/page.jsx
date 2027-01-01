@@ -111,7 +111,7 @@ export default function LegacyPage() {
           <p className={`${T} text-[clamp(10px,1.18vw,18px)] leading-[1.65] text-[#2b2b2b]`}>
             <Lines
               lines={[
-                "royalee Treasure is built on a deep appreciation for history, craftsmanship, and the extraordinary objects that carry stories across generations.",
+                "royale Treasure is built on a deep appreciation for history, craftsmanship, and the extraordinary objects that carry stories across generations.",
                 "For us, heritage is not something to simply preserve behind glass. It is something to understand, restore, and thoughtfully bring into the present.",
               ]}
             />
@@ -232,7 +232,7 @@ export default function LegacyPage() {
             <Lines
               lines={[
                 <>
-                  <strong>Founded in 2020 by Mr. Veer, Fort In Rajasthan</strong> is
+                  <strong>Founded in 2020 by Mr. Veer, Fort in Rajasthan</strong> is
                 </>,
                 "an Indian hospitality brand that offers the best resorts,",
                 "hotels, and Rajasthani experiences across India and",
@@ -246,11 +246,11 @@ export default function LegacyPage() {
           <p className={`${bodyS} mt-4 lg:mt-[1.1vw]`}>
             <Lines
               lines={[
-                "Fort In Rajasthan is known worldwide for its",
+                "Fort in Rajasthan is known worldwide for its",
                 "immersive Rajasthani-themed experiences, authentic",
                 "food, folk music & dance, and cultural activities. One",
                 "can join and experience the true essence of Rajasthan",
-                "at Fort In Rajasthan Village.",
+                "at Fort in Rajasthan Village.",
               ]}
             />
           </p>

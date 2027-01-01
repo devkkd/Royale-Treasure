@@ -16,9 +16,9 @@ const partners = [
   { name: "Tapri", logo: "/images/Brand Logos/22 Tapri Jaipur.png" },
   { name: "The Bagh", logo: "/images/Brand Logos/23 The Bagh Ranthambore.png" },
   { name: "SaffronStays", logo: "/images/Brand Logos/25 SaffronStays Kanota.png" },
-  { name: "Singh Vilas", logo: "/images/Brand Logos/26 Singhvilas Ranthambore.png" },
-  { name: "Dev Villas", logo: "/images/Brand Logos/27 Dev Vilas Ranthambore.png" },
-  { name: "Cotton", logo: "/images/Brand Logos/28 Cottons Jaipur.png" },
+  { name: "Singhvilas", logo: "/images/Brand Logos/26 Singhvilas Ranthambore.png" },
+  { name: "Dev Vilas", logo: "/images/Brand Logos/27 Dev Vilas Ranthambore.png" },
+  { name: "Cottons", logo: "/images/Brand Logos/28 Cottonss Jaipur.png" },
   { name: "Soma Shop", logo: "/images/Brand Logos/30 Soma Shop Jaipur.png" },
   { name: "Mandawa", logo: "/images/Brand Logos/31 Mandawa Haveli.png" },
   { name: "Infinity Kanha", logo: "/images/Brand Logos/32 Infinity Kanha Wilderness.png" },
@@ -128,8 +128,8 @@ export default function OurPartners() {
       {/* ── Additional Partners ── */}
       <div className="mt-[4vw] px-[5%] text-center">
         <p className="font-['Times_New_Roman'] text-[clamp(10px,0.95vw,14px)] leading-[1.6] text-[#2b2b2b] max-w-[800px] mx-auto">
-          Also worked with <strong>Kingdom of Dreams</strong>, <strong>Jaipur Literature Festival</strong> (18 Years), 
-          <strong>Jaigarh Heritage Festival</strong>, <strong>Mumbai Airport Terminal 2</strong>, and many more prestigious institutions.
+          Also worked with <strong>Kingdom of Dreams</strong>, <strong>Jaipur Literature Festival</strong> (18 Years),
+          <strong> Jaigarh Heritage Festival</strong>, <strong>Mumbai Airport Terminal 2</strong>, and many more prestigious institutions.
         </p>
       </div>
     </section>

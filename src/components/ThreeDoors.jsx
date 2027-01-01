@@ -4,10 +4,10 @@ const ORANGE = "text-[#B5651D]";
 
 const doors = [
   {
-    title: "royalee Treasure",
+    title: "royale Treasure",
     text: "Objects & Interiors, Given New Rooms to Live in.",
     img: "/images/collection-right.png",
-    alt: "royalee Treasure",
+    alt: "royale Treasure",
     imgW: "md:w-[15.2vw]", // image widths follow the Figma sizes
   },
   {
@@ -37,7 +37,7 @@ export default function ThreeDoors() {
         <h2
           className={`${T} mt-[1.6vw] text-[clamp(22px,2.67vw,44px)] font-normal uppercase leading-[1.2] text-[#651A1A]`}
         >
-          Three Doors One Belief
+          Three Doors, One Belief
         </h2>
       </div>
 

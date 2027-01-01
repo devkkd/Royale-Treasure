@@ -672,7 +672,7 @@ function ProductModalContent({
                   name="seo.metaTitle"
                   value={formData.seo?.metaTitle || ""}
                   onChange={handleInputChange}
-                  placeholder="e.g., Marquee Dining Hall - Heritage Furniture | royalee Treasure"
+                  placeholder="e.g., Marquee Dining Hall - Heritage Furniture | royale Treasure"
                   className="w-full px-4 py-2 rounded border focus:outline-none transition"
                   style={{ borderColor: "var(--color-royale-border)" }}
                   disabled={loading}

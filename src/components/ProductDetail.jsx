@@ -54,9 +54,8 @@ function Gallery({ images, title }) {
               onClick={() => setActive(i)}
               aria-label={`Show photo ${i + 1}`}
               aria-current={i === safeIndex}
-              className={`aspect-[47/44] w-[clamp(52px,6.1vw,92px)] shrink-0 overflow-hidden outline outline-1 outline-offset-2 transition-all duration-300 ${
-                i === safeIndex ? "outline-[#651A1A]" : "outline-transparent hover:outline-[#651A1A]/40"
-              }`}
+              className={`aspect-[47/44] w-[clamp(52px,6.1vw,92px)] shrink-0 overflow-hidden outline outline-1 outline-offset-2 transition-all duration-300 ${i === safeIndex ? "outline-[#651A1A]" : "outline-transparent hover:outline-[#651A1A]/40"
+                }`}
             >
               <img src={src} alt="" className="h-full w-full object-cover" />
             </button>
@@ -101,9 +100,9 @@ export default function ProductDetail({ product: p, related = [] }) {
     Array.isArray(p.intro) && p.intro.length > 0
       ? p.intro
       : (p.description || "")
-          .split(/\n\s*\n/)
-          .map((t) => t.trim())
-          .filter(Boolean);
+        .split(/\n\s*\n/)
+        .map((t) => t.trim())
+        .filter(Boolean);
 
   const features =
     Array.isArray(p.details?.features) && p.details.features.length > 0
@@ -135,7 +134,7 @@ export default function ProductDetail({ product: p, related = [] }) {
             </div>
 
             <p className={`${T} mt-4 text-[clamp(12px,1.35vw,20px)] font-bold leading-[1.4] text-[#2b2b2b] lg:mt-[1.2vw]`}>
-              Estimated Price Range :
+              Estimated Price Range:
             </p>
             <p className={`${T} mt-1 text-[clamp(13px,1.45vw,22px)] font-bold leading-[1.4] text-[#2b2b2b] lg:mt-[0.4vw]`}>
               {price}
@@ -145,7 +144,7 @@ export default function ProductDetail({ product: p, related = [] }) {
               href={enquiryHref}
               className={`${T} mt-5 flex h-12 w-full items-center justify-center bg-[#651A1A] px-4 text-[clamp(10px,1.22vw,17px)] font-bold uppercase tracking-[0.02em] text-white transition-colors duration-300 hover:bg-[#4d1313] lg:mt-[2.7vw] lg:h-[4.1vw]`}
             >
-              Get Product Enquiry
+              Send Product Enquiry
             </Link>
 
             <div className="mt-5 lg:mt-[2.5vw]">

@@ -90,8 +90,8 @@ export default function Header() {
       {/* ── Header ── */}
       <header
         className={`fixed top-0 left-0 right-0 z-50 border w-full transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-in-out ${solidBg
-            ? "border-b border-[#2b2b2b]/10 bg-[#f8f4ec]/90 shadow-[0_8px_30px_-16px_rgba(0,0,0,0.25)] supports-[backdrop-filter]:bg-[#f8f4ec]/45 supports-[backdrop-filter]:backdrop-blur-xl supports-[backdrop-filter]:backdrop-saturate-150"
-            : "border-b border-transparent bg-transparent backdrop-blur-none"
+          ? "border-b border-[#2b2b2b]/10 bg-[#f8f4ec]/90 shadow-[0_8px_30px_-16px_rgba(0,0,0,0.25)] supports-[backdrop-filter]:bg-[#f8f4ec]/45 supports-[backdrop-filter]:backdrop-blur-xl supports-[backdrop-filter]:backdrop-saturate-150"
+          : "border-b border-transparent bg-transparent backdrop-blur-none"
           }`}
       >
         <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-6 py-2 lg:px-8">
@@ -112,7 +112,7 @@ export default function Header() {
           >
             <Image
               src="/logo.png"
-              alt="royalee Treasure"
+              alt="royale Treasure"
               width={120}
               height={100}
               priority
@@ -175,7 +175,7 @@ export default function Header() {
         {/* Top: logo + close */}
         <div className="flex items-center justify-between px-6 py-3 border-b border-[#2b2b2b]/10">
           <Link href="/" onClick={close}>
-            <Image src="/logo.png" alt="royalee Treasure" width={72} height={60} className="h-auto w-[72px]" />
+            <Image src="/logo.png" alt="royale Treasure" width={72} height={60} className="h-auto w-[72px]" />
           </Link>
           <button
             type="button"
@@ -224,8 +224,8 @@ export default function Header() {
           <a href="tel:+919314065354" className="block hover:text-[#651A1A] transition-colors">
             +91-9829065354
           </a>
-          <a href="mailto:theroyaleeindia@gmail.com" className="block hover:text-[#651A1A] transition-colors">
-            theroyaleeindia@gmail.com
+          <a href="mailto:theroyaleindia@gmail.com" className="block hover:text-[#651A1A] transition-colors">
+            theroyaleindia@gmail.com
           </a>
         </div>
       </aside>

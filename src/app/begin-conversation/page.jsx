@@ -568,7 +568,7 @@ export default function BeginConversationPage() {
 
     // ── Build WhatsApp message ──
     const lines = [
-      `*New Enquiry – royalee Treasure*`,
+      `*New Enquiry – royale Treasure*`,
       ``,
       `*Name:* ${form.name.trim()}`,
       `*Email:* ${form.email.trim()}`,

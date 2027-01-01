@@ -32,7 +32,7 @@ const A = ({ href, children }) => (
 );
 
 const mainLinks = [
-  { label: "royalee Treasure", href: "/" },
+  { label: "royale Treasure", href: "/" },
   { label: "Legacy", href: "/legacy" },
   { label: "Contact Us", href: "/contact-us" },
   { label: "Begin Conversation", href: "/begin-conversation" },
@@ -51,14 +51,14 @@ const trusted = [
   "Jaipur Literature Festival",
   "Jaigarh Heritage Festival",
   "Vedanta",
-  "royalee Fables",
+  "Royal Fables",
   "Fairmont Jaipur",
   "Chokhi Dhani",
   "Kingdom of Dreams",
   "Mumbai Airport T2",
-  "Singhvillas",
+  "Singhvilas",
   "Ranthambore",
-  "Kahna Earth Lodge",
+  "Kanha Earth Lodge",
   "Chomu Palace",
 ];
 
@@ -99,18 +99,18 @@ export default function Footer() {
       <div className="flex flex-col items-center px-6 pb-6 pt-8 md:px-[5%] md:pb-[1.45vw] md:pt-[2.6vw] text-center">
         <img
           src="/images/footer-logo.png"
-          alt="royalee Treasure"
+          alt="royale Treasure"
           className="h-auto w-[120px] md:w-[16.5vw] md:min-w-[130px] object-contain"
         />
 
         <p className={`${serif} mt-4 md:mt-[2vw] text-[13px] md:text-[clamp(12px,1.5vw,24px)] font-bold uppercase leading-[1.4] ${RED}`}>
-          Object d'Art · Furniture · Jewels · Textiles · Interiors · Concept
+          Objet d'Art · Furniture · Jewels · Textiles · Interiors · Concept
         </p>
 
         <p className={`${para} mt-4 md:mt-[1.75vw] max-w-full md:max-w-[74vw]`}>
           <Lines
             lines={[
-              "royalee Treasure is a Jaipur-based design and curation house with over 25 years of experience in luxury interiors, heritage hospitality,",
+              "royale Treasure is a Jaipur-based design and curation house with over 25 years of experience in luxury interiors, heritage hospitality,",
               "rare artefacts, and turnkey project execution blending heritage aesthetics with contemporary luxury to create timeless spaces",
               "that reflect culture, elegance and individuality.",
             ]}
@@ -125,7 +125,7 @@ export default function Footer() {
         <p className={`${serif} text-[11px] md:text-[clamp(8.5px,0.98vw,15px)] font-bold uppercase leading-[1.7] ${RED}`}>
           <Lines
             lines={[
-              "A Jaipur-based design and curation house with over 25 years of experience in luxury interiors, heritage hospitality, rare artifacts, and",
+              "A Jaipur-based design and curation house with over 25 years of experience in luxury interiors, heritage hospitality, rare artefacts, and",
               "turnkey project execution.\u00A0 50+ projects delivered across India and abroad.",
             ]}
           />
@@ -175,7 +175,7 @@ export default function Footer() {
           </p>
           <p className={`${small} mt-[1.35vw]`}>
             {/* <A href="mailto:info@royaletreasure.com">info@royaletreasure.com</A><br /> */}
-            <A href="mailto:theroyaleeindia@gmail.com">theroyaleeindia@gmail.com</A>
+            <A href="mailto:theroyaleindia@gmail.com">theroyaleindia@gmail.com</A>
           </p>
           <p className={`${small} mt-[1.35vw]`}>
             <A href="https://www.royaletreasure.com">www.royaletreasure.com</A><br />
@@ -224,7 +224,7 @@ export default function Footer() {
             <A href="tel:+919829065354">+91 9829065354</A>
             <A href="tel:+919413345495">+91 9413345495</A>
             {/* <A href="mailto:info@royaletreasure.com">info@royaletreasure.com</A> */}
-            <A href="mailto:theroyaleeindia@gmail.com">theroyaleeindia@gmail.com</A>
+            <A href="mailto:theroyaleindia@gmail.com">theroyaleindia@gmail.com</A>
             <A href="https://www.royaletreasure.com">www.royaletreasure.com</A>
           </div>
         </MobileAccordion>
@@ -240,7 +240,7 @@ export default function Footer() {
             <Fragment key={t}>
               {t}
               {i < trusted.length - 1 && " · "}
-              {t === "Singhvillas" && <br className="hidden md:block" />}
+              {t === "Singhvilas" && <br className="hidden md:block" />}
             </Fragment>
           ))}
         </p>
@@ -250,7 +250,7 @@ export default function Footer() {
 
       {/* ── 5. Copyright ── */}
       <div className="px-6 pb-8 pt-5 md:px-[5%] md:pb-[2vw] md:pt-[1.65vw] text-center">
-        <p className={small}>© {year} royalee Treasures · All rights reserved · Jaipur, Rajasthan, India</p>
+        <p className={small}>© {year} royale Treasures · All rights reserved · Jaipur, Rajasthan, India</p>
 
         <p className={`${serif} mt-4 md:mt-[1.8vw] text-[12px] md:text-[clamp(11px,1.72vw,28px)] font-bold uppercase leading-[1.3] ${RED}`}>
           "The finest things were made to last if only someone cares enough to ensure they do."

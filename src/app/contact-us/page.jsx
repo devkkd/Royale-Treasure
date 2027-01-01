@@ -126,7 +126,7 @@ export default function ContactPage() {
 
           {/* Main showroom */}
           <Row label="Main Showroom" className="mt-4 lg:mt-[1.4vw]">
-            <p className={`${T} text-[clamp(14px,1.65vw,26px)] font-bold leading-[1.4] ${MAROON}`}>royalee Treasures</p>
+            <p className={`${T} text-[clamp(14px,1.65vw,26px)] font-bold leading-[1.4] ${MAROON}`}>royale Treasures</p>
             <p className={`${note} mt-2 lg:mt-[1vw]`}>
               <Lines
                 lines={[
@@ -173,8 +173,8 @@ export default function ContactPage() {
           {/* Email */}
           <Row label="Email" bold className="mt-6 lg:mt-[2.4vw]">
             <p className={value}>
-              <a href="mailto:theroyaleeindia@gmail.com" className="transition-opacity duration-300 hover:opacity-70">
-                theroyaleeindia@gmail.com
+              <a href="mailto:theroyaleindia@gmail.com" className="transition-opacity duration-300 hover:opacity-70">
+                theroyaleindia@gmail.com
               </a>
             </p>
             <p className={`${note} mt-2 lg:mt-[1vw]`}>
@@ -187,7 +187,7 @@ export default function ContactPage() {
         <Reveal delay={150}>
           <div className="relative aspect-[357/383] w-full overflow-hidden bg-[#ece8e1] max-lg:aspect-[4/3]">
             <iframe
-              title="royalee Treasure – 5 Jacob Road, Civil Lines, Jaipur"
+              title="royale Treasure – 5 Jacob Road, Civil Lines, Jaipur"
               src={MAP_SRC}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

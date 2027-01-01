@@ -13,8 +13,8 @@ export function getProductMetadata(product) {
   const productUrl = `${baseUrl}/shop-heritage/${product.slug}`;
 
   // Use SEO fields if provided, otherwise generate from product data
-  const metaTitle = seo.metaTitle || `${product.name || product.title} - royalee Treasure`;
-  const metaDescription = seo.metaDescription || `${product.tagline || product.description?.substring(0, 100) || "Heritage piece"} - royalee Treasure`;
+  const metaTitle = seo.metaTitle || `${product.name || product.title} - royale Treasure`;
+  const metaDescription = seo.metaDescription || `${product.tagline || product.description?.substring(0, 100) || "Heritage piece"} - royale Treasure`;
   const keywords = seo.keywords || `${product.category}, ${product.subcategory}, heritage, antique`.toLowerCase();
 
   return {
@@ -72,7 +72,7 @@ export function getProductSchema(product) {
     image: image,
     brand: {
       "@type": "Brand",
-      name: "royalee Treasure",
+      name: "royale Treasure",
     },
     offers: {
       "@type": "Offer",
@@ -81,14 +81,14 @@ export function getProductSchema(product) {
       price: product.priceRange?.min || "Contact for price",
       priceValidUntil: new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0],
       availability: `https://schema.org/${product.status === "in-stock"
-          ? "InStock"
-          : product.status === "low-stock"
-            ? "LimitedAvailability"
-            : "OutOfStock"
+        ? "InStock"
+        : product.status === "low-stock"
+          ? "LimitedAvailability"
+          : "OutOfStock"
         }`,
       seller: {
         "@type": "Organization",
-        name: "royalee Treasure",
+        name: "royale Treasure",
       },
     },
     ...(product.material && { material: product.material }),

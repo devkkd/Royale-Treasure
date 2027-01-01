@@ -114,7 +114,7 @@
 
 // //         {/* images row */}
 // //         <div className="relative flex-1 mt-4">
-// //           <img src="/images/hero-left.png" alt="royale Treasure store"
+// //           <img src="/images/hero-left.png" alt="Royale Treasure store"
 // //             className="absolute bottom-5 left-0 w-[62%] object-contain" />
 // //           <p className={`${cursive} text-[11px] absolute left-[8%] top-[30%] z-10 max-w-[30%]`}>
 // //             Objects hold the stories we forgot.
@@ -150,7 +150,7 @@
 // //         <p className={`${cursive} text-[clamp(16px,1.47vw,23px)]`}>A finer way to experience time.</p>
 // //       </Px>
 // //       <Px speed={0} className="hidden lg:block absolute bottom-7 left-[1%] w-[42%]">
-// //         <img src="/images/hero-left.png" alt="royale Treasure store" className="h-auto w-full object-contain" />
+// //         <img src="/images/hero-left.png" alt="Royale Treasure store" className="h-auto w-full object-contain" />
 // //       </Px>
 // //       <Px speed={4} className="hidden lg:block absolute left-[24.5%] top-[37%] z-10">
 // //         <p className={`${cursive} text-[clamp(16px,1.55vw,22px)]`}>Objects hold the stories<br />we forgot.</p>
@@ -183,7 +183,7 @@
 // //         <h2 className={`${h2} ${MAROON} mt-2`}>
 // //           Every Story<br /><span className={ORANGE}>Begins Somewhere</span>
 // //         </h2>
-// //         <p className={`${body} font-bold mt-4`}>royalee Treasure began with more than a collection of objects</p>
+// //         <p className={`${body} font-bold mt-4`}>royale Treasure began with more than a collection of objects</p>
 // //         <p className={`${body} mt-2`}>
 // //           It began with curiosity - for forgotten spaces, extraordinary craftsmanship, and stories waiting to be remembered.
 // //         </p>
@@ -634,7 +634,7 @@
 //         </p>
 
 //         <div className="relative flex-1 mt-4">
-//           <img src="/images/hero-left.png" alt="royale Treasure store"
+//           <img src="/images/hero-left.png" alt="Royale Treasure store"
 //             className="absolute bottom-1 left-0 w-[62%] object-contain" />
 //           <p className={`${cursive} text-[11px] absolute left-[8%] top-[30%] z-10 max-w-[30%]`}>
 //             A thing of beauty is a joy forever
@@ -670,7 +670,7 @@
 //           <p className={`${cursive} text-[clamp(14px,calc(var(--u)*1.56),23px)]`}>A finer way to experience time.</p>
 //         </Px>
 //         <Px speed={0} className="absolute bottom-0 left-[-5%] w-[40%]">
-//           <img src="/images/hero-left.png" alt="royale Treasure store" className="h-auto w-full object-contain" />
+//           <img src="/images/hero-left.png" alt="Royale Treasure store" className="h-auto w-full object-contain" />
 //         </Px>
 //         <Px speed={4} className="absolute left-[18.5%] top-[calc(var(--u)*13)] z-10">
 //           <p className={`${cursive} text-[clamp(24px,calc(var(--u)*1.55),22px)]`}>A thing of beauty is a <br />joy forever.</p>
@@ -704,7 +704,7 @@
 //         <h2 className={`${h2} ${MAROON} mt-2`}>
 //           Every Story<br /><span className={ORANGE}>Begins Somewhere</span>
 //         </h2>
-//         <p className={`${body} font-bold mt-4`}>royalee Treasure began with more than a collection of objects</p>
+//         <p className={`${body} font-bold mt-4`}>royale Treasure began with more than a collection of objects</p>
 //         <p className={`${body} mt-2`}>
 //           It began with curiosity - for forgotten spaces, extraordinary craftsmanship, and stories waiting to be remembered.
 //         </p>
@@ -1208,7 +1208,7 @@ export function HeroSlide({ vertical = false }) {
         </p>
 
         <div className="relative flex-1 mt-4 min-h-[220px]">
-          <img src="/images/hero-left.png" alt="royale Treasure store"
+          <img src="/images/hero-left.png" alt="Royale Treasure store"
             className="absolute bottom-1 left-0 w-[62%] object-contain" />
           <p className={`${cursive} text-[14px] absolute left-[8%] top-[30%] z-10 max-w-[34%]`}>
             A thing of beauty is a joy forever
@@ -1244,7 +1244,7 @@ export function HeroSlide({ vertical = false }) {
           <p className={`${cursive} text-[clamp(14px,calc(var(--u)*1.56),23px)]`}>A finer way to experience time.</p>
         </Px>
         <Px speed={0} className="absolute bottom-0 left-[-5%] w-[40%]">
-          <img src="/images/hero-left.png" alt="royale Treasure store" className="h-auto w-full object-contain" />
+          <img src="/images/hero-left.png" alt="Royale Treasure store" className="h-auto w-full object-contain" />
         </Px>
         <Px speed={4} className="absolute left-[18.5%] top-[calc(var(--u)*13)] z-10">
           <p className={`${cursive} text-[clamp(24px,calc(var(--u)*1.55),22px)]`}>A thing of beauty is a <br />joy forever.</p>
@@ -1278,7 +1278,7 @@ export function StorySlide({ vertical = false }) {
         <h2 className={`${h2} ${MAROON} mt-2`}>
           Every Story<br /><span className={ORANGE}>Begins Somewhere</span>
         </h2>
-        <p className={`${body} font-bold mt-4`}>royalee Treasure began with more than a collection of objects</p>
+        <p className={`${body} font-bold mt-4`}>royale Treasure began with more than a collection of objects</p>
         <p className={`${body} mt-2`}>
           It began with curiosity - for forgotten spaces, extraordinary craftsmanship, and stories waiting to be remembered.
         </p>
