@@ -181,7 +181,7 @@ export default function LegacyPage() {
    
 
       {/* ───────────────── SECTION B : Rooted in Rajasthan ───────────────── */}
-      <section className="flex flex-col lg:flex-row-reverse gap-8 lg:gap-12 px-6 py-16 lg:py-24 max-lg:items-center max-lg:text-center bg-[#f8f4ec]">
+      <section className="flex flex-col lg:flex-row-reverse gap-8 lg:gap-12 px-6 py-16 lg:py-24 max-lg:items-center max-lg:text-center">
         <Reveal className="lg:w-1/2 flex flex-col justify-center">
           <p className={eyebrow}>Rooted in Rajasthan</p>
           <h2 className={`${h2} mt-3 lg:mt-[1.5vw]`}>

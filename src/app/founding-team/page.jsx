@@ -328,7 +328,7 @@ export default function FoundingTeamPage() {
 
       </main>
 
-      <Footer />
+      {/* <Footer /> */}
     </>
   );
 }

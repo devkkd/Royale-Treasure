@@ -223,7 +223,7 @@ export default function Header() {
         {/* Contact info */}
         <div className="px-6 pb-8 pt-5 font-['Times_New_Roman'] text-[12px] leading-[1.7] text-[#2b2b2b]/60 border-t border-[#2b2b2b]/10">
           <a href="tel:+919314065354" className="block hover:text-[#651A1A] transition-colors">
-            +91 93140 65354
+            +91-9829065354
           </a>
           <a href="mailto:theroyaleindia@gmail.com" className="block hover:text-[#651A1A] transition-colors">
             theroyaleindia@gmail.com

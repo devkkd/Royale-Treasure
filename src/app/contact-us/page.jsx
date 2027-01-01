@@ -151,11 +151,11 @@ export default function ContactPage() {
           <Row label="Telephone" bold className="mt-6 lg:mt-[2.7vw]">
             <p className={value}>
               <a href="tel:+919314065354" className="transition-opacity duration-300 hover:opacity-70">
-                +91 93140 65354
+                +91-9829065354
               </a>
               <br />
               <a href="tel:+911414035354" className="transition-opacity duration-300 hover:opacity-70">
-                0141 4035354
+                0141-4035354
               </a>
             </p>
             <p className={`${note} mt-3 lg:mt-[3.1vw]`}>

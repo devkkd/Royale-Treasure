@@ -162,8 +162,8 @@ export default function Footer() {
           <p className={small}><Lines lines={["5 Jacob Road, Civil Lines\u00A0 Jaipur,", "Rajasthan India"]} /></p>
           <p className={`${smallBold} mt-[1.35vw]`}>Design Studio</p>
           <p className={small}><Lines lines={["A 131, First Floor, Ram Lane No. 4", "Jaipur, India"]} /></p>
-          <p className={`${smallBold} mt-[1.35vw]`}>O'D Gulabee Jaipur</p>
-          <p className={small}><Lines lines={["The Kanota Courtyard\u00A0 Narain", "Niwas, Jaipur"]} /></p>
+          {/* <p className={`${smallBold} mt-[1.35vw]`}>O'D Gulabee Jaipur</p>
+          <p className={small}><Lines lines={["The Kanota Courtyard\u00A0 Narain", "Niwas, Jaipur"]} /></p> */}
         </div>
 
         {/* col 4 */}
@@ -213,10 +213,10 @@ export default function Footer() {
               <p className="font-bold text-[#1f1f1f]">Design Studio</p>
               <p>A 131, First Floor, Ram Lane No. 4, Jaipur, India</p>
             </div>
-            <div>
+            {/* <div>
               <p className="font-bold text-[#1f1f1f]">O'D Gulabee Jaipur</p>
               <p>The Kanota Courtyard, Narain Niwas, Jaipur</p>
-            </div>
+            </div> */}
           </div>
         </MobileAccordion>
 
