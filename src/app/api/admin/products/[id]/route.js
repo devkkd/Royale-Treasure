@@ -58,6 +58,7 @@ export async function PUT(req, { params }) {
       return NextResponse.json({ message: auth.error }, { status: auth.status });
     }
 
+    const existing = productController.getProductById(id);
     const body = await req.json();
     const result = productController.updateProduct(id, body);
 
@@ -69,9 +70,14 @@ export async function PUT(req, { params }) {
     }
 
     revalidatePath("/shop-heritage");
+    if (existing?.slug && existing.slug !== result.slug) {
+      revalidatePath(`/shop-heritage/${existing.slug}`);
+    }
     revalidatePath(`/shop-heritage/${result.slug}`);
 
-    return NextResponse.json(result);
+    return NextResponse.json(result, {
+      headers: { "Cache-Control": "no-store" },
+    });
   } catch (error) {
     console.error("Update product error:", error);
     return NextResponse.json(

@@ -7,7 +7,7 @@ img = Image.open(logo_path)
 # Convert to RGB if it has alpha channel
 if img.mode in ('RGBA', 'LA', 'P'):
     # Create white background
-    background = Image.new('RGB', img.size, (242, 237, 232))  # Royale cream color
+    background = Image.new('RGB', img.size, (242, 237, 232))  # royalee cream color
     if img.mode == 'P':
         img = img.convert('RGBA')
     background.paste(img, mask=img.split()[-1] if img.mode in ('RGBA', 'LA') else None)

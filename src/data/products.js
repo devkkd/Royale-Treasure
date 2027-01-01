@@ -89,7 +89,7 @@ export const products = [
         { title: "Delivery arrangements:", text: "Timelines may vary depending on the destination, product availability, and transportation requirements." },
       ],
       closing:
-        "For delivery confirmation and further assistance, please contact Royale Treasure with your location and product details.",
+        "For delivery confirmation and further assistance, please contact royalee Treasure with your location and product details.",
     },
   },
 
@@ -155,7 +155,7 @@ export const products = [
         { title: "Delivery arrangements:", text: "Timelines may vary depending on the destination, product availability, and transportation requirements." },
       ],
       closing:
-        "For delivery confirmation and further assistance, please contact Royale Treasure with your location and product details.",
+        "For delivery confirmation and further assistance, please contact royalee Treasure with your location and product details.",
     },
   },
 
@@ -221,7 +221,7 @@ export const products = [
         { title: "Delivery arrangements:", text: "Timelines may vary depending on the destination, product availability, and transportation requirements." },
       ],
       closing:
-        "For delivery confirmation and further assistance, please contact Royale Treasure with your location and product details.",
+        "For delivery confirmation and further assistance, please contact royalee Treasure with your location and product details.",
     },
   },
 ];

@@ -46,17 +46,17 @@ export default function AdminSettings() {
   return (
     <AdminLayout user={user}>
       <div>
-        <h1 className="text-3xl font-bold mb-8" style={{ color: "var(--color-royal)" }}>
+        <h1 className="text-3xl font-bold mb-8" style={{ color: "var(--color-royale)" }}>
           Settings
         </h1>
         <div
           className="rounded-lg p-6 border"
           style={{
-            background: "var(--color-royal-cream)",
-            borderColor: "var(--color-royal-border)",
+            background: "var(--color-royale-cream)",
+            borderColor: "var(--color-royale-border)",
           }}
         >
-          <p style={{ color: "var(--color-royal-brown)" }}>
+          <p style={{ color: "var(--color-royale-brown)" }}>
             Settings coming soon...
           </p>
         </div>

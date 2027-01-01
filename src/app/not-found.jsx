@@ -1,10 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
 
-const T       = "font-['Times_New_Roman']";
+const T = "font-['Times_New_Roman']";
 const cursive = "font-['Cedarville_Cursive']";
-const MAROON  = "text-[#651A1A]";
-const ORANGE  = "text-[#B5651D]";
+const MAROON = "text-[#651A1A]";
+const ORANGE = "text-[#B5651D]";
 
 export default function NotFound() {
   return (
@@ -37,7 +37,7 @@ export default function NotFound() {
         {/* Logo */}
         {/* <Image
           src="/logo.png"
-          alt="Royal Treasure"
+          alt="royale Treasure"
           width={90}
           height={90}
           priority

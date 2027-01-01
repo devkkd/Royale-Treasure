@@ -1,7 +1,7 @@
 import "../globals.css";
 
 export const metadata = {
-  title: "Royal Treasure Admin",
+  title: "Royale Treasure Admin",
   description: "Admin Panel",
 };
 

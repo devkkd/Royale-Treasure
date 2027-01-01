@@ -14,7 +14,7 @@ npm run dev
 
 ### 3. Access Admin Panel
 - **URL**: http://localhost:3000/admin/login
-- **Email**: admin@royaltreasure.com
+- **Email**: admin@royaletreasure.com
 - **Password**: admin@123
 
 ## Project Structure
@@ -63,7 +63,7 @@ src/app/api/admin/
 ✅ **Admin Login** - Secure authentication with JWT
 ✅ **Dashboard** - Overview with stats cards
 ✅ **Sidebar Navigation** - Collapsible menu with icons
-✅ **Theme Matching** - Uses Royal Treasure color scheme
+✅ **Theme Matching** - Uses royale Treasure color scheme
 ✅ **Protected Routes** - Token-based access control
 ✅ **Session Management** - LocalStorage for auth tokens
 ✅ **Responsive Design** - Works on desktop and tablet
@@ -73,10 +73,10 @@ src/app/api/admin/
 All components use CSS variables from `globals.css`:
 
 ```css
---color-royal: #651a1a          /* Maroon */
---color-royal-gold: #b5651d     /* Orange/Gold */
---color-royal-cream: #f2ede8    /* Cream background */
---color-royal-brown: #3a2a1a    /* Dark brown */
+--color-royale: #651a1a          /* Maroon */
+--color-royale-gold: #b5651d     /* Orange/Gold */
+--color-royale-cream: #f2ede8    /* Cream background */
+--color-royale-brown: #3a2a1a    /* Dark brown */
 ```
 
 **Result**: Admin panel perfectly matches the website theme!
@@ -86,7 +86,7 @@ All components use CSS variables from `globals.css`:
 ### Model (Admin.js)
 Handles database operations:
 ```javascript
-AdminModel.findByEmail("admin@royaltreasure.com")
+AdminModel.findByEmail("admin@royaletreasure.com")
 AdminModel.getAll()
 AdminModel.create({name, email, password})
 ```
@@ -111,7 +111,7 @@ GET /api/admin/stats       → authController.getStats()
 
 | Field | Value |
 |-------|-------|
-| Email | admin@royaltreasure.com |
+| Email | admin@royaletreasure.com |
 | Password | admin@123 |
 
 > ⚠️ Change these in production!
@@ -120,7 +120,7 @@ GET /api/admin/stats       → authController.getStats()
 
 Add to `.env.local`:
 ```
-JWT_SECRET=royal-treasure-admin-secret-key-change-in-production-123456
+JWT_SECRET=royale-treasure-admin-secret-key-change-in-production-123456
 ```
 
 ## How It Works
@@ -153,7 +153,7 @@ Admin data stored in `data/admins.json`:
   {
     "id": 1,
     "name": "Admin",
-    "email": "admin@royaltreasure.com",
+    "email": "admin@royaletreasure.com",
     "password": "admin@123"
   }
 ]
@@ -165,8 +165,8 @@ Admin data stored in `data/admins.json`:
 Edit `data/admins.json`:
 ```json
 [
-  { "id": 1, "name": "Admin", "email": "admin@royaltreasure.com", "password": "admin@123" },
-  { "id": 2, "name": "Manager", "email": "manager@royaltreasure.com", "password": "pass123" }
+  { "id": 1, "name": "Admin", "email": "admin@royaletreasure.com", "password": "admin@123" },
+  { "id": 2, "name": "Manager", "email": "manager@royaletreasure.com", "password": "pass123" }
 ]
 ```
 

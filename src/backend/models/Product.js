@@ -118,14 +118,23 @@ function buildProductRecord(data, products, existing = null) {
     data.description !== undefined ? data.description : existing?.description || ""
   ).trim();
 
+  const descriptionChanged =
+    existing !== null &&
+    data.description !== undefined &&
+    description !== (existing.description || "").trim();
+
+  const descriptionParagraphs = description
+    ? description.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
+    : [];
+
   const intro =
     Array.isArray(data.intro) && data.intro.length > 0
       ? data.intro
+      : descriptionChanged
+      ? descriptionParagraphs
       : existing?.intro && existing.intro.length > 0
       ? existing.intro
-      : description
-      ? description.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
-      : [];
+      : descriptionParagraphs;
 
   const featuresInput = data.details?.features ?? data.features;
   const features = Array.isArray(featuresInput)
@@ -133,12 +142,14 @@ function buildProductRecord(data, products, existing = null) {
     : existing?.details?.features;
 
   const details =
-    data.details || features
+    data.details || features || descriptionChanged
       ? {
           lead: data.details?.lead || existing?.details?.lead || name,
           paragraphs:
             Array.isArray(data.details?.paragraphs) && data.details.paragraphs.length > 0
               ? data.details.paragraphs
+              : descriptionChanged
+              ? descriptionParagraphs
               : existing?.details?.paragraphs || intro,
           features: features || [],
         }

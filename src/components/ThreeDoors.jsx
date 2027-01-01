@@ -4,10 +4,10 @@ const ORANGE = "text-[#B5651D]";
 
 const doors = [
   {
-    title: "Royale Treasure",
+    title: "royalee Treasure",
     text: "Objects & Interiors, Given New Rooms to Live in.",
     img: "/images/collection-right.png",
-    alt: "Royale Treasure",
+    alt: "royalee Treasure",
     imgW: "md:w-[15.2vw]", // image widths follow the Figma sizes
   },
   {

@@ -38,11 +38,11 @@ export default function DashboardContent({ user }) {
       <div className="mb-8">
         <h1
           className="text-3xl font-bold mb-2"
-          style={{ color: "var(--color-royal)" }}
+          style={{ color: "var(--color-royale)" }}
         >
           Dashboard
         </h1>
-        <p style={{ color: "var(--color-royal-brown-mid)" }}>
+        <p style={{ color: "var(--color-royale-brown-mid)" }}>
           Welcome back! Here&apos;s an overview of your products.
         </p>
       </div>
@@ -50,33 +50,33 @@ export default function DashboardContent({ user }) {
       {/* Products Status */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-6">
-          <FiPackage size={24} style={{ color: "var(--color-royal)" }} />
+          <FiPackage size={24} style={{ color: "var(--color-royale)" }} />
           <h2
             className="text-2xl font-bold"
-            style={{ color: "var(--color-royal)" }}
+            style={{ color: "var(--color-royale)" }}
           >
             Product Status
           </h2>
         </div>
 
         {loading ? (
-          <div style={{ color: "var(--color-royal-brown)" }}>Loading products...</div>
+          <div style={{ color: "var(--color-royale-brown)" }}>Loading products...</div>
         ) : products.length === 0 ? (
           <div
             className="rounded-lg p-6 border text-center"
-            // style={{
-            //   background: "var(--color-royal-cream)",
-            //   borderColor: "var(--color-royal-border)",
-            // }}
+          // style={{
+          //   background: "var(--color-royale-cream)",
+          //   borderColor: "var(--color-royale-border)",
+          // }}
           >
             <FiPackage
               size={40}
               style={{
-                color: "var(--color-royal-gold)",
+                color: "var(--color-royale-gold)",
                 margin: "0 auto 10px",
               }}
             />
-            <p style={{ color: "var(--color-royal-brown)" }}>
+            <p style={{ color: "var(--color-royale-brown)" }}>
               No products available yet.
             </p>
           </div>
@@ -93,7 +93,7 @@ export default function DashboardContent({ user }) {
       <div className="mt-12">
         <h2
           className="text-2xl font-bold mb-6"
-          style={{ color: "var(--color-royal)" }}
+          style={{ color: "var(--color-royale)" }}
         >
           Quick Stats
         </h2>
@@ -144,33 +144,33 @@ function ProductStatusCard({ product }) {
   return (
     <div
       className="rounded-lg p-6 border hover:shadow-lg transition"
-      // style={{
-      //   background: "var(--color-royal-cream)",
-      //   borderColor: "var(--color-royal-border)",
-      // }}
+    // style={{
+    //   background: "var(--color-royale-cream)",
+    //   borderColor: "var(--color-royale-border)",
+    // }}
     >
       <div className="flex items-start justify-between">
         <div className="flex-1">
           <h3
             className="text-lg font-bold mb-2"
-            style={{ color: "var(--color-royal)" }}
+            style={{ color: "var(--color-royale)" }}
           >
             {product.name}
           </h3>
           <p
             className="text-sm mb-3"
-            style={{ color: "var(--color-royal-brown-mid)" }}
+            style={{ color: "var(--color-royale-brown-mid)" }}
           >
             {product.description || "No description"}
           </p>
-          <div className="text-sm" style={{ color: "var(--color-royal-brown)" }}>
+          <div className="text-sm" style={{ color: "var(--color-royale-brown)" }}>
             <p>
               Price:{" "}
               {product.price ||
                 (product.priceRange?.min
                   ? `₹${Number(product.priceRange.min).toLocaleString("en-IN")} - ₹${Number(
-                      product.priceRange.max || product.priceRange.min
-                    ).toLocaleString("en-IN")}`
+                    product.priceRange.max || product.priceRange.min
+                  ).toLocaleString("en-IN")}`
                   : "Contact for price")}
             </p>
             <p>Category: {product.category || "Heritage Collection"}</p>
@@ -182,7 +182,7 @@ function ProductStatusCard({ product }) {
           <div className="text-center">
             <div
               className="inline-block px-4 py-2 rounded font-bold text-black"
-              // style={{ background: config.color }}
+            // style={{ background: config.color }}
             >
               {config.label}
             </div>
@@ -198,22 +198,22 @@ function StatCard({ title, value, icon: Icon }) {
     <div
       className="rounded-lg p-6 border shadow-md hover:shadow-lg transition"
       style={{
-        background: "var(--color-royal-cream)",
-        borderColor: "var(--color-royal-border)",
+        background: "var(--color-royale-cream)",
+        borderColor: "var(--color-royale-border)",
       }}
     >
       <div className="flex justify-between items-start mb-4">
         <h3
           className="text-sm font-semibold"
-          style={{ color: "var(--color-royal-brown)" }}
+          style={{ color: "var(--color-royale-brown)" }}
         >
           {title}
         </h3>
-        <Icon size={24} style={{ color: "var(--color-royal-gold)" }} />
+        <Icon size={24} style={{ color: "var(--color-royale-gold)" }} />
       </div>
       <p
         className="text-3xl font-bold"
-        style={{ color: "var(--color-royal)" }}
+        style={{ color: "var(--color-royale)" }}
       >
         {value}
       </p>

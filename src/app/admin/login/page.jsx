@@ -41,8 +41,8 @@ export default function AdminLogin() {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4"
-      // style={{ background: "var(--background)" }}
-      >
+    // style={{ background: "var(--background)" }}
+    >
       {/* Background pattern */}
       <div
         className="absolute inset-0 opacity-10"
@@ -57,12 +57,12 @@ export default function AdminLogin() {
         <div className="text-center mb-8">
           <h1
             className="text-4xl font-bold mb-2"
-            style={{ color: "var(--color-royal)" }}
+            style={{ color: "var(--color-royale)" }}
           >
             Admin
           </h1>
-          <p className="text-sm" style={{ color: "var(--color-royal-brown-mid)" }}>
-            Royal Treasure Administration
+          <p className="text-sm" style={{ color: "var(--color-royale-brown-mid)" }}>
+            Royale Treasure Administration
           </p>
         </div>
 
@@ -70,13 +70,13 @@ export default function AdminLogin() {
         <div
           className="rounded-lg p-8 shadow-2xl border"
           style={{
-            background: "var(--color-royal-cream)",
-            borderColor: "var(--color-royal-border)",
+            background: "var(--color-royale-cream)",
+            borderColor: "var(--color-royale-border)",
           }}
         >
           <h2
             className="text-2xl font-bold mb-6"
-            style={{ color: "var(--color-royal)" }}
+            style={{ color: "var(--color-royale)" }}
           >
             Login
           </h2>
@@ -86,8 +86,8 @@ export default function AdminLogin() {
               className="mb-4 p-3 rounded text-sm"
               style={{
                 background: "#fee",
-                borderLeft: "4px solid var(--color-royal)",
-                color: "var(--color-royal)",
+                borderLeft: "4px solid var(--color-royale)",
+                color: "var(--color-royale)",
               }}
             >
               {error}
@@ -99,7 +99,7 @@ export default function AdminLogin() {
             <div>
               <label
                 className="block text-sm font-semibold mb-2"
-                style={{ color: "var(--color-royal-brown)" }}
+                style={{ color: "var(--color-royale-brown)" }}
               >
                 Email Address
               </label>
@@ -107,11 +107,11 @@ export default function AdminLogin() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@royaltreasure.com"
+                placeholder="admin@royaletreasure.com"
                 className="w-full px-4 py-3 rounded border focus:outline-none transition"
                 style={{
-                  borderColor: "var(--color-royal-border)",
-                  color: "var(--color-royal-brown)",
+                  borderColor: "var(--color-royale-border)",
+                  color: "var(--color-royale-brown)",
                 }}
                 required
               />
@@ -121,7 +121,7 @@ export default function AdminLogin() {
             <div>
               <label
                 className="block text-sm font-semibold mb-2"
-                style={{ color: "var(--color-royal-brown)" }}
+                style={{ color: "var(--color-royale-brown)" }}
               >
                 Password
               </label>
@@ -132,8 +132,8 @@ export default function AdminLogin() {
                 placeholder="••••••••"
                 className="w-full px-4 py-3 rounded border focus:outline-none transition"
                 style={{
-                  borderColor: "var(--color-royal-border)",
-                  color: "var(--color-royal-brown)",
+                  borderColor: "var(--color-royale-border)",
+                  color: "var(--color-royale-brown)",
                 }}
                 required
               />
@@ -145,7 +145,7 @@ export default function AdminLogin() {
               disabled={loading}
               className="w-full py-3 rounded font-bold text-white transition duration-200 hover:opacity-90 disabled:opacity-70"
               style={{
-                background: "var(--color-royal)",
+                background: "var(--color-royale)",
               }}
             >
               {loading ? "Logging in..." : "Login"}
@@ -154,8 +154,8 @@ export default function AdminLogin() {
 
           {/* Footer */}
           <p className="text-xs text-center mt-6"
-            style={{ color: "var(--color-royal-brown-mid)" }}>
-            © 2026 Royal Treasure. All rights reserved.
+            style={{ color: "var(--color-royale-brown-mid)" }}>
+            © 2026 royale Treasure. All rights reserved.
           </p>
         </div>
       </div>

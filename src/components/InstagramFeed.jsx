@@ -5,10 +5,10 @@ const PROFILE_URL = "https://www.instagram.com/reel/DfARBmay2Ev/?dlrf=MWNwczJzem
 
 const posts = [
   { img: "/images/reel.png", alt: "Antique wooden cabinet", type: "reel", href: PROFILE_URL, likes: 22, comments: 4 },
-  { img: "/images/reel.png", alt: "Heritage living room", type: "carousel", href: PROFILE_URL , likes: 52, comments: 9},
+  { img: "/images/reel.png", alt: "Heritage living room", type: "carousel", href: PROFILE_URL, likes: 52, comments: 9 },
   { img: "/images/reel.png", alt: "Carved arch and old door", type: "carousel", href: PROFILE_URL, likes: 72, comments: 13 },
   { img: "/images/reel.png", alt: "Wooden horse at the entrance", type: "reel", href: PROFILE_URL, likes: 32, comments: 10 },
-  { img: "/images/reel.png", alt: "Dining room interior", type: "carousel", href: PROFILE_URL , likes: 82, comments: 17},
+  { img: "/images/reel.png", alt: "Dining room interior", type: "carousel", href: PROFILE_URL, likes: 82, comments: 17 },
 ];
 
 const sans = "font-['Hanken_Grotesk',ui-sans-serif,system-ui,sans-serif]";
@@ -78,7 +78,7 @@ export default function InstagramFeed() {
           className="mt-[2.2vw] inline-flex items-center gap-[0.5vw] font-['Times_New_Roman'] text-[clamp(12px,1.27vw,19px)] leading-none text-[#651A1A] transition-opacity duration-300 hover:opacity-70 max-md:mt-5 max-md:gap-2"
         >
           <InstagramLogo />
-          <span>@Royale_treasurers</span>
+          <span>@royalee_treasurers</span>
         </a>
       </div>
 

@@ -433,9 +433,8 @@ function Reveal({ className = "", delay = 0, children }) {
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`${className} transition-[opacity,transform] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${
-        on ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
-      }`}
+      className={`${className} transition-[opacity,transform] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${on ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
+        }`}
     >
       {children}
     </div>
@@ -569,7 +568,7 @@ export default function BeginConversationPage() {
 
     // ── Build WhatsApp message ──
     const lines = [
-      `*New Enquiry – Royale Treasure*`,
+      `*New Enquiry – royalee Treasure*`,
       ``,
       `*Name:* ${form.name.trim()}`,
       `*Email:* ${form.email.trim()}`,
@@ -712,9 +711,8 @@ export default function BeginConversationPage() {
                 id="bc-status"
                 role="status"
                 aria-live="polite"
-                className={`${T} mt-4 min-h-[1.5em] px-4 text-center text-[clamp(11px,1.2vw,17px)] leading-[1.5] ${
-                  status === "error" ? "text-[#B3261E]" : MAROON
-                }`}
+                className={`${T} mt-4 min-h-[1.5em] px-4 text-center text-[clamp(11px,1.2vw,17px)] leading-[1.5] ${status === "error" ? "text-[#B3261E]" : MAROON
+                  }`}
               >
                 {msg}
               </p>

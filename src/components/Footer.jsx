@@ -2,13 +2,13 @@
 
 import { Fragment, useState, useEffect } from "react";
 
-const sans  = "font-['Hanken_Grotesk',ui-sans-serif,system-ui,sans-serif]";
+const sans = "font-['Hanken_Grotesk',ui-sans-serif,system-ui,sans-serif]";
 const serif = "font-['Times_New_Roman']";
-const RED   = "text-[#8E1212]";
+const RED = "text-[#8E1212]";
 
-const small     = `${sans} text-[11px] md:text-[clamp(9px,0.9vw,13px)] uppercase leading-[1.6] text-[#3a3a3a]`;
+const small = `${sans} text-[11px] md:text-[clamp(9px,0.9vw,13px)] uppercase leading-[1.6] text-[#3a3a3a]`;
 const smallBold = `${sans} text-[11px] md:text-[clamp(9px,0.9vw,13px)] font-bold uppercase leading-[1.5] text-[#1f1f1f]`;
-const para      = `${sans} text-[11px] md:text-[clamp(9.5px,1vw,15px)] uppercase leading-[1.7] text-[#3a3a3a]`;
+const para = `${sans} text-[11px] md:text-[clamp(9.5px,1vw,15px)] uppercase leading-[1.7] text-[#3a3a3a]`;
 
 const Rule = () => <div className="h-px w-full bg-[#2b2b2b]/20" />;
 
@@ -32,10 +32,10 @@ const A = ({ href, children }) => (
 );
 
 const mainLinks = [
-  { label: "Royale Treasure",      href: "/" },
-  { label: "Legacy",               href: "/legacy" },
-  { label: "Contact Us",           href: "/contact-us" },
-  { label: "Begin Conversation",   href: "/begin-conversation" },
+  { label: "royalee Treasure", href: "/" },
+  { label: "Legacy", href: "/legacy" },
+  { label: "Contact Us", href: "/contact-us" },
+  { label: "Begin Conversation", href: "/begin-conversation" },
 ];
 
 const services = [
@@ -51,7 +51,7 @@ const trusted = [
   "Jaipur Literature Festival",
   "Jaigarh Heritage Festival",
   "Vedanta",
-  "Royale Fables",
+  "royalee Fables",
   "Fairmont Jaipur",
   "Chokhi Dhani",
   "Kingdom of Dreams",
@@ -79,9 +79,8 @@ function MobileAccordion({ title, children }) {
         </span>
       </button>
       <div
-        className={`overflow-hidden transition-all duration-300 ease-in-out ${
-          open ? "max-h-[300px] opacity-100 mt-3" : "max-h-0 opacity-0"
-        }`}
+        className={`overflow-hidden transition-all duration-300 ease-in-out ${open ? "max-h-[300px] opacity-100 mt-3" : "max-h-0 opacity-0"
+          }`}
       >
         {children}
       </div>
@@ -100,7 +99,7 @@ export default function Footer() {
       <div className="flex flex-col items-center px-6 pb-6 pt-8 md:px-[5%] md:pb-[1.45vw] md:pt-[2.6vw] text-center">
         <img
           src="/images/footer-logo.png"
-          alt="Royale Treasure"
+          alt="royalee Treasure"
           className="h-auto w-[120px] md:w-[16.5vw] md:min-w-[130px] object-contain"
         />
 
@@ -111,7 +110,7 @@ export default function Footer() {
         <p className={`${para} mt-4 md:mt-[1.75vw] max-w-full md:max-w-[74vw]`}>
           <Lines
             lines={[
-              "Royale Treasure is a Jaipur-based design and curation house with over 25 years of experience in luxury interiors, heritage hospitality,",
+              "royalee Treasure is a Jaipur-based design and curation house with over 25 years of experience in luxury interiors, heritage hospitality,",
               "rare artefacts, and turnkey project execution blending heritage aesthetics with contemporary luxury to create timeless spaces",
               "that reflect culture, elegance and individuality.",
             ]}
@@ -175,11 +174,11 @@ export default function Footer() {
             <A href="tel:+911414035354">0141 4035354</A>
           </p>
           <p className={`${small} mt-[1.35vw]`}>
-            {/* <A href="mailto:info@royaltreasure.com">info@royaltreasure.com</A><br /> */}
-            <A href="mailto:theroyaleindia@gmail.com">theroyaleindia@gmail.com</A>
+            {/* <A href="mailto:info@royaletreasure.com">info@royaletreasure.com</A><br /> */}
+            <A href="mailto:theroyaleeindia@gmail.com">theroyaleeindia@gmail.com</A>
           </p>
           <p className={`${small} mt-[1.35vw]`}>
-            <A href="https://www.royaltreasure.com">www.royaltreasure.com</A><br />
+            <A href="https://www.royaletreasure.com">www.royaletreasure.com</A><br />
             <A href="https://www.fortinrajasthan.com">www.fortinrajasthan.com</A>
           </p>
         </div>
@@ -224,9 +223,9 @@ export default function Footer() {
           <div className={`${small} flex flex-col gap-2`}>
             <A href="tel:+919829065354">+91 9829065354</A>
             <A href="tel:+919413345495">+91 9413345495</A>
-            {/* <A href="mailto:info@royaltreasure.com">info@royaltreasure.com</A> */}
-            <A href="mailto:theroyaleindia@gmail.com">theroyaleindia@gmail.com</A>
-            <A href="https://www.royaltreasure.com">www.royaltreasure.com</A>
+            {/* <A href="mailto:info@royaletreasure.com">info@royaletreasure.com</A> */}
+            <A href="mailto:theroyaleeindia@gmail.com">theroyaleeindia@gmail.com</A>
+            <A href="https://www.royaletreasure.com">www.royaletreasure.com</A>
           </div>
         </MobileAccordion>
       </div>
@@ -251,7 +250,7 @@ export default function Footer() {
 
       {/* ── 5. Copyright ── */}
       <div className="px-6 pb-8 pt-5 md:px-[5%] md:pb-[2vw] md:pt-[1.65vw] text-center">
-        <p className={small}>© {year} Royale Treasures · All rights reserved · Jaipur, Rajasthan, India</p>
+        <p className={small}>© {year} royalee Treasures · All rights reserved · Jaipur, Rajasthan, India</p>
 
         <p className={`${serif} mt-4 md:mt-[1.8vw] text-[12px] md:text-[clamp(11px,1.72vw,28px)] font-bold uppercase leading-[1.3] ${RED}`}>
           "The finest things were made to last if only someone cares enough to ensure they do."

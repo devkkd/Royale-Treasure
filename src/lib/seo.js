@@ -9,12 +9,12 @@ export function getProductMetadata(product) {
   if (!product) return {};
 
   const seo = product.seo || {};
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://royaletreasure.com";
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://royaleetreasure.com";
   const productUrl = `${baseUrl}/shop-heritage/${product.slug}`;
-  
+
   // Use SEO fields if provided, otherwise generate from product data
-  const metaTitle = seo.metaTitle || `${product.name || product.title} - Royale Treasure`;
-  const metaDescription = seo.metaDescription || `${product.tagline || product.description?.substring(0, 100) || "Heritage piece"} - Royale Treasure`;
+  const metaTitle = seo.metaTitle || `${product.name || product.title} - royalee Treasure`;
+  const metaDescription = seo.metaDescription || `${product.tagline || product.description?.substring(0, 100) || "Heritage piece"} - royalee Treasure`;
   const keywords = seo.keywords || `${product.category}, ${product.subcategory}, heritage, antique`.toLowerCase();
 
   return {
@@ -52,7 +52,7 @@ export function getProductMetadata(product) {
 export function getProductSchema(product) {
   if (!product) return null;
 
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://royaletreasure.com";
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://royaleetreasure.com";
   const productUrl = `${baseUrl}/shop-heritage/${product.slug}`;
   const image = product.mainImage || product.images?.[0];
 
@@ -72,7 +72,7 @@ export function getProductSchema(product) {
     image: image,
     brand: {
       "@type": "Brand",
-      name: "Royale Treasure",
+      name: "royalee Treasure",
     },
     offers: {
       "@type": "Offer",
@@ -80,16 +80,15 @@ export function getProductSchema(product) {
       priceCurrency: product.priceRange?.currency || "INR",
       price: product.priceRange?.min || "Contact for price",
       priceValidUntil: new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0],
-      availability: `https://schema.org/${
-        product.status === "in-stock"
+      availability: `https://schema.org/${product.status === "in-stock"
           ? "InStock"
           : product.status === "low-stock"
-          ? "LimitedAvailability"
-          : "OutOfStock"
-      }`,
+            ? "LimitedAvailability"
+            : "OutOfStock"
+        }`,
       seller: {
         "@type": "Organization",
-        name: "Royale Treasure",
+        name: "royalee Treasure",
       },
     },
     ...(product.material && { material: product.material }),

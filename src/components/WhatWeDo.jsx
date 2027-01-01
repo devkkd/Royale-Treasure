@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { Fragment, useState } from "react";
 
-const T      = "font-['Times_New_Roman']";
+const T = "font-['Times_New_Roman']";
 const MAROON = "text-[#651A1A]";
 const ORANGE = "text-[#B5651D]";
-const LINE   = "border-[#E8CBC7]";
+const LINE = "border-[#E8CBC7]";
 
-const small     = `${T} text-[clamp(11px,0.95vw,15px)] leading-[1.62] text-[#2b2b2b]`;
-const big       = `${T} font-normal text-[clamp(18px,2.05vw,34px)]`;
+const small = `${T} text-[clamp(11px,0.95vw,15px)] leading-[1.62] text-[#2b2b2b]`;
+const big = `${T} font-normal text-[clamp(18px,2.05vw,34px)]`;
 const colHeading = `${T} font-normal text-[clamp(15px,1.5vw,24px)] leading-[1.65] ${ORANGE}`;
 
 const Lines = ({ lines }) =>
@@ -86,9 +86,8 @@ function MobileCard({ c, index }) {
 
       {/* Expandable content */}
       <div
-        className={`overflow-hidden transition-all duration-400 ease-in-out ${
-          open ? "max-h-[400px] opacity-100 mt-3" : "max-h-0 opacity-0"
-        }`}
+        className={`overflow-hidden transition-all duration-400 ease-in-out ${open ? "max-h-[400px] opacity-100 mt-3" : "max-h-0 opacity-0"
+          }`}
       >
         <p className={`${small}`}>{c.text}</p>
         <ul className={`${small} mt-3 flex flex-col gap-1`}>
@@ -126,7 +125,7 @@ export default function WhatWeDo() {
             lines={[
               <>
                 From historic spaces and heritage properties to rare artefacts and bespoke interiors,{" "}
-                <strong>Royale Treasure</strong> combines
+                <strong>royalee Treasure</strong> combines
               </>,
               "craftsmanship, restoration, and design to preserve stories and create spaces that last.",
             ]}
@@ -139,9 +138,8 @@ export default function WhatWeDo() {
         {columns.map((c, i) => (
           <div
             key={c.no}
-            className={`px-[5.3%] pb-[3vw] pt-[3vw] md:pl-[4.3vw] md:pr-[1vw] ${
-              i > 0 ? `border-t md:border-l md:border-t-0 ${LINE}` : ""
-            }`}
+            className={`px-[5.3%] pb-[3vw] pt-[3vw] md:pl-[4.3vw] md:pr-[1vw] ${i > 0 ? `border-t md:border-l md:border-t-0 ${LINE}` : ""
+              }`}
           >
             <p className={small}>
               {c.no}&nbsp;&nbsp;<Lines lines={c.label} />
@@ -181,11 +179,11 @@ export default function WhatWeDo() {
           timeless experiences.
         </p>
         <Link href="begin-conversation">
-        <button
-          className={`${T} mt-6 md:mt-[2vw] flex h-[44px] md:h-[clamp(34px,3.4vw,52px)] w-[180px] md:w-[clamp(140px,13.8vw,210px)] items-center justify-center bg-[#651A1A] text-[12px] md:text-[clamp(8px,0.85vw,13px)] font-bold uppercase tracking-[0.02em] text-white transition-opacity duration-300 hover:opacity-85`}
-        >
-          Begin Conversation
-        </button>
+          <button
+            className={`${T} mt-6 md:mt-[2vw] flex h-[44px] md:h-[clamp(34px,3.4vw,52px)] w-[180px] md:w-[clamp(140px,13.8vw,210px)] items-center justify-center bg-[#651A1A] text-[12px] md:text-[clamp(8px,0.85vw,13px)] font-bold uppercase tracking-[0.02em] text-white transition-opacity duration-300 hover:opacity-85`}
+          >
+            Begin Conversation
+          </button>
         </Link>
       </div>
     </section>

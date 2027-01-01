@@ -10,8 +10,8 @@ function buildInitialFormData(initialData, isEditing) {
       Array.isArray(initialData.images) && initialData.images.length > 0
         ? initialData.images
         : initialData.mainImage
-        ? [initialData.mainImage]
-        : [];
+          ? [initialData.mainImage]
+          : [];
 
     const existingFeatures = Array.isArray(initialData.details?.features)
       ? initialData.details.features.join("\n")
@@ -161,10 +161,10 @@ function ProductModalContent({
       priceRange:
         formData.priceRange.min !== "" || formData.priceRange.max !== ""
           ? {
-              min: formData.priceRange.min !== "" ? Number(formData.priceRange.min) : "",
-              max: formData.priceRange.max !== "" ? Number(formData.priceRange.max) : "",
-              currency: "INR",
-            }
+            min: formData.priceRange.min !== "" ? Number(formData.priceRange.min) : "",
+            max: formData.priceRange.max !== "" ? Number(formData.priceRange.max) : "",
+            currency: "INR",
+          }
           : undefined,
       mainImage: formData.images[0] || formData.mainImage || "",
       images: formData.images,
@@ -196,20 +196,20 @@ function ProductModalContent({
       <div
         className="rounded-lg shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
         style={{
-          background: "var(--color-royal-cream)",
-          borderColor: "var(--color-royal-border)",
-          border: "1px solid var(--color-royal-border)",
+          background: "var(--color-royale-cream)",
+          borderColor: "var(--color-royale-border)",
+          border: "1px solid var(--color-royale-border)",
         }}
       >
         {/* Header */}
         <div
           className="sticky top-0 z-10 flex justify-between items-center px-8 py-6 border-b"
           style={{
-            background: "var(--color-royal-cream)",
-            borderColor: "var(--color-royal-border)",
+            background: "var(--color-royale-cream)",
+            borderColor: "var(--color-royale-border)",
           }}
         >
-          <h2 className="text-2xl font-bold" style={{ color: "var(--color-royal)" }}>
+          <h2 className="text-2xl font-bold" style={{ color: "var(--color-royale)" }}>
             {isEditing ? "Edit Product" : "Create New Product"}
           </h2>
           <button
@@ -218,18 +218,18 @@ function ProductModalContent({
             className="p-2 rounded-lg hover:bg-gray-200 transition"
             disabled={loading}
           >
-            <FiX size={24} style={{ color: "var(--color-royal)" }} />
+            <FiX size={24} style={{ color: "var(--color-royale)" }} />
           </button>
         </div>
 
         {/* Content */}
-        <form onSubmit={handleSubmit} className="p-8">
+        <form onSubmit={handleSubmit} noValidate className="p-8">
           {/* Name & Tagline */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
             <div>
               <label
                 className="block text-sm font-semibold mb-2"
-                style={{ color: "var(--color-royal-brown)" }}
+                style={{ color: "var(--color-royale-brown)" }}
               >
                 Product Name *
               </label>
@@ -239,11 +239,10 @@ function ProductModalContent({
                 value={formData.name}
                 onChange={handleInputChange}
                 placeholder="e.g., The Marquee Dining Hall"
-                className={`w-full px-4 py-2 rounded border focus:outline-none transition ${
-                  errors.name ? "border-red-500" : ""
-                }`}
+                className={`w-full px-4 py-2 rounded border focus:outline-none transition ${errors.name ? "border-red-500" : ""
+                  }`}
                 style={{
-                  borderColor: errors.name ? "#ef4444" : "var(--color-royal-border)",
+                  borderColor: errors.name ? "#ef4444" : "var(--color-royale-border)",
                 }}
                 disabled={loading}
               />
@@ -258,7 +257,7 @@ function ProductModalContent({
             <div>
               <label
                 className="block text-sm font-semibold mb-2"
-                style={{ color: "var(--color-royal-brown)" }}
+                style={{ color: "var(--color-royale-brown)" }}
               >
                 Tagline *
               </label>
@@ -268,11 +267,10 @@ function ProductModalContent({
                 value={formData.tagline}
                 onChange={handleInputChange}
                 placeholder="e.g., A Celebration of Gathering"
-                className={`w-full px-4 py-2 rounded border focus:outline-none transition ${
-                  errors.tagline ? "border-red-500" : ""
-                }`}
+                className={`w-full px-4 py-2 rounded border focus:outline-none transition ${errors.tagline ? "border-red-500" : ""
+                  }`}
                 style={{
-                  borderColor: errors.tagline ? "#ef4444" : "var(--color-royal-border)",
+                  borderColor: errors.tagline ? "#ef4444" : "var(--color-royale-border)",
                 }}
                 disabled={loading}
               />
@@ -290,7 +288,7 @@ function ProductModalContent({
             <div>
               <label
                 className="block text-sm font-semibold mb-2"
-                style={{ color: "var(--color-royal-brown)" }}
+                style={{ color: "var(--color-royale-brown)" }}
               >
                 Category
               </label>
@@ -301,7 +299,7 @@ function ProductModalContent({
                 onChange={handleInputChange}
                 placeholder="e.g., Heritage Furniture | Rustic Dining"
                 className="w-full px-4 py-2 rounded border focus:outline-none transition"
-                style={{ borderColor: "var(--color-royal-border)" }}
+                style={{ borderColor: "var(--color-royale-border)" }}
                 disabled={loading}
               />
             </div>
@@ -309,7 +307,7 @@ function ProductModalContent({
             <div>
               <label
                 className="block text-sm font-semibold mb-2"
-                style={{ color: "var(--color-royal-brown)" }}
+                style={{ color: "var(--color-royale-brown)" }}
               >
                 URL Slug <span className="text-xs font-normal">(auto-generated if blank)</span>
               </label>
@@ -320,7 +318,7 @@ function ProductModalContent({
                 onChange={handleInputChange}
                 placeholder="e.g., marquee-dining-hall"
                 className="w-full px-4 py-2 rounded border focus:outline-none transition"
-                style={{ borderColor: "var(--color-royal-border)" }}
+                style={{ borderColor: "var(--color-royale-border)" }}
                 disabled={loading}
               />
             </div>
@@ -331,7 +329,7 @@ function ProductModalContent({
             <div>
               <label
                 className="block text-sm font-semibold mb-2"
-                style={{ color: "var(--color-royal-brown)" }}
+                style={{ color: "var(--color-royale-brown)" }}
               >
                 Display Price
               </label>
@@ -342,7 +340,7 @@ function ProductModalContent({
                 onChange={handleInputChange}
                 placeholder="e.g., ₹80,000 - ₹2,50,000"
                 className="w-full px-4 py-2 rounded border focus:outline-none transition"
-                style={{ borderColor: "var(--color-royal-border)" }}
+                style={{ borderColor: "var(--color-royale-border)" }}
                 disabled={loading}
               />
             </div>
@@ -350,7 +348,7 @@ function ProductModalContent({
             <div>
               <label
                 className="block text-sm font-semibold mb-2"
-                style={{ color: "var(--color-royal-brown)" }}
+                style={{ color: "var(--color-royale-brown)" }}
               >
                 Min Price (₹)
               </label>
@@ -361,7 +359,7 @@ function ProductModalContent({
                 onChange={handleInputChange}
                 placeholder="e.g., 80000"
                 className="w-full px-4 py-2 rounded border focus:outline-none transition"
-                style={{ borderColor: "var(--color-royal-border)" }}
+                style={{ borderColor: "var(--color-royale-border)" }}
                 disabled={loading}
               />
             </div>
@@ -369,7 +367,7 @@ function ProductModalContent({
             <div>
               <label
                 className="block text-sm font-semibold mb-2"
-                style={{ color: "var(--color-royal-brown)" }}
+                style={{ color: "var(--color-royale-brown)" }}
               >
                 Max Price (₹)
               </label>
@@ -380,7 +378,7 @@ function ProductModalContent({
                 onChange={handleInputChange}
                 placeholder="e.g., 250000"
                 className="w-full px-4 py-2 rounded border focus:outline-none transition"
-                style={{ borderColor: "var(--color-royal-border)" }}
+                style={{ borderColor: "var(--color-royale-border)" }}
                 disabled={loading}
               />
             </div>
@@ -390,7 +388,7 @@ function ProductModalContent({
           <div className="mb-6">
             <label
               className="block text-sm font-semibold mb-2"
-              style={{ color: "var(--color-royal-brown)" }}
+              style={{ color: "var(--color-royale-brown)" }}
             >
               Description *
             </label>
@@ -400,11 +398,10 @@ function ProductModalContent({
               onChange={handleInputChange}
               placeholder="Tell the story of this piece..."
               rows="4"
-              className={`w-full px-4 py-2 rounded border focus:outline-none transition ${
-                errors.description ? "border-red-500" : ""
-              }`}
+              className={`w-full px-4 py-2 rounded border focus:outline-none transition ${errors.description ? "border-red-500" : ""
+                }`}
               style={{
-                borderColor: errors.description ? "#ef4444" : "var(--color-royal-border)",
+                borderColor: errors.description ? "#ef4444" : "var(--color-royale-border)",
               }}
               disabled={loading}
             />
@@ -420,7 +417,7 @@ function ProductModalContent({
           <div className="mb-6">
             <label
               className="block text-sm font-semibold mb-2"
-              style={{ color: "var(--color-royal-brown)" }}
+              style={{ color: "var(--color-royale-brown)" }}
             >
               Key Features <span className="text-xs font-normal">(one per line, optional)</span>
             </label>
@@ -431,21 +428,21 @@ function ProductModalContent({
               placeholder={"Handcrafted solid timber\nNatural grain finish\nBespoke heritage design"}
               rows="3"
               className="w-full px-4 py-2 rounded border focus:outline-none transition"
-              style={{ borderColor: "var(--color-royal-border)" }}
+              style={{ borderColor: "var(--color-royale-border)" }}
               disabled={loading}
             />
           </div>
 
           {/* Details Section */}
           <div className="mb-6">
-            <h3 className="text-lg font-semibold mb-4" style={{ color: "var(--color-royal)" }}>
+            <h3 className="text-lg font-semibold mb-4" style={{ color: "var(--color-royale)" }}>
               Product Details
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
                 <label
                   className="block text-sm font-semibold mb-2"
-                  style={{ color: "var(--color-royal-brown)" }}
+                  style={{ color: "var(--color-royale-brown)" }}
                 >
                   Period
                 </label>
@@ -456,7 +453,7 @@ function ProductModalContent({
                   onChange={handleInputChange}
                   placeholder="e.g., 19th Century"
                   className="w-full px-4 py-2 rounded border focus:outline-none transition"
-                  style={{ borderColor: "var(--color-royal-border)" }}
+                  style={{ borderColor: "var(--color-royale-border)" }}
                   disabled={loading}
                 />
               </div>
@@ -464,7 +461,7 @@ function ProductModalContent({
               <div>
                 <label
                   className="block text-sm font-semibold mb-2"
-                  style={{ color: "var(--color-royal-brown)" }}
+                  style={{ color: "var(--color-royale-brown)" }}
                 >
                   Material
                 </label>
@@ -475,7 +472,7 @@ function ProductModalContent({
                   onChange={handleInputChange}
                   placeholder="e.g., Wood, Marble"
                   className="w-full px-4 py-2 rounded border focus:outline-none transition"
-                  style={{ borderColor: "var(--color-royal-border)" }}
+                  style={{ borderColor: "var(--color-royale-border)" }}
                   disabled={loading}
                 />
               </div>
@@ -483,7 +480,7 @@ function ProductModalContent({
               <div>
                 <label
                   className="block text-sm font-semibold mb-2"
-                  style={{ color: "var(--color-royal-brown)" }}
+                  style={{ color: "var(--color-royale-brown)" }}
                 >
                   Origin
                 </label>
@@ -494,7 +491,7 @@ function ProductModalContent({
                   onChange={handleInputChange}
                   placeholder="e.g., India, Italy"
                   className="w-full px-4 py-2 rounded border focus:outline-none transition"
-                  style={{ borderColor: "var(--color-royal-border)" }}
+                  style={{ borderColor: "var(--color-royale-border)" }}
                   disabled={loading}
                 />
               </div>
@@ -503,14 +500,14 @@ function ProductModalContent({
 
           {/* Dimensions Section */}
           <div className="mb-6">
-            <h3 className="text-lg font-semibold mb-4" style={{ color: "var(--color-royal)" }}>
+            <h3 className="text-lg font-semibold mb-4" style={{ color: "var(--color-royale)" }}>
               Dimensions
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
                 <label
                   className="block text-sm font-semibold mb-2"
-                  style={{ color: "var(--color-royal-brown)" }}
+                  style={{ color: "var(--color-royale-brown)" }}
                 >
                   Length
                 </label>
@@ -521,7 +518,7 @@ function ProductModalContent({
                   onChange={handleInputChange}
                   placeholder="e.g., 100cm"
                   className="w-full px-4 py-2 rounded border focus:outline-none transition"
-                  style={{ borderColor: "var(--color-royal-border)" }}
+                  style={{ borderColor: "var(--color-royale-border)" }}
                   disabled={loading}
                 />
               </div>
@@ -529,7 +526,7 @@ function ProductModalContent({
               <div>
                 <label
                   className="block text-sm font-semibold mb-2"
-                  style={{ color: "var(--color-royal-brown)" }}
+                  style={{ color: "var(--color-royale-brown)" }}
                 >
                   Width
                 </label>
@@ -540,7 +537,7 @@ function ProductModalContent({
                   onChange={handleInputChange}
                   placeholder="e.g., 80cm"
                   className="w-full px-4 py-2 rounded border focus:outline-none transition"
-                  style={{ borderColor: "var(--color-royal-border)" }}
+                  style={{ borderColor: "var(--color-royale-border)" }}
                   disabled={loading}
                 />
               </div>
@@ -548,7 +545,7 @@ function ProductModalContent({
               <div>
                 <label
                   className="block text-sm font-semibold mb-2"
-                  style={{ color: "var(--color-royal-brown)" }}
+                  style={{ color: "var(--color-royale-brown)" }}
                 >
                   Height
                 </label>
@@ -559,7 +556,7 @@ function ProductModalContent({
                   onChange={handleInputChange}
                   placeholder="e.g., 120cm"
                   className="w-full px-4 py-2 rounded border focus:outline-none transition"
-                  style={{ borderColor: "var(--color-royal-border)" }}
+                  style={{ borderColor: "var(--color-royale-border)" }}
                   disabled={loading}
                 />
               </div>
@@ -568,7 +565,7 @@ function ProductModalContent({
 
           {/* Images & Status */}
           <div className="mb-6">
-            <h3 className="text-lg font-semibold mb-4" style={{ color: "var(--color-royal)" }}>
+            <h3 className="text-lg font-semibold mb-4" style={{ color: "var(--color-royale)" }}>
               Media & Status
             </h3>
             <div className="grid grid-cols-1 gap-6">
@@ -594,7 +591,7 @@ function ProductModalContent({
                 <div>
                   <label
                     className="block text-sm font-semibold mb-2"
-                    style={{ color: "var(--color-royal-brown)" }}
+                    style={{ color: "var(--color-royale-brown)" }}
                   >
                     Condition
                   </label>
@@ -603,7 +600,7 @@ function ProductModalContent({
                     value={formData.condition}
                     onChange={handleInputChange}
                     className="w-full px-4 py-2 rounded border focus:outline-none transition"
-                    style={{ borderColor: "var(--color-royal-border)" }}
+                    style={{ borderColor: "var(--color-royale-border)" }}
                     disabled={loading}
                   >
                     <option value="Pristine">Pristine</option>
@@ -616,7 +613,7 @@ function ProductModalContent({
                 <div>
                   <label
                     className="block text-sm font-semibold mb-2"
-                    style={{ color: "var(--color-royal-brown)" }}
+                    style={{ color: "var(--color-royale-brown)" }}
                   >
                     Status
                   </label>
@@ -625,7 +622,7 @@ function ProductModalContent({
                     value={formData.status}
                     onChange={handleInputChange}
                     className="w-full px-4 py-2 rounded border focus:outline-none transition"
-                    style={{ borderColor: "var(--color-royal-border)" }}
+                    style={{ borderColor: "var(--color-royale-border)" }}
                     disabled={loading}
                   >
                     <option value="in-stock">In Stock</option>
@@ -638,7 +635,7 @@ function ProductModalContent({
           </div>
 
           {/* Featured Checkbox */}
-          <div className="mb-8 flex items-center gap-3 p-4 rounded border" style={{ borderColor: "var(--color-royal-border)" }}>
+          <div className="mb-8 flex items-center gap-3 p-4 rounded border" style={{ borderColor: "var(--color-royale-border)" }}>
             <input
               type="checkbox"
               id="featured-checkbox"
@@ -651,7 +648,7 @@ function ProductModalContent({
             <label
               htmlFor="featured-checkbox"
               className="text-sm font-semibold cursor-pointer"
-              style={{ color: "var(--color-royal-brown)" }}
+              style={{ color: "var(--color-royale-brown)" }}
             >
               Mark as Featured Product ⭐
             </label>
@@ -659,14 +656,14 @@ function ProductModalContent({
 
           {/* SEO Section */}
           <div className="mb-8">
-            <h3 className="text-lg font-semibold mb-4" style={{ color: "var(--color-royal)" }}>
+            <h3 className="text-lg font-semibold mb-4" style={{ color: "var(--color-royale)" }}>
               SEO Settings (Optional)
             </h3>
             <div className="grid grid-cols-1 gap-4">
               <div>
                 <label
                   className="block text-sm font-semibold mb-2"
-                  style={{ color: "var(--color-royal-brown)" }}
+                  style={{ color: "var(--color-royale-brown)" }}
                 >
                   Meta Title
                 </label>
@@ -675,9 +672,9 @@ function ProductModalContent({
                   name="seo.metaTitle"
                   value={formData.seo?.metaTitle || ""}
                   onChange={handleInputChange}
-                  placeholder="e.g., Marquee Dining Hall - Heritage Furniture | Royale Treasure"
+                  placeholder="e.g., Marquee Dining Hall - Heritage Furniture | royalee Treasure"
                   className="w-full px-4 py-2 rounded border focus:outline-none transition"
-                  style={{ borderColor: "var(--color-royal-border)" }}
+                  style={{ borderColor: "var(--color-royale-border)" }}
                   disabled={loading}
                   maxLength="60"
                 />
@@ -689,7 +686,7 @@ function ProductModalContent({
               <div>
                 <label
                   className="block text-sm font-semibold mb-2"
-                  style={{ color: "var(--color-royal-brown)" }}
+                  style={{ color: "var(--color-royale-brown)" }}
                 >
                   Meta Description
                 </label>
@@ -700,7 +697,7 @@ function ProductModalContent({
                   placeholder="e.g., Discover this exquisite heritage dining furniture piece."
                   rows="3"
                   className="w-full px-4 py-2 rounded border focus:outline-none transition"
-                  style={{ borderColor: "var(--color-royal-border)" }}
+                  style={{ borderColor: "var(--color-royale-border)" }}
                   disabled={loading}
                   maxLength="160"
                 />
@@ -712,7 +709,7 @@ function ProductModalContent({
               <div>
                 <label
                   className="block text-sm font-semibold mb-2"
-                  style={{ color: "var(--color-royal-brown)" }}
+                  style={{ color: "var(--color-royale-brown)" }}
                 >
                   Keywords
                 </label>
@@ -723,7 +720,7 @@ function ProductModalContent({
                   onChange={handleInputChange}
                   placeholder="e.g., heritage furniture, dining hall, antique, handcrafted"
                   className="w-full px-4 py-2 rounded border focus:outline-none transition"
-                  style={{ borderColor: "var(--color-royal-border)" }}
+                  style={{ borderColor: "var(--color-royale-border)" }}
                   disabled={loading}
                 />
               </div>
@@ -731,12 +728,18 @@ function ProductModalContent({
           </div>
 
           {/* Footer - Action Buttons */}
-          <div className="flex gap-4 pt-6 border-t" style={{ borderColor: "var(--color-royal-border)" }}>
+          {Object.values(errors).some(Boolean) && (
+            <div className="mb-4 rounded border border-red-300 bg-red-50 px-4 py-2 text-xs text-red-700 flex items-center gap-2">
+              <FiAlertCircle size={14} />
+              <span>Please fill all required fields: {Object.values(errors).filter(Boolean).join(", ")}</span>
+            </div>
+          )}
+          <div className="flex gap-4 pt-6 border-t" style={{ borderColor: "var(--color-royale-border)" }}>
             <button
               type="submit"
               disabled={loading}
               className="flex-1 flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-bold text-white transition hover:opacity-90 disabled:opacity-70"
-              style={{ background: "var(--color-royal)" }}
+              style={{ background: "var(--color-royale)" }}
             >
               <FiSave size={18} />
               {loading ? "Saving..." : isEditing ? "Update Product" : "Create Product"}
@@ -747,8 +750,8 @@ function ProductModalContent({
               disabled={loading}
               className="flex-1 px-6 py-3 rounded-lg font-bold border transition hover:bg-gray-50 disabled:opacity-70"
               style={{
-                color: "var(--color-royal)",
-                borderColor: "var(--color-royal-border)",
+                color: "var(--color-royale)",
+                borderColor: "var(--color-royale-border)",
               }}
             >
               Cancel

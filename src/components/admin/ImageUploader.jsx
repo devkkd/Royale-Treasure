@@ -146,7 +146,7 @@ export default function ImageUploader({
     <div>
       <label
         className="block text-sm font-semibold mb-3"
-        style={{ color: "var(--color-royal-brown)" }}
+        style={{ color: "var(--color-royale-brown)" }}
       >
         Product {mode === "single" ? "Image" : "Images"}
         {mode === "multiple" && <span className="text-xs font-normal ml-1">(Multiple)</span>}
@@ -160,7 +160,7 @@ export default function ImageUploader({
               <div
                 key={`${img}-${idx}`}
                 className="relative group rounded-lg overflow-hidden border-2"
-                style={{ borderColor: "var(--color-royal-gold)" }}
+                style={{ borderColor: "var(--color-royale-gold)" }}
               >
                 <img
                   src={img}
@@ -186,7 +186,7 @@ export default function ImageUploader({
               </div>
             ))}
           </div>
-          <p className="text-xs mt-2" style={{ color: "var(--color-royal-brown-mid)" }}>
+          <p className="text-xs mt-2" style={{ color: "var(--color-royale-brown-mid)" }}>
             {images.length} image{images.length !== 1 ? "s" : ""} selected (first image is used as cover)
           </p>
         </div>
@@ -196,7 +196,7 @@ export default function ImageUploader({
       {mode === "single" && preview && (
         <div
           className="relative mb-4 rounded-lg overflow-hidden border-2"
-          style={{ borderColor: "var(--color-royal-gold)" }}
+          style={{ borderColor: "var(--color-royale-gold)" }}
         >
           <img src={preview} alt="Preview" className="w-full h-48 object-cover" />
           <div className="absolute top-2 right-2 bg-green-500 text-white p-2 rounded-full">
@@ -210,17 +210,17 @@ export default function ImageUploader({
         <div className="mb-4">
           <div
             className="relative h-2 rounded-full overflow-hidden"
-            style={{ background: "var(--color-royal-border)" }}
+            style={{ background: "var(--color-royale-border)" }}
           >
             <div
               className="h-full transition-all duration-300"
               style={{
                 width: `${uploadProgress}%`,
-                background: "var(--color-royal-gold)",
+                background: "var(--color-royale-gold)",
               }}
             />
           </div>
-          <p className="text-xs text-center mt-2" style={{ color: "var(--color-royal-brown-mid)" }}>
+          <p className="text-xs text-center mt-2" style={{ color: "var(--color-royale-brown-mid)" }}>
             {uploadProgress}% uploading...
           </p>
         </div>
@@ -230,7 +230,7 @@ export default function ImageUploader({
       <div
         className="relative border-2 border-dashed rounded-lg p-6 text-center transition hover:bg-gray-50 cursor-pointer group"
         style={{
-          borderColor: error ? "#ef4444" : "var(--color-royal-border)",
+          borderColor: error ? "#ef4444" : "var(--color-royale-border)",
           background: error ? "rgba(239, 68, 68, 0.05)" : "transparent",
         }}
       >
@@ -246,10 +246,10 @@ export default function ImageUploader({
         <div>
           {uploading ? (
             <>
-              <div className="text-3xl mb-2" style={{ color: "var(--color-royal-gold)" }}>
+              <div className="text-3xl mb-2" style={{ color: "var(--color-royale-gold)" }}>
                 ⏳
               </div>
-              <p style={{ color: "var(--color-royal-brown)" }}>
+              <p style={{ color: "var(--color-royale-brown)" }}>
                 Uploading {mode === "multiple" ? "images" : "image"}...
               </p>
             </>
@@ -259,7 +259,7 @@ export default function ImageUploader({
               <p style={{ color: "#ef4444" }} className="font-semibold">
                 {error}
               </p>
-              <p className="text-xs mt-1" style={{ color: "var(--color-royal-brown-mid)" }}>
+              <p className="text-xs mt-1" style={{ color: "var(--color-royale-brown-mid)" }}>
                 Click to try again
               </p>
             </>
@@ -268,12 +268,12 @@ export default function ImageUploader({
               <FiUpload
                 size={28}
                 className="mx-auto mb-2 group-hover:scale-110 transition"
-                style={{ color: "var(--color-royal-gold)" }}
+                style={{ color: "var(--color-royale-gold)" }}
               />
-              <p className="font-semibold" style={{ color: "var(--color-royal-brown)" }}>
+              <p className="font-semibold" style={{ color: "var(--color-royale-brown)" }}>
                 Click to upload {mode === "multiple" ? "images" : "image"}
               </p>
-              <p className="text-xs mt-1" style={{ color: "var(--color-royal-brown-mid)" }}>
+              <p className="text-xs mt-1" style={{ color: "var(--color-royale-brown-mid)" }}>
                 {mode === "multiple"
                   ? "JPEG, PNG, WebP • Max 10MB each • Select multiple files"
                   : "JPEG, PNG, WebP • Max 10MB"}
@@ -291,7 +291,7 @@ export default function ImageUploader({
           onChange={(e) => setManualUrl(e.target.value)}
           placeholder="Or paste image path/URL (e.g. /images/products/1.png)"
           className="flex-1 px-3 py-2 text-xs rounded border focus:outline-none"
-          style={{ borderColor: "var(--color-royal-border)" }}
+          style={{ borderColor: "var(--color-royale-border)" }}
           disabled={uploading}
         />
         <button
@@ -299,7 +299,7 @@ export default function ImageUploader({
           onClick={handleAddManualUrl}
           disabled={uploading || !manualUrl.trim()}
           className="inline-flex items-center gap-1 px-3 py-2 rounded text-xs font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
-          style={{ background: "var(--color-royal)" }}
+          style={{ background: "var(--color-royale)" }}
         >
           <FiPlus size={14} />
           Add URL

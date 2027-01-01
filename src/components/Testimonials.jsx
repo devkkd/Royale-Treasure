@@ -5,23 +5,23 @@ const testimonials = [
   //   lines: ["Duke Rajeshwar Singh", "Jodhpur, Rajasthan"],
   // },
   // {
-  //   text: "This year the art installations depict poetry in the woods – signifying the celebration of art and literature, while the wall arts showcase ideas being transformed into art. Royale Treasure understands the soul of this festival.",
+  //   text: "This year the art installations depict poetry in the woods – signifying the celebration of art and literature, while the wall arts showcase ideas being transformed into art. royalee Treasure understands the soul of this festival.",
   //   lines: ["Padmini Kumari, Patrika Plus", "Jaipur Literature Festival"],
   // },
   {
-    text: "Royale Treasure transformed our vision into something truly extraordinary. The craftsmanship, attention to detail and royal aesthetics were beyond our expectations. Every element reflected the grandeur of Rajasthan's heritage.",
+    text: "royalee Treasure transformed our vision into something truly extraordinary. The craftsmanship, attention to detail and royale aesthetics were beyond our expectations. Every element reflected the grandeur of Rajasthan's heritage.",
     lines: ["Ananya Singh", "Heritage Project Director", "Jaipur, Rajasthan"],
   },
   {
-    text: "The team did an exceptional job creating an atmosphere that perfectly complemented our prestigious event. Their artistic vision and execution brought a timeless royal charm to the entire experience.",
+    text: "The team did an exceptional job creating an atmosphere that perfectly complemented our prestigious event. Their artistic vision and execution brought a timeless royale charm to the entire experience.",
     lines: ["Raghav Mehta", "Event Management Consultant", "New Delhi"],
   },
   {
-    text: "Working with Royale Treasure was an absolute pleasure. Their understanding of traditional architecture, intricate detailing and heritage aesthetics made our project truly special.",
+    text: "Working with royalee Treasure was an absolute pleasure. Their understanding of traditional architecture, intricate detailing and heritage aesthetics made our project truly special.",
     lines: ["Priya Rathore", "Interior Design Consultant", "Udaipur, Rajasthan"],
   },
   {
-    text: "The magnificent craftsmanship and beautifully designed elements added an unforgettable character to our celebration. Royale Treasure truly understands the art of creating royal experiences.",
+    text: "The magnificent craftsmanship and beautifully designed elements added an unforgettable character to our celebration. royalee Treasure truly understands the art of creating royale experiences.",
     lines: ["Arjun Singh Shekhawat", "Wedding Event Organiser", "Jodhpur, Rajasthan"],
   },
   {
@@ -29,7 +29,7 @@ const testimonials = [
     lines: ["Meera Kapoor", "Creative Director", "Mumbai, Maharashtra"],
   },
   {
-    text: "Royale Treasure brings together traditional Indian artistry and timeless elegance. Their work beautifully captures the essence of heritage while creating something unique and memorable.",
+    text: "royalee Treasure brings together traditional Indian artistry and timeless elegance. Their work beautifully captures the essence of heritage while creating something unique and memorable.",
     lines: ["Karan Malhotra", "Hospitality Consultant", "Gurugram, Haryana"],
   },
   {
@@ -37,11 +37,11 @@ const testimonials = [
     lines: ["Shalini Sharma", "Luxury Event Planner", "Jaipur, Rajasthan"],
   },
   {
-    text: "Their ability to recreate the grandeur of royal Rajasthan through handcrafted elements is truly remarkable. The entire team demonstrated great passion, creativity and commitment.",
+    text: "Their ability to recreate the grandeur of royale Rajasthan through handcrafted elements is truly remarkable. The entire team demonstrated great passion, creativity and commitment.",
     lines: ["Vikram Singh Rathore", "Heritage Hospitality Professional", "Jaisalmer, Rajasthan"],
   },
   {
-    text: "We wanted something distinctive that reflected Indian culture and heritage, and Royale Treasure delivered exactly that. Their work added elegance, authenticity and a royal touch to our space.",
+    text: "We wanted something distinctive that reflected Indian culture and heritage, and royalee Treasure delivered exactly that. Their work added elegance, authenticity and a royale touch to our space.",
     lines: ["Nisha Agarwal", "Architectural Design Consultant", "Ahmedabad, Gujarat"],
   },
   {
@@ -72,7 +72,7 @@ function Card({ t }) {
       className="mr-[clamp(16px,3.13vw,48px)] flex min-h-[21.8vw] w-[clamp(220px,16.6vw,320px)] shrink-0 flex-col border border-[#2b2b2b]/35 px-[1.6vw] pt-[1.6vw] pb-[1.6vw] max-md:min-h-0 max-md:px-5 max-md:py-5"
     >
       {/* <QuoteMark /> */}
-      <img src="/images/card-quote.png" className="w-5"/>
+      <img src="/images/card-quote.png" className="w-5" />
 
       <p className={`${sans} mt-[1.65vw] text-[clamp(10px,0.92vw,14px)] leading-[1.5] text-[#3a3a3a] max-md:mt-4`}>
         {t.text}

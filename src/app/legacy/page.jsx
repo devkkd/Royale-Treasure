@@ -57,9 +57,8 @@ function Reveal({ className = "", delay = 0, children }) {
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`${className} transition-[opacity,transform] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${
-        on ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
-      }`}
+      className={`${className} transition-[opacity,transform] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${on ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
+        }`}
     >
       {children}
     </div>
@@ -112,14 +111,14 @@ export default function LegacyPage() {
           <p className={`${T} text-[clamp(10px,1.18vw,18px)] leading-[1.65] text-[#2b2b2b]`}>
             <Lines
               lines={[
-                "Royale Treasure is built on a deep appreciation for history, craftsmanship, and the extraordinary objects that carry stories across generations.",
+                "royalee Treasure is built on a deep appreciation for history, craftsmanship, and the extraordinary objects that carry stories across generations.",
                 "For us, heritage is not something to simply preserve behind glass. It is something to understand, restore, and thoughtfully bring into the present.",
               ]}
             />
           </p>
         </Reveal>
       </section>
-   {/* ───────────────── SECTION A : What we believe in ───────────────── */}
+      {/* ───────────────── SECTION A : What we believe in ───────────────── */}
       <section className="flex flex-col lg:flex-row gap-8 lg:gap-12 px-6 py-1 max-lg:items-center max-lg:text-center">
         <Reveal className="lg:w-1/2 flex flex-col justify-center">
           <p className={eyebrow}>What We Believe In</p>
@@ -158,9 +157,8 @@ export default function LegacyPage() {
           <Reveal
             key={e.title.join("")}
             delay={i * 110}
-            className={`flex flex-col items-center border-b border-[#2b2b2b]/25 px-5 py-8 text-center lg:border-b-0 lg:px-6 lg:py-12 ${
-              i > 0 ? "border-l border-[#2b2b2b]/25 lg:border-l" : ""
-            }`}
+            className={`flex flex-col items-center border-b border-[#2b2b2b]/25 px-5 py-8 text-center lg:border-b-0 lg:px-6 lg:py-12 ${i > 0 ? "border-l border-[#2b2b2b]/25 lg:border-l" : ""
+              }`}
           >
             <img
               src={e.icon}
@@ -178,7 +176,7 @@ export default function LegacyPage() {
         ))}
       </section>
 
-   
+
 
       {/* ───────────────── SECTION B : Rooted in Rajasthan ───────────────── */}
       <section className="flex flex-col lg:flex-row-reverse gap-8 lg:gap-12 px-6 py-16 lg:py-24 max-lg:items-center max-lg:text-center">
@@ -195,7 +193,7 @@ export default function LegacyPage() {
             <Lines
               lines={[
                 "Rajasthan has always been a living archive of architecture, art, and extraordinary craftsmanship.",
-                "Its forts, palaces, havelis, artisans, and traditions continue to inspire everything we do at Royale",
+                "Its forts, palaces, havelis, artisans, and traditions continue to inspire everything we do at royalee",
                 "Treasure.",
                 "Our roots give us a deep understanding of heritage not simply as history, but as a living cultural",
                 "language that continues to evolve.",

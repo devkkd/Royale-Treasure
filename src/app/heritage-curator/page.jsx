@@ -135,7 +135,7 @@ export default function HeritageCuratorPage() {
 
             <div className="mt-4 lg:mt-[3.65vw] lg:max-w-[51vw]">
               <p className={`${T} text-[clamp(11.2px,1.22vw,18.9px)] font-bold leading-[1.5] text-[#2b2b2b]`}>
-                Founder &amp; Creative Director, RoyaleTreasurers:
+                Founder &amp; Creative Director, royaleeTreasurers:
               </p>
               <p className={body}>
                 Directs a multidisciplinary practice dedicated to the conservation, restoration, and architectural
@@ -345,7 +345,7 @@ export default function HeritageCuratorPage() {
         {/* two more watercolors */}
         <div className="mt-10 grid grid-cols-1 items-center gap-6 px-6 lg:mt-[8.58vw] lg:grid-cols-[26vw_52.2vw] lg:gap-x-[13.4vw] lg:px-0 lg:pl-[5.2vw]">
           <Reveal>
-            <img src="/images/curator-pink-room.png" alt="Royal Treasure pink room" className="mx-auto h-auto w-[70%] object-contain lg:w-full" />
+            <img src="/images/curator-pink-room.png" alt="royale Treasure pink room" className="mx-auto h-auto w-[70%] object-contain lg:w-full" />
           </Reveal>
           <Reveal delay={120}>
             <img src="/images/curator-amitabh.png" alt="Sir Amitabh Bachchan at Diggi Palace" className="h-auto w-full object-contain" />

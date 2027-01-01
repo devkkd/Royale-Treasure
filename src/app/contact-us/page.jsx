@@ -10,7 +10,7 @@ const ORANGE = "text-[#B5651D]";
 const RED = "text-[#860F08]";
 
 const MAP_SRC =
-  "https://www.google.com/maps?q=Royal+Treasure,+5+Jacob+Road,+Civil+Lines,+Jaipur&output=embed";
+  "https://www.google.com/maps?q=royale+Treasure,+5+Jacob+Road,+Civil+Lines,+Jaipur&output=embed";
 
 // Lines break like Figma on desktop (lg+) and flow naturally below that.
 const Lines = ({ lines }) =>
@@ -55,9 +55,8 @@ function Reveal({ className = "", delay = 0, children }) {
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`${className} transition-[opacity,transform] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${
-        on ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
-      }`}
+      className={`${className} transition-[opacity,transform] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${on ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
+        }`}
     >
       {children}
     </div>
@@ -73,9 +72,8 @@ const Row = ({ label, bold = false, children, className = "" }) => (
     className={`grid grid-cols-1 items-baseline gap-2 lg:grid-cols-[10.7vw_1fr] lg:gap-0 ${className}`}
   >
     <p
-      className={`${T} text-[clamp(11px,1.3vw,18px)] leading-[1.5] ${RED} ${
-        bold ? "font-bold" : ""
-      }`}
+      className={`${T} text-[clamp(11px,1.3vw,18px)] leading-[1.5] ${RED} ${bold ? "font-bold" : ""
+        }`}
     >
       {label}
     </p>
@@ -128,7 +126,7 @@ export default function ContactPage() {
 
           {/* Main showroom */}
           <Row label="Main Showroom" className="mt-4 lg:mt-[1.4vw]">
-            <p className={`${T} text-[clamp(14px,1.65vw,26px)] font-bold leading-[1.4] ${MAROON}`}>Royale Treasures</p>
+            <p className={`${T} text-[clamp(14px,1.65vw,26px)] font-bold leading-[1.4] ${MAROON}`}>royalee Treasures</p>
             <p className={`${note} mt-2 lg:mt-[1vw]`}>
               <Lines
                 lines={[
@@ -175,8 +173,8 @@ export default function ContactPage() {
           {/* Email */}
           <Row label="Email" bold className="mt-6 lg:mt-[2.4vw]">
             <p className={value}>
-              <a href="mailto:theroyaleindia@gmail.com" className="transition-opacity duration-300 hover:opacity-70">
-                theroyaleindia@gmail.com
+              <a href="mailto:theroyaleeindia@gmail.com" className="transition-opacity duration-300 hover:opacity-70">
+                theroyaleeindia@gmail.com
               </a>
             </p>
             <p className={`${note} mt-2 lg:mt-[1vw]`}>
@@ -189,7 +187,7 @@ export default function ContactPage() {
         <Reveal delay={150}>
           <div className="relative aspect-[357/383] w-full overflow-hidden bg-[#ece8e1] max-lg:aspect-[4/3]">
             <iframe
-              title="Royale Treasure – 5 Jacob Road, Civil Lines, Jaipur"
+              title="royalee Treasure – 5 Jacob Road, Civil Lines, Jaipur"
               src={MAP_SRC}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

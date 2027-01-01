@@ -21,7 +21,7 @@ function loadAdmins() {
       {
         id: 1,
         name: "Admin",
-        email: "admin@royaltreasure.com",
+        email: "admin@royaletreasure.com",
         password: "admin@123", // In production, this should be hashed
       },
     ];

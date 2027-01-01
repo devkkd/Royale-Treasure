@@ -114,7 +114,7 @@
 
 // //         {/* images row */}
 // //         <div className="relative flex-1 mt-4">
-// //           <img src="/images/hero-left.png" alt="Royal Treasure store"
+// //           <img src="/images/hero-left.png" alt="royale Treasure store"
 // //             className="absolute bottom-5 left-0 w-[62%] object-contain" />
 // //           <p className={`${cursive} text-[11px] absolute left-[8%] top-[30%] z-10 max-w-[30%]`}>
 // //             Objects hold the stories we forgot.
@@ -150,7 +150,7 @@
 // //         <p className={`${cursive} text-[clamp(16px,1.47vw,23px)]`}>A finer way to experience time.</p>
 // //       </Px>
 // //       <Px speed={0} className="hidden lg:block absolute bottom-7 left-[1%] w-[42%]">
-// //         <img src="/images/hero-left.png" alt="Royal Treasure store" className="h-auto w-full object-contain" />
+// //         <img src="/images/hero-left.png" alt="royale Treasure store" className="h-auto w-full object-contain" />
 // //       </Px>
 // //       <Px speed={4} className="hidden lg:block absolute left-[24.5%] top-[37%] z-10">
 // //         <p className={`${cursive} text-[clamp(16px,1.55vw,22px)]`}>Objects hold the stories<br />we forgot.</p>
@@ -183,7 +183,7 @@
 // //         <h2 className={`${h2} ${MAROON} mt-2`}>
 // //           Every Story<br /><span className={ORANGE}>Begins Somewhere</span>
 // //         </h2>
-// //         <p className={`${body} font-bold mt-4`}>Royale Treasure began with more than a collection of objects</p>
+// //         <p className={`${body} font-bold mt-4`}>royalee Treasure began with more than a collection of objects</p>
 // //         <p className={`${body} mt-2`}>
 // //           It began with curiosity - for forgotten spaces, extraordinary craftsmanship, and stories waiting to be remembered.
 // //         </p>
@@ -217,7 +217,7 @@
 // //         <h2 className={`${h2} ${MAROON}`}>Every Story<br /><span className={ORANGE}>Begins Somewhere</span></h2>
 // //       </Px>
 // //       <Px speed={6} className="hidden lg:block absolute left-[17.8%] top-[47.3%] z-10 w-[30%]">
-// //         <p className={`${body} font-bold`}>Royal Treasure began with more than a collection of objects</p>
+// //         <p className={`${body} font-bold`}>royale Treasure began with more than a collection of objects</p>
 // //         <p className={`${body} mt-[1.6vw]`}>
 // //           It began with curiosity - for forgotten spaces, extraordinary craftsmanship, and stories waiting to be remembered.
 // //         </p>
@@ -428,7 +428,7 @@
 
 // //         {/* images */}
 // //         <div className="relative flex-1 mt-4 min-h-[200px]">
-// //           <img src="/images/spaces-right.png" alt="Royal Treasure entrance"
+// //           <img src="/images/spaces-right.png" alt="royale Treasure entrance"
 // //             className="absolute top-0 right-12 w-[75%] object-contain" />
 // //           <img src="/images/spaces-center.png" alt="Heritage space"
 // //             className="absolute bottom-10 right-[5%] w-[40%] object-contain" />
@@ -466,7 +466,7 @@
 // //         <img src="/images/spaces-center.png" alt="Heritage space" className="h-auto w-full object-contain" />
 // //       </Px>
 // //       <Px speed={0} className="hidden lg:block absolute right-0 top-[6%] w-[47%]">
-// //         <img src="/images/spaces-right.png" alt="Royal Treasure entrance" className="h-auto w-full object-contain" />
+// //         <img src="/images/spaces-right.png" alt="royale Treasure entrance" className="h-auto w-full object-contain" />
 // //       </Px>
 // //       <Px speed={6} className="hidden lg:block absolute left-[62.2%] top-[73%] z-10">
 // //         <ul className={`${eyebrow} flex flex-col`}>
@@ -634,7 +634,7 @@
 //         </p>
 
 //         <div className="relative flex-1 mt-4">
-//           <img src="/images/hero-left.png" alt="Royal Treasure store"
+//           <img src="/images/hero-left.png" alt="royale Treasure store"
 //             className="absolute bottom-1 left-0 w-[62%] object-contain" />
 //           <p className={`${cursive} text-[11px] absolute left-[8%] top-[30%] z-10 max-w-[30%]`}>
 //             A thing of beauty is a joy forever
@@ -670,7 +670,7 @@
 //           <p className={`${cursive} text-[clamp(14px,calc(var(--u)*1.56),23px)]`}>A finer way to experience time.</p>
 //         </Px>
 //         <Px speed={0} className="absolute bottom-0 left-[-5%] w-[40%]">
-//           <img src="/images/hero-left.png" alt="Royal Treasure store" className="h-auto w-full object-contain" />
+//           <img src="/images/hero-left.png" alt="royale Treasure store" className="h-auto w-full object-contain" />
 //         </Px>
 //         <Px speed={4} className="absolute left-[18.5%] top-[calc(var(--u)*13)] z-10">
 //           <p className={`${cursive} text-[clamp(24px,calc(var(--u)*1.55),22px)]`}>A thing of beauty is a <br />joy forever.</p>
@@ -704,7 +704,7 @@
 //         <h2 className={`${h2} ${MAROON} mt-2`}>
 //           Every Story<br /><span className={ORANGE}>Begins Somewhere</span>
 //         </h2>
-//         <p className={`${body} font-bold mt-4`}>Royale Treasure began with more than a collection of objects</p>
+//         <p className={`${body} font-bold mt-4`}>royalee Treasure began with more than a collection of objects</p>
 //         <p className={`${body} mt-2`}>
 //           It began with curiosity - for forgotten spaces, extraordinary craftsmanship, and stories waiting to be remembered.
 //         </p>
@@ -737,7 +737,7 @@
 //           <h2 className={`${h2} ${MAROON}`}>Every Story<br /><span className={ORANGE}>Begins Somewhere</span></h2>
 //         </Px>
 //         <Px speed={6} className="absolute left-[17.8%] top-[calc(var(--u)*15.6)] z-10 w-[30%]">
-//           <p className={`${body} font-bold`}>Royal Treasure began with more than a collection of objects</p>
+//           <p className={`${body} font-bold`}>royale Treasure began with more than a collection of objects</p>
 //           <p className={`${body} mt-[calc(var(--u)*1.6)]`}>
 //             It began with curiosity - for forgotten spaces, extraordinary craftsmanship, and stories waiting to be remembered.
 //           </p>
@@ -873,7 +873,7 @@
 //         <Px speed={6} className="absolute left-[18.4%] top-[calc(var(--u)*22.7)] z-10">
 //           <CTA>Meet the Founder</CTA>
 //         </Px>
- 
+
 //         <Px speed={7} className="absolute left-[18.4%] top-[calc(var(--u)*26.5)] z-10 w-[21%]">
 //           <div className="grid grid-cols-[40%_60%]">
 //             {stats.map((s, i) => (
@@ -885,7 +885,7 @@
 //           </div>
 //         </Px>
 
-       
+
 
 //         {/* Founders image */}
 //         <Px speed={0} className="absolute bottom-[calc(var(--u)*4.2)] right-[2%] w-[25%]">
@@ -1000,7 +1000,7 @@
 //         <div className="mt-4"><CTA>Step Inside</CTA></div>
 
 //         <div className="relative flex-1 mt-1 min-h-[200px]">
-//           <img src="/images/spaces-right.png" alt="Royal Treasure entrance"
+//           <img src="/images/spaces-right.png" alt="royale Treasure entrance"
 //             className="absolute top-0 right-12 w-[75%] object-contain" />
 //           <img src="/images/spaces-center.png" alt="Heritage space"
 //             className="absolute bottom-1 right-[5%] w-[40%] object-contain" />
@@ -1038,7 +1038,7 @@
 //           <img src="/images/spaces-center.png" alt="Heritage space" className="h-auto w-full object-contain" />
 //         </Px>
 //         <Px speed={0} className={`absolute ${BLEED_R} top-0 w-[47%]`}>
-//           <img src="/images/spaces-right.png" alt="Royal Treasure entrance" className="h-auto w-full object-contain" />
+//           <img src="/images/spaces-right.png" alt="royale Treasure entrance" className="h-auto w-full object-contain" />
 //         </Px>
 //         <Px speed={6} className="absolute left-[62.2%] top-[calc(var(--u)*31.6)] z-10">
 //           <ul className={`${eyebrow} flex flex-col`}>
@@ -1129,14 +1129,14 @@ const BLEED_L = "left-[calc((100*var(--u)_-_100vw)/2)]";
 const BLEED_R = "right-[calc((100*var(--u)_-_100vw)/2)]";
 
 // ─── Shared styles ────────────────────────────────────────────────────────────
-const T       = "font-['Times_New_Roman']";
+const T = "font-['Times_New_Roman']";
 const eyebrow = `${T} text-[12px] sm:text-[13px] lg:text-[clamp(11px,calc(var(--u)*1.1),17px)] uppercase leading-[1.6] tracking-[0.15em] text-[#2b2b2b]`;
-const body    = `${T} text-[14px] sm:text-[15px] lg:text-[clamp(12px,calc(var(--u)*1.18),18px)] leading-[1.65] text-left [text-wrap:pretty] text-[#2b2b2b]`;
-const h2      = `${T} font-normal uppercase text-[22px] sm:text-[28px] lg:text-[clamp(20px,calc(var(--u)*2.65),46px)] leading-[1.2]`;
-const h1      = `${T} font-normal uppercase text-[28px] sm:text-[36px] lg:text-[clamp(28px,calc(var(--u)*3.9),66px)] leading-[1.1]`;
+const body = `${T} text-[14px] sm:text-[15px] lg:text-[clamp(12px,calc(var(--u)*1.18),18px)] leading-[1.65] text-left [text-wrap:pretty] text-[#2b2b2b]`;
+const h2 = `${T} font-normal uppercase text-[22px] sm:text-[28px] lg:text-[clamp(20px,calc(var(--u)*2.65),46px)] leading-[1.2]`;
+const h1 = `${T} font-normal uppercase text-[28px] sm:text-[36px] lg:text-[clamp(28px,calc(var(--u)*3.9),66px)] leading-[1.1]`;
 const cursive = "font-['Cedarville_Cursive'] text-[#2b2b2b]/90 leading-[1.6]";
-const MAROON  = "text-[#651A1A]";
-const ORANGE  = "text-[#B45F16]";
+const MAROON = "text-[#651A1A]";
+const ORANGE = "text-[#B45F16]";
 
 // mobile: start below the fixed header (+16px breathing room)
 const MOBILE = "lg:hidden flex flex-col h-full min-h-[100svh] px-5 pt-[calc(var(--header-h,105px)+16px)] pb-16";
@@ -1208,7 +1208,7 @@ export function HeroSlide({ vertical = false }) {
         </p>
 
         <div className="relative flex-1 mt-4 min-h-[220px]">
-          <img src="/images/hero-left.png" alt="Royal Treasure store"
+          <img src="/images/hero-left.png" alt="royale Treasure store"
             className="absolute bottom-1 left-0 w-[62%] object-contain" />
           <p className={`${cursive} text-[14px] absolute left-[8%] top-[30%] z-10 max-w-[34%]`}>
             A thing of beauty is a joy forever
@@ -1244,7 +1244,7 @@ export function HeroSlide({ vertical = false }) {
           <p className={`${cursive} text-[clamp(14px,calc(var(--u)*1.56),23px)]`}>A finer way to experience time.</p>
         </Px>
         <Px speed={0} className="absolute bottom-0 left-[-5%] w-[40%]">
-          <img src="/images/hero-left.png" alt="Royal Treasure store" className="h-auto w-full object-contain" />
+          <img src="/images/hero-left.png" alt="royale Treasure store" className="h-auto w-full object-contain" />
         </Px>
         <Px speed={4} className="absolute left-[18.5%] top-[calc(var(--u)*13)] z-10">
           <p className={`${cursive} text-[clamp(24px,calc(var(--u)*1.55),22px)]`}>A thing of beauty is a <br />joy forever.</p>
@@ -1278,7 +1278,7 @@ export function StorySlide({ vertical = false }) {
         <h2 className={`${h2} ${MAROON} mt-2`}>
           Every Story<br /><span className={ORANGE}>Begins Somewhere</span>
         </h2>
-        <p className={`${body} font-bold mt-4`}>Royale Treasure began with more than a collection of objects</p>
+        <p className={`${body} font-bold mt-4`}>royalee Treasure began with more than a collection of objects</p>
         <p className={`${body} mt-2`}>
           It began with curiosity - for forgotten spaces, extraordinary craftsmanship, and stories waiting to be remembered.
         </p>
@@ -1311,7 +1311,7 @@ export function StorySlide({ vertical = false }) {
           <h2 className={`${h2} ${MAROON}`}>Every Story<br /><span className={ORANGE}>Begins Somewhere</span></h2>
         </Px>
         <Px speed={6} className="absolute left-[17.8%] top-[calc(var(--u)*15.6)] z-10 flex w-[30%] flex-col items-start gap-[calc(var(--u)*1.5)]">
-          <p className={`${body} font-bold`}>Royal Treasure began with more than a collection of objects</p>
+          <p className={`${body} font-bold`}>royale Treasure began with more than a collection of objects</p>
           <p className={body}>
             It began with curiosity - for forgotten spaces, extraordinary craftsmanship, and stories waiting to be remembered.
           </p>
@@ -1342,9 +1342,9 @@ export function StorySlide({ vertical = false }) {
 // ═══════════════════════════════════════════════════════════════════════════════
 export function FounderSlide({ vertical = false }) {
   const stats = [
-    { num: "25+",       label: "Years of\nExperience" },
-    { num: "10+",       label: "Countries &\nConnections" },
-    { num: "50+",       label: "Heritage\nStories" },
+    { num: "25+", label: "Years of\nExperience" },
+    { num: "10+", label: "Countries &\nConnections" },
+    { num: "50+", label: "Heritage\nStories" },
     { num: "Countless", label: "Objects\nPreserved" },
   ];
 
@@ -1559,7 +1559,7 @@ export function SpacesSlide({ vertical = false }) {
         <div className="mt-4"><CTA>Step Inside</CTA></div>
 
         <div className="relative flex-1 mt-1 min-h-[200px]">
-          <img src="/images/spaces-right.png" alt="Royal Treasure entrance"
+          <img src="/images/spaces-right.png" alt="royale Treasure entrance"
             className="absolute top-0 right-12 w-[75%] object-contain" />
           <img src="/images/spaces-center.png" alt="Heritage space"
             className="absolute bottom-1 right-[5%] w-[40%] object-contain" />
@@ -1595,7 +1595,7 @@ export function SpacesSlide({ vertical = false }) {
           <img src="/images/spaces-center.png" alt="Heritage space" className="h-auto w-full object-contain" />
         </Px>
         <Px speed={0} className={`absolute ${BLEED_R} top-0 w-[47%]`}>
-          <img src="/images/spaces-right.png" alt="Royal Treasure entrance" className="h-auto w-full object-contain" />
+          <img src="/images/spaces-right.png" alt="royale Treasure entrance" className="h-auto w-full object-contain" />
         </Px>
         <Px speed={6} className="absolute left-[62.2%] top-[calc(var(--u)*31.6)] z-10">
           <ul className={`${eyebrow} flex flex-col`}>

@@ -36,7 +36,7 @@ export default function LoadingScreen({ onComplete }) {
       className={`
         fixed inset-0 z-[9999]
         flex flex-col items-center justify-center
-        bg-royal-cream
+        bg-royale-cream
         bg-[url('/images/backgroud.png')] bg-repeat bg-auto
         px-6
         transition-opacity duration-700
@@ -46,7 +46,7 @@ export default function LoadingScreen({ onComplete }) {
       {/* ── Logo ── */}
       <Image
         src="/logo.png"
-        alt="Royal Treasure Logo"
+        alt="royale Treasure Logo"
         width={210}
         height={210}
         priority
@@ -56,7 +56,7 @@ export default function LoadingScreen({ onComplete }) {
       {/* ── Tagline ── */}
       <p
         className="
-          text-center text-royal uppercase tracking-[0.08em]
+          text-center text-royale uppercase tracking-[0.08em]
           text-xs sm:text-sm md:text-base lg:text-lg
           mt-10 mb-5 px-4
         "
@@ -67,15 +67,15 @@ export default function LoadingScreen({ onComplete }) {
       {/* ── Progress Bar ── */}
       <div className="flex flex-col items-center gap-2 w-full max-w-xs sm:max-w-sm md:max-w-lg px-4">
         {/* Percentage */}
-        <span className="text-xs sm:text-sm text-royal-gold">
+        <span className="text-xs sm:text-sm text-royale-gold">
           {Math.round(progress)}%
         </span>
 
         {/* Track */}
-        <div className="w-full h-[2px] bg-royal-border rounded-full overflow-hidden">
+        <div className="w-full h-[2px] bg-royale-border rounded-full overflow-hidden">
           {/* Fill */}
           <div
-            className="h-full bg-royal rounded-full transition-[width] duration-[30ms] ease-linear"
+            className="h-full bg-royale rounded-full transition-[width] duration-[30ms] ease-linear"
             style={{ width: `${progress}%` }}
           />
         </div>

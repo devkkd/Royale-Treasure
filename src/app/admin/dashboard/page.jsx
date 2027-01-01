@@ -49,7 +49,7 @@ export default function AdminDashboard() {
     return (
       <div className="min-h-screen flex items-center justify-center"
         style={{ background: "var(--background)" }}>
-        <div style={{ color: "var(--color-royal)" }}>Loading...</div>
+        <div style={{ color: "var(--color-royale)" }}>Loading...</div>
       </div>
     );
   }
@@ -58,7 +58,7 @@ export default function AdminDashboard() {
     return (
       <div className="min-h-screen flex items-center justify-center"
         style={{ background: "var(--background)" }}>
-        <div style={{ color: "var(--color-royal)" }}>{error}</div>
+        <div style={{ color: "var(--color-royale)" }}>{error}</div>
       </div>
     );
   }

@@ -57,9 +57,8 @@ function Reveal({ className = "", delay = 0, children }) {
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`${className} transition-[opacity,transform] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${
-        on ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
-      }`}
+      className={`${className} transition-[opacity,transform] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${on ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
+        }`}
     >
       {children}
     </div>
@@ -72,7 +71,7 @@ export default function FoundingTeamPage() {
       <Header />
 
       <main className="min-h-screen pt-[120px] md:pt-[150px] pb-0">
-        
+
         {/* Hero Section */}
         <section className="py-[6vw] md:py-[8vw] px-[5.3%]">
           <Reveal>
@@ -89,7 +88,7 @@ export default function FoundingTeamPage() {
 
           <Reveal delay={160}>
             <p className={`${bodyLarge} mt-6 md:mt-[2vw] max-w-[800px] leading-[1.8]`}>
-              Royal Treasure was founded on a shared vision to preserve, celebrate, and seamlessly integrate India's rich cultural heritage and artistic legacy into contemporary spaces. Each founder brings distinct expertise, complementary strengths, and an unwavering commitment to excellence.
+              royale Treasure was founded on a shared vision to preserve, celebrate, and seamlessly integrate India's rich cultural heritage and artistic legacy into contemporary spaces. Each founder brings distinct expertise, complementary strengths, and an unwavering commitment to excellence.
             </p>
           </Reveal>
         </section>
@@ -102,7 +101,7 @@ export default function FoundingTeamPage() {
         {/* Vikramaditya Section */}
         <section className="py-[8vw] md:py-[10vw] px-[5.3%]">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-[6vw] md:gap-[4vw] items-center">
-            
+
             {/* Portrait */}
             <Reveal>
               <div className="relative h-[300px] md:h-[400px] lg:h-[800px]  rounded-lg">
@@ -118,9 +117,9 @@ export default function FoundingTeamPage() {
             <Reveal delay={120}>
               <div>
                 <p className={eyebrow}>Founder & CEO</p>
-                
+
                 <h2 className={`${h2} mt-2`}>
-                  Vikramaditya Singh<br/>Bijoliya
+                  Vikramaditya Singh<br />Bijoliya
                 </h2>
 
                 <p className={`${ORANGE} ${T} text-[clamp(14px,1.5vw,20px)] mt-2 font-bold`}>
@@ -128,7 +127,7 @@ export default function FoundingTeamPage() {
                 </p>
 
                 <p className={`${bodyLarge} mt-6 md:mt-[2vw]`}>
-                  With over 25 years of expertise in heritage preservation and architectural restoration, Vikramaditya is the creative force behind Royal Treasure's design philosophy. His deep understanding of traditional craftsmanship, combined with contemporary design sensibilities, defines the brand's distinctive aesthetic.
+                  With over 25 years of expertise in heritage preservation and architectural restoration, Vikramaditya is the creative force behind royale Treasure's design philosophy. His deep understanding of traditional craftsmanship, combined with contemporary design sensibilities, defines the brand's distinctive aesthetic.
                 </p>
 
                 <div className="mt-6 md:mt-[3vw]">
@@ -156,7 +155,7 @@ export default function FoundingTeamPage() {
                     </li>
                     <li className="flex gap-3">
                       <span className="text-[#B5651D] flex-shrink-0">▪</span>
-                      <span><strong>Quality Assurance</strong> — Ensures every project meets Royal Treasure's exacting standards</span>
+                      <span><strong>Quality Assurance</strong> — Ensures every project meets royale Treasure's exacting standards</span>
                     </li>
                   </ul>
                 </div>
@@ -179,14 +178,14 @@ export default function FoundingTeamPage() {
         {/* Padmini Section */}
         <section className="py-[8vw] md:py-[10vw] px-[5.3%]">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-[6vw] md:gap-[4vw] items-center">
-            
+
             {/* Content (reversed on desktop) */}
             <Reveal delay={120} className="md:order-2">
               <div>
                 <p className={eyebrow}>Co-Founder & Creative Director</p>
-                
+
                 <h2 className={`${h2} mt-2`}>
-                  Padmini Kumari<br/>Saubhagya Shree
+                  Padmini Kumari<br />Saubhagya Shree
                 </h2>
 
                 <p className={`${ORANGE} ${T} text-[clamp(14px,1.5vw,20px)] mt-2 font-bold`}>
@@ -194,7 +193,7 @@ export default function FoundingTeamPage() {
                 </p>
 
                 <p className={`${bodyLarge} mt-6 md:mt-[2vw]`}>
-                  An accomplished entrepreneur and art curator with 25+ years of experience, Padmini is the cultural heart of Royal Treasure. Her expertise in heritage exhibitions, artistic installations, and international cultural diplomacy elevates the brand's mission to celebrate India's artistic legacy on global stages.
+                  An accomplished entrepreneur and art curator with 25+ years of experience, Padmini is the cultural heart of royale Treasure. Her expertise in heritage exhibitions, artistic installations, and international cultural diplomacy elevates the brand's mission to celebrate India's artistic legacy on global stages.
                 </p>
 
                 <div className="mt-6 md:mt-[3vw]">
@@ -302,7 +301,7 @@ export default function FoundingTeamPage() {
               </h2>
 
               <p className={`${bodyLarge} leading-[1.8] mb-[3vw]`}>
-                Whether you're seeking to restore a heritage property, curate an art collection, or create an experience that honors cultural significance, the founding team at Royal Treasure is ready to bring your vision to life with expertise, passion, and unwavering attention to detail.
+                Whether you're seeking to restore a heritage property, curate an art collection, or create an experience that honors cultural significance, the founding team at royale Treasure is ready to bring your vision to life with expertise, passion, and unwavering attention to detail.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4">

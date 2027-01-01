@@ -1,4 +1,4 @@
-# Royal Treasure Admin Backend - MVC Architecture
+# Royale Treasure Admin Backend - MVC Architecture
 
 ## Folder Structure
 
@@ -62,7 +62,7 @@ This backend follows the MVC (Model-View-Controller) pattern:
 Request:
 ```json
 {
-  "email": "admin@royaltreasure.com",
+  "email": "admin@royaletreasure.com",
   "password": "admin@123"
 }
 ```
@@ -74,7 +74,7 @@ Response:
   "user": {
     "id": 1,
     "name": "Admin",
-    "email": "admin@royaltreasure.com"
+    "email": "admin@royaletreasure.com"
   }
 }
 ```
@@ -93,7 +93,7 @@ Response:
   "user": {
     "id": 1,
     "name": "Admin",
-    "email": "admin@royaltreasure.com"
+    "email": "admin@royaletreasure.com"
   }
 }
 ```
@@ -203,7 +203,7 @@ Request: Same as Create (partial update supported)
 
 ## Default Admin Credentials
 
-- **Email**: admin@royaltreasure.com
+- **Email**: admin@royaletreasure.com
 - **Password**: admin@123
 
 > ⚠️ Change these credentials in production!
@@ -217,7 +217,7 @@ Admin data is stored in `data/admins.json`:
   {
     "id": 1,
     "name": "Admin",
-    "email": "admin@royaltreasure.com",
+    "email": "admin@royaletreasure.com",
     "password": "admin@123"
   }
 ]
@@ -302,7 +302,7 @@ JWT_SECRET=your-secret-key-here
 ```bash
 curl -X POST http://localhost:3000/api/admin/login \
   -H "Content-Type: application/json" \
-  -d '{"email":"admin@royaltreasure.com","password":"admin@123"}'
+  -d '{"email":"admin@royaletreasure.com","password":"admin@123"}'
 ```
 
 ### Test Verify

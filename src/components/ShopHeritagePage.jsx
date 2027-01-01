@@ -104,7 +104,7 @@ export default function ShopHeritagePage() {
           >
             <Lines
               lines={[
-                "Explore Royale Treasure’s collection of extraordinary heritage pieces, each reflecting the artistry, craftsmanship, and stories of a bygone era.",
+                "Explore royalee Treasure’s collection of extraordinary heritage pieces, each reflecting the artistry, craftsmanship, and stories of a bygone era.",
                 "From timeless antiques to distinctive objects of cultural significance, discover pieces that bring history into the present and offer a lasting",
                 "connection to the past.",
               ]}

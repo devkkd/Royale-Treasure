@@ -2,7 +2,7 @@ import "./globals.css";
 import ClientWrapper from "@/components/ClientWrapper";
 
 export const metadata = {
-  title: "Royale Treasure",
+  title: "royalee Treasure",
   description: "Uncovering Stories, Preserved Through Time",
   icons: {
     icon: "/favicon.ico",
