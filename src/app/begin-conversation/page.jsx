@@ -377,11 +377,13 @@
 
 "use client";
 
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
+import Reveal from "@/components/Reveal";
 
-// the visitor's text goes into an HTML email → escape it first
-const esc = (s = "") =>
-  String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+const WHATSAPP_NUMBER = (
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919829065354"
+).replace(/\D/g, "");
+
 const dash = (s) => (s && s.trim() ? s.trim() : "—");
 
 // ─── Type styles (measured from the Figma screen, 857px wide frame) ──────────
@@ -403,43 +405,6 @@ const Lines = ({ lines }) =>
       )}
     </Fragment>
   ));
-
-// ─── Scroll reveal (soft fade + rise) ─────────────────────────────────────────
-function Reveal({ className = "", delay = 0, children }) {
-  const ref = useRef(null);
-  const [on, setOn] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (!("IntersectionObserver" in window)) {
-      setOn(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setOn(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -4% 0px" }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={`${className} transition-[opacity,transform] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${on ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
-        }`}
-    >
-      {children}
-    </div>
-  );
-}
 
 // ─── Options ──────────────────────────────────────────────────────────────────
 const NATURE = [
@@ -537,11 +502,25 @@ export default function BeginConversationPage() {
   const [timeline, setTimeline] = useState(START_LIKE_FIGMA ? TIMELINE[0] : "");
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
   const [msg, setMsg] = useState("");
+  const [waLink, setWaLink] = useState("");
 
-  // arriving from a product page (/begin-conversation?product=...) → pre-fill the message
+  // arriving from a product or service page → pre-fill the message
   useEffect(() => {
-    const prod = new URLSearchParams(window.location.search).get("product");
-    if (prod) setForm((f) => (f.message ? f : { ...f, message: `I would like to enquire about: ${prod.slice(0, 120)}\n\n` }));
+    const frame = requestAnimationFrame(() => {
+      const params = new URLSearchParams(window.location.search);
+      const prod = params.get("product");
+      const service = params.get("service");
+      if (prod) {
+        setForm((f) =>
+          f.message ? f : { ...f, message: `I would like to enquire about: ${prod.slice(0, 120)}\n\n` }
+        );
+      } else if (service) {
+        setForm((f) =>
+          f.message ? f : { ...f, message: `I would like to enquire about service: ${service.slice(0, 120)}\n\n` }
+        );
+      }
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   const set = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
@@ -553,9 +532,23 @@ export default function BeginConversationPage() {
     e.preventDefault();
     if (status === "sending") return;
 
-    if (!form.name.trim() || !/^\S+@\S+\.\S+$/.test(form.email.trim())) {
+    const cleanName = form.name.trim();
+    const cleanEmail = form.email.trim();
+    const cleanPhone = form.phone.trim();
+    const hasValidEmail = /^\S+@\S+\.\S+$/.test(cleanEmail);
+    const hasValidPhone = cleanPhone.replace(/\D/g, "").length >= 7;
+
+    if (!cleanName || (!hasValidEmail && !hasValidPhone)) {
       setStatus("error");
-      setMsg("Please share your name and a valid email address.");
+      setMsg("Please share your name along with a valid email address or phone number.");
+      setWaLink("");
+      return;
+    }
+
+    if (cleanEmail && !hasValidEmail) {
+      setStatus("error");
+      setMsg("Please enter a valid email address.");
+      setWaLink("");
       return;
     }
 
@@ -570,9 +563,9 @@ export default function BeginConversationPage() {
     const lines = [
       `*New Enquiry – Royale Treasure*`,
       ``,
-      `*Name:* ${form.name.trim()}`,
-      `*Email:* ${form.email.trim()}`,
-      `*Phone:* ${dash(form.phone)}`,
+      `*Name:* ${cleanName}`,
+      `*Email:* ${dash(cleanEmail)}`,
+      `*Phone:* ${dash(cleanPhone)}`,
       `*Location:* ${dash(form.location)}`,
       `*Best Time:* ${dash(form.bestTime)}`,
       ``,
@@ -586,16 +579,16 @@ export default function BeginConversationPage() {
     ];
 
     const text = encodeURIComponent(lines.join("\n"));
-    const waNumber = "919999999999"; // ← Yahan actual number daalo
-    const waUrl = `https://wa.me/${waNumber}?text=${text}`;
+    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
 
     setStatus("success");
-    setMsg("Redirecting to WhatsApp...");
+    setWaLink(waUrl);
+    setMsg("Opening WhatsApp with your enquiry details...");
 
-    // Open WhatsApp in same tab — popup blockers won't interfere
-    setTimeout(() => {
+    const popup = window.open(waUrl, "_blank", "noopener,noreferrer");
+    if (!popup) {
       window.location.href = waUrl;
-    }, 500);
+    }
 
     // Reset form
     setForm(EMPTY);
@@ -716,6 +709,17 @@ export default function BeginConversationPage() {
               >
                 {msg}
               </p>
+
+              {waLink && (
+                <a
+                  href={waLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${T} mt-2 inline-block border border-[#651A1A] px-5 py-2 text-xs font-bold uppercase tracking-[0.08em] text-[#651A1A] transition-colors hover:bg-[#651A1A] hover:text-white`}
+                >
+                  Open WhatsApp Chat →
+                </a>
+              )}
             </div>
           </form>
         </Reveal>
