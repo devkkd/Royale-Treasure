@@ -26,11 +26,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   
-  // Try to fetch from API first
+  // Try to fetch from API first (using relative URL)
   let product = null;
   try {
-    const res = await fetch(`http://localhost:3000/api/products`, {
+    const res = await fetch(`/api/products`, {
       cache: "no-store",
+      headers: {
+        "Content-Type": "application/json",
+      },
     });
     if (res.ok) {
       const allProducts = await res.json();
@@ -53,19 +56,22 @@ export async function generateMetadata({ params }) {
 export default async function Page({ params }) {
   const { slug } = await params;
   
-  // Try to fetch from public API first
+  // Try to fetch from API using relative URL
   let allProducts = [];
   try {
     console.log("🔍 [slug] page: Fetching products from API for slug:", slug);
-    const res = await fetch(`http://localhost:3000/api/products`, {
+    const res = await fetch(`/api/products`, {
       cache: "no-store",
+      headers: {
+        "Content-Type": "application/json",
+      },
     });
     if (res.ok) {
       allProducts = await res.json();
       console.log("✅ API products fetched:", allProducts.length, "products");
     }
   } catch (err) {
-    console.log("❌ API fetch failed, using static data", err);
+    console.log("❌ API fetch failed, using static data:", err.message);
   }
   
   // Use API products if available, otherwise static
