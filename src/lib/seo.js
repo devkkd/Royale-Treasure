@@ -24,7 +24,7 @@ export function getProductMetadata(product) {
     openGraph: {
       title: metaTitle,
       description: metaDescription,
-      type: "product",
+      type: "website",
       url: productUrl,
       images: [
         {
