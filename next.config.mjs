@@ -3,11 +3,6 @@ const nextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  api: {
-    bodyParser: {
-      sizeLimit: '50mb',
-    },
-  },
   turbopack: {
     rules: {
       "*.css": {
