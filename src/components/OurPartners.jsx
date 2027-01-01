@@ -42,7 +42,7 @@ function PartnerCard({ partner }) {
       </div>
 
       {/* Partner Name */}
-      <p className="font-['Times_New_Roman'] text-[clamp(8px,0.75vw,11px)] text-center leading-[1.2] text-[#2b2b2b] whitespace-nowrap">
+      <p className="font-['Times_New_Roman'] text-[clamp(17px,0.80vw,16px)] font-medium text-center leading-[1.2] text-[#2b2b2b] whitespace-nowrap">
         {partner.name}
       </p>
     </div>
