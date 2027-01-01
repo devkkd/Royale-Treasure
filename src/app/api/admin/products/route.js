@@ -2,6 +2,14 @@ import { productController } from "@/backend/controllers/productController";
 import { authController } from "@/backend/controllers/authController";
 import { NextResponse } from "next/server";
 
+export const config = {
+  api: {
+    bodyParser: {
+      sizeLimit: '50mb',
+    },
+  },
+};
+
 // Middleware to verify token
 function verifyToken(req) {
   const authHeader = req.headers.get("authorization");
