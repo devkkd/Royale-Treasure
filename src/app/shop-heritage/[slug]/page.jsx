@@ -56,7 +56,7 @@ function transformProduct(product) {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const product = productController.getProductBySlug(slug);
+  const product = await productController.getProductBySlug(slug);
   if (!product || product.error) {
     notFound();
   }
@@ -66,12 +66,12 @@ export async function generateMetadata({ params }) {
 export default async function Page({ params }) {
   const { slug } = await params;
 
-  const product = productController.getProductBySlug(slug);
+  const product = await productController.getProductBySlug(slug);
   if (!product || product.error) {
     notFound();
   }
 
-  const related = productController.getRelatedProducts(slug, 3);
+  const related = await productController.getRelatedProducts(slug, 3);
   const transformedProduct = transformProduct(product);
   const schema = getProductSchema(product);
 

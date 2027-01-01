@@ -1,16 +1,17 @@
 import { productController } from "@/backend/controllers/productController";
 import { authController } from "@/backend/controllers/authController";
+import { StorageConfigError } from "@/backend/lib/storage";
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 
-function verifyToken(req) {
+async function verifyToken(req) {
   const authHeader = req.headers.get("authorization");
   if (!authHeader?.startsWith("Bearer ")) {
     return { error: "Missing or invalid authorization header", status: 401 };
   }
 
   const token = authHeader.substring(7);
-  const result = authController.verifyToken(token);
+  const result = await authController.verifyToken(token);
 
   if (result.error) {
     return { error: result.error, status: result.status };
@@ -24,12 +25,12 @@ export async function GET(req, { params }) {
   try {
     const { id } = await params;
 
-    const auth = verifyToken(req);
+    const auth = await verifyToken(req);
     if (auth.error) {
       return NextResponse.json({ message: auth.error }, { status: auth.status });
     }
 
-    const result = productController.getProductById(id);
+    const result = await productController.getProductById(id);
 
     if (result.error) {
       return NextResponse.json(
@@ -53,14 +54,14 @@ export async function PUT(req, { params }) {
   try {
     const { id } = await params;
 
-    const auth = verifyToken(req);
+    const auth = await verifyToken(req);
     if (auth.error) {
       return NextResponse.json({ message: auth.error }, { status: auth.status });
     }
 
-    const existing = productController.getProductById(id);
+    const existing = await productController.getProductById(id);
     const body = await req.json();
-    const result = productController.updateProduct(id, body);
+    const result = await productController.updateProduct(id, body);
 
     if (result.error) {
       return NextResponse.json(
@@ -80,9 +81,10 @@ export async function PUT(req, { params }) {
     });
   } catch (error) {
     console.error("Update product error:", error);
+    const status = error instanceof StorageConfigError ? error.status : 500;
     return NextResponse.json(
-      { message: "Internal server error" },
-      { status: 500 }
+      { message: error.message || "Internal server error" },
+      { status }
     );
   }
 }
@@ -92,13 +94,13 @@ export async function DELETE(req, { params }) {
   try {
     const { id } = await params;
 
-    const auth = verifyToken(req);
+    const auth = await verifyToken(req);
     if (auth.error) {
       return NextResponse.json({ message: auth.error }, { status: auth.status });
     }
 
-    const existing = productController.getProductById(id);
-    const result = productController.deleteProduct(id);
+    const existing = await productController.getProductById(id);
+    const result = await productController.deleteProduct(id);
 
     if (result.error) {
       return NextResponse.json(
@@ -115,9 +117,10 @@ export async function DELETE(req, { params }) {
     return NextResponse.json(result);
   } catch (error) {
     console.error("Delete product error:", error);
+    const status = error instanceof StorageConfigError ? error.status : 500;
     return NextResponse.json(
-      { message: "Internal server error" },
-      { status: 500 }
+      { message: error.message || "Internal server error" },
+      { status }
     );
   }
 }

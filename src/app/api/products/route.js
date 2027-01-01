@@ -1,5 +1,6 @@
 import { productController } from "@/backend/controllers/productController";
 import { authController } from "@/backend/controllers/authController";
+import { StorageConfigError } from "@/backend/lib/storage";
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 
@@ -35,7 +36,7 @@ export async function GET(req) {
     const full = searchParams.get("full") === "true";
 
     if (slug) {
-      const product = productController.getProductBySlug(slug);
+      const product = await productController.getProductBySlug(slug);
       if (product.error) {
         return NextResponse.json(
           { message: product.error },
@@ -45,7 +46,7 @@ export async function GET(req) {
       return NextResponse.json(product, { headers: noStoreHeaders });
     }
 
-    let products = productController.getAllProducts();
+    let products = await productController.getAllProducts();
     if (category) {
       products = products.filter(
         (p) => p.category?.toLowerCase() === category.toLowerCase()
@@ -78,13 +79,13 @@ export async function POST(req) {
     }
 
     const token = authHeader.substring(7);
-    const auth = authController.verifyToken(token);
+    const auth = await authController.verifyToken(token);
     if (auth.error) {
       return NextResponse.json({ message: auth.error }, { status: auth.status });
     }
 
     const body = await req.json();
-    const result = productController.createProduct(body);
+    const result = await productController.createProduct(body);
 
     if (result.error) {
       return NextResponse.json(
@@ -99,9 +100,10 @@ export async function POST(req) {
     return NextResponse.json(result, { status: 201 });
   } catch (error) {
     console.error("Create product error:", error);
+    const status = error instanceof StorageConfigError ? error.status : 500;
     return NextResponse.json(
-      { message: "Internal server error" },
-      { status: 500 }
+      { message: error.message || "Internal server error" },
+      { status }
     );
   }
 }

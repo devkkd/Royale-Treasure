@@ -12,7 +12,7 @@ export async function GET(req) {
     }
 
     const token = authHeader.substring(7);
-    const verifyResult = authController.verifyToken(token);
+    const verifyResult = await authController.verifyToken(token);
 
     if (verifyResult.error) {
       return NextResponse.json(
@@ -22,7 +22,7 @@ export async function GET(req) {
     }
 
     // User is authenticated, return stats
-    const stats = authController.getStats();
+    const stats = await authController.getStats();
     return NextResponse.json(stats);
   } catch (error) {
     console.error("Stats error:", error);

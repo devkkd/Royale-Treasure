@@ -9,7 +9,7 @@ const noStoreHeaders = {
 export async function GET(_req, { params }) {
   try {
     const { slug } = await params;
-    const product = productController.getProductBySlug(slug);
+    const product = await productController.getProductBySlug(slug);
 
     if (product.error) {
       return NextResponse.json(
@@ -18,7 +18,7 @@ export async function GET(_req, { params }) {
       );
     }
 
-    const related = productController.getRelatedProducts(slug, 3);
+    const related = await productController.getRelatedProducts(slug, 3);
     return NextResponse.json({ product, related }, { headers: noStoreHeaders });
   } catch (error) {
     console.error("Get product by slug error:", error);

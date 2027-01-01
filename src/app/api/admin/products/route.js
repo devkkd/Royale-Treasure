@@ -1,16 +1,17 @@
 import { productController } from "@/backend/controllers/productController";
 import { authController } from "@/backend/controllers/authController";
+import { StorageConfigError } from "@/backend/lib/storage";
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 
-function verifyToken(req) {
+async function verifyToken(req) {
   const authHeader = req.headers.get("authorization");
   if (!authHeader?.startsWith("Bearer ")) {
     return { error: "Missing or invalid authorization header", status: 401 };
   }
 
   const token = authHeader.substring(7);
-  const result = authController.verifyToken(token);
+  const result = await authController.verifyToken(token);
 
   if (result.error) {
     return { error: result.error, status: result.status };
@@ -22,12 +23,12 @@ function verifyToken(req) {
 // GET /api/admin/products
 export async function GET(req) {
   try {
-    const auth = verifyToken(req);
+    const auth = await verifyToken(req);
     if (auth.error) {
       return NextResponse.json({ message: auth.error }, { status: auth.status });
     }
 
-    const products = productController.getAllProducts();
+    const products = await productController.getAllProducts();
     return NextResponse.json(products, {
       headers: { "Cache-Control": "no-store" },
     });
@@ -43,13 +44,13 @@ export async function GET(req) {
 // POST /api/admin/products
 export async function POST(req) {
   try {
-    const auth = verifyToken(req);
+    const auth = await verifyToken(req);
     if (auth.error) {
       return NextResponse.json({ message: auth.error }, { status: auth.status });
     }
 
     const body = await req.json();
-    const result = productController.createProduct(body);
+    const result = await productController.createProduct(body);
 
     if (result.error) {
       return NextResponse.json(
@@ -64,9 +65,10 @@ export async function POST(req) {
     return NextResponse.json(result, { status: 201 });
   } catch (error) {
     console.error("Create product error:", error);
+    const status = error instanceof StorageConfigError ? error.status : 500;
     return NextResponse.json(
-      { message: "Internal server error" },
-      { status: 500 }
+      { message: error.message || "Internal server error" },
+      { status }
     );
   }
 }

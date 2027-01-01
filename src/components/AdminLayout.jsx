@@ -17,8 +17,8 @@ export default function AdminLayout({ children, user }) {
   const menuItems = [
     { label: "Dashboard", icon: FiHome, href: "/admin/dashboard" },
     { label: "Products", icon: FiPackage, href: "/admin/products" },
+    { label: "Admins", icon: FiUsers, href: "/admin/users" },
     // { label: "Orders", icon: FiShoppingCart, href: "/admin/orders" },
-    // { label: "Users", icon: FiUsers, href: "/admin/users" },
     // { label: "Settings", icon: FiSettings, href: "/admin/settings" },
   ];
 

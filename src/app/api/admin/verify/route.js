@@ -12,7 +12,7 @@ export async function GET(req) {
     }
 
     const token = authHeader.substring(7);
-    const result = authController.verifyToken(token);
+    const result = await authController.verifyToken(token);
 
     if (result.error) {
       return NextResponse.json(

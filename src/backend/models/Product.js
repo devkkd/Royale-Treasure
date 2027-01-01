@@ -1,15 +1,10 @@
-// Product Model - File-based JSON persistence layer
-import fs from "fs";
-import path from "path";
-
-const PRODUCTS_FILE = path.join(process.cwd(), "data", "products.json");
-
-function ensureDataDir() {
-  const dir = path.dirname(PRODUCTS_FILE);
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
-  }
-}
+// Product Model - MongoDB Atlas primary store with JSON/Blob/R2 fallback
+import { getMongoDb, isMongoConfigured } from "@/backend/lib/mongodb";
+import {
+  readLocalProductsFile,
+  readProductsStore,
+  writeProductsStore,
+} from "@/backend/lib/storage";
 
 function slugify(value = "") {
   return value
@@ -160,16 +155,28 @@ function buildProductRecord(data, products, existing = null) {
   return {
     ...(existing || {}),
     ...data,
-    id: existing ? existing.id : products.length > 0 ? Math.max(...products.map((p) => Number(p.id) || 0)) + 1 : 1,
+    id: existing
+      ? existing.id
+      : products.length > 0
+      ? Math.max(...products.map((p) => Number(p.id) || 0)) + 1
+      : 1,
     name,
     slug,
-    category: (data.category ?? existing?.category ?? "Heritage Collection").trim() || "Heritage Collection",
+    category:
+      (data.category ?? existing?.category ?? "Heritage Collection").trim() ||
+      "Heritage Collection",
     subcategory: (data.subcategory ?? existing?.subcategory ?? "").trim(),
     tagline: (data.tagline ?? existing?.tagline ?? "").trim(),
     description,
-    period: (data.period ?? existing?.period ?? "To be confirmed").trim() || "To be confirmed",
-    material: (data.material ?? existing?.material ?? "To be confirmed").trim() || "To be confirmed",
-    origin: (data.origin ?? existing?.origin ?? "To be confirmed").trim() || "To be confirmed",
+    period:
+      (data.period ?? existing?.period ?? "To be confirmed").trim() ||
+      "To be confirmed",
+    material:
+      (data.material ?? existing?.material ?? "To be confirmed").trim() ||
+      "To be confirmed",
+    origin:
+      (data.origin ?? existing?.origin ?? "To be confirmed").trim() ||
+      "To be confirmed",
     price,
     ...(priceRange ? { priceRange } : {}),
     mainImage,
@@ -195,55 +202,82 @@ function buildProductRecord(data, products, existing = null) {
   };
 }
 
-function loadProducts() {
-  ensureDataDir();
-  if (!fs.existsSync(PRODUCTS_FILE)) {
-    fs.writeFileSync(PRODUCTS_FILE, "[]");
-    return [];
+async function getProductsCollection() {
+  const db = await getMongoDb();
+  const col = db.collection("products");
+
+  const count = await col.estimatedDocumentCount();
+  if (count === 0) {
+    const seed = await readLocalProductsFile();
+    if (seed.length > 0) {
+      await col.insertMany(seed.map((p) => ({ ...p }))).catch(() => {});
+    }
   }
 
-  try {
-    const raw = fs.readFileSync(PRODUCTS_FILE, "utf8").trim();
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch (err) {
-    console.error("Failed to read products.json:", err);
-    return [];
-  }
-}
-
-function saveProducts(products) {
-  ensureDataDir();
-  fs.writeFileSync(PRODUCTS_FILE, JSON.stringify(products, null, 2));
+  return col;
 }
 
 export const ProductModel = {
-  findById: (id) => {
+  findById: async (id) => {
     const numericId = Number(id);
     if (!Number.isFinite(numericId)) return undefined;
-    return loadProducts().find((product) => Number(product.id) === numericId);
+
+    if (isMongoConfigured()) {
+      const col = await getProductsCollection();
+      return col.findOne({ id: numericId }, { projection: { _id: 0 } });
+    }
+
+    const products = await readProductsStore();
+    return products.find((product) => Number(product.id) === numericId);
   },
 
-  findBySlug: (slug) => {
-    const products = loadProducts();
+  findBySlug: async (slug) => {
+    if (isMongoConfigured()) {
+      const col = await getProductsCollection();
+      return col.findOne({ slug }, { projection: { _id: 0 } });
+    }
+
+    const products = await readProductsStore();
     return products.find((product) => product.slug === slug);
   },
 
-  getAll: () => {
-    return loadProducts();
+  getAll: async () => {
+    if (isMongoConfigured()) {
+      const col = await getProductsCollection();
+      return col.find({}, { projection: { _id: 0 } }).sort({ id: 1 }).toArray();
+    }
+
+    return readProductsStore();
   },
 
-  getFeatured: () => {
-    return loadProducts().filter((p) => p.featured);
+  getFeatured: async () => {
+    if (isMongoConfigured()) {
+      const col = await getProductsCollection();
+      return col
+        .find({ featured: true }, { projection: { _id: 0 } })
+        .sort({ id: 1 })
+        .toArray();
+    }
+
+    const products = await readProductsStore();
+    return products.filter((p) => p.featured);
   },
 
-  getByCategory: (category) => {
-    return loadProducts().filter((p) => p.category === category);
+  getByCategory: async (category) => {
+    if (isMongoConfigured()) {
+      const col = await getProductsCollection();
+      return col
+        .find({ category }, { projection: { _id: 0 } })
+        .sort({ id: 1 })
+        .toArray();
+    }
+
+    const products = await readProductsStore();
+    return products.filter((p) => p.category === category);
   },
 
-  getRelated: (slug, limit = 3) => {
-    const products = loadProducts();
+  getRelated: async (slug, limit = 3) => {
+    const products = await ProductModel.getAll();
     const current = products.find((p) => p.slug === slug);
     const others = products.filter((p) => p.slug !== slug);
     if (!current) return others.slice(0, limit);
@@ -253,37 +287,73 @@ export const ProductModel = {
     return [...sameCategory, ...remaining].slice(0, limit);
   },
 
-  create: (productData) => {
-    const products = loadProducts();
+  create: async (productData) => {
+    if (isMongoConfigured()) {
+      const col = await getProductsCollection();
+      const existingList = await col
+        .find({}, { projection: { id: 1, slug: 1, _id: 0 } })
+        .toArray();
+      const newProduct = buildProductRecord(productData, existingList, null);
+      await col.insertOne({ ...newProduct });
+      return newProduct;
+    }
+
+    const products = await readProductsStore();
     const newProduct = buildProductRecord(productData, products, null);
     products.push(newProduct);
-    saveProducts(products);
+    await writeProductsStore(products);
     return newProduct;
   },
 
-  update: (id, updateData) => {
+  update: async (id, updateData) => {
     const numericId = Number(id);
-    const products = loadProducts();
+    if (!Number.isFinite(numericId)) return null;
+
+    if (isMongoConfigured()) {
+      const col = await getProductsCollection();
+      const existing = await col.findOne(
+        { id: numericId },
+        { projection: { _id: 0 } }
+      );
+      if (!existing) return null;
+
+      const allMeta = await col
+        .find({}, { projection: { id: 1, slug: 1, _id: 0 } })
+        .toArray();
+      const updatedProduct = buildProductRecord(updateData, allMeta, existing);
+      await col.replaceOne({ id: numericId }, updatedProduct);
+      return updatedProduct;
+    }
+
+    const products = await readProductsStore();
     const index = products.findIndex((product) => Number(product.id) === numericId);
     if (index === -1) return null;
 
     const updatedProduct = buildProductRecord(updateData, products, products[index]);
     products[index] = updatedProduct;
-    saveProducts(products);
+    await writeProductsStore(products);
     return updatedProduct;
   },
 
-  delete: (id) => {
+  delete: async (id) => {
     const numericId = Number(id);
-    const products = loadProducts();
+    if (!Number.isFinite(numericId)) return false;
+
+    if (isMongoConfigured()) {
+      const col = await getProductsCollection();
+      const res = await col.deleteOne({ id: numericId });
+      return res.deletedCount > 0;
+    }
+
+    const products = await readProductsStore();
     const filtered = products.filter((product) => Number(product.id) !== numericId);
     if (filtered.length === products.length) return false;
-    saveProducts(filtered);
+    await writeProductsStore(filtered);
     return true;
   },
 
-  getStats: () => {
-    const products = loadProducts();
+  getStats: async () => {
+    const products = await ProductModel.getAll();
     return {
       total: products.length,
       featured: products.filter((p) => p.featured).length,

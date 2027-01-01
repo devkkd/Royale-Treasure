@@ -32,7 +32,7 @@ function toCardProduct(p) {
 }
 
 export default async function Page() {
-  const allProducts = productController.getAllProducts();
+  const allProducts = await productController.getAllProducts();
   const cardProducts = (Array.isArray(allProducts) ? allProducts : []).map(toCardProduct);
 
   return <ShopHeritagePage initialProducts={cardProducts} />;

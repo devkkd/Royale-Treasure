@@ -1,7 +1,6 @@
 import { authController } from "@/backend/controllers/authController";
+import { StorageConfigError, uploadProductImage } from "@/backend/lib/storage";
 import { NextResponse } from "next/server";
-import fs from "fs/promises";
-import path from "path";
 
 const ALLOWED_TYPES = {
   "image/jpeg": ".jpg",
@@ -22,7 +21,7 @@ export async function POST(req) {
     }
 
     const token = authHeader.substring(7);
-    const verifyResult = authController.verifyToken(token);
+    const verifyResult = await authController.verifyToken(token);
     if (verifyResult.error) {
       return NextResponse.json(
         { error: verifyResult.error },
@@ -56,29 +55,34 @@ export async function POST(req) {
       );
     }
 
-    const uploadDir = path.join(process.cwd(), "public", "uploads", "products");
-    await fs.mkdir(uploadDir, { recursive: true });
+    const safeBase =
+      (file.name || "product")
+        .replace(/\.[^/.]+$/, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9-_]/g, "-")
+        .slice(0, 40) || "product";
 
-    const safeBase = (file.name || "product")
-      .replace(/\.[^/.]+$/, "")
-      .toLowerCase()
-      .replace(/[^a-z0-9-_]/g, "-")
-      .slice(0, 40) || "product";
+    const filename = `${safeBase}-${Date.now()}-${Math.random()
+      .toString(36)
+      .slice(2, 7)}${ext}`;
 
-    const filename = `${safeBase}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}${ext}`;
-    const targetPath = path.join(uploadDir, filename);
-
-    await fs.writeFile(targetPath, buffer);
+    const result = await uploadProductImage({
+      buffer,
+      filename,
+      contentType: file.type,
+    });
 
     return NextResponse.json({
       success: true,
-      url: `/uploads/products/${filename}`,
+      url: result.url,
+      storage: result.storage,
     });
   } catch (error) {
-    console.error("Local upload error:", error);
+    console.error("Upload error:", error);
+    const status = error instanceof StorageConfigError ? error.status : 500;
     return NextResponse.json(
-      { error: "Failed to save uploaded image" },
-      { status: 500 }
+      { error: error.message || "Failed to save uploaded image" },
+      { status }
     );
   }
 }

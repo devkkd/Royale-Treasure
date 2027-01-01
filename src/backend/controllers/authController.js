@@ -1,5 +1,6 @@
 // Auth Controller - Business logic
-import { AdminModel } from "@/backend/models/Admin";
+import { AdminModel, verifyPassword } from "@/backend/models/Admin";
+import { ProductModel } from "@/backend/models/Product";
 import jwt from "jsonwebtoken";
 
 const SECRET_KEY = process.env.JWT_SECRET || "your-secret-key-change-in-production";
@@ -11,18 +12,16 @@ export const authController = {
       return { error: "Email and password required", status: 400 };
     }
 
-    const admin = AdminModel.findByEmail(email);
+    const admin = await AdminModel.findByEmail(email);
 
     if (!admin) {
       return { error: "Admin not found", status: 401 };
     }
 
-    // In production, use bcrypt to compare passwords
-    if (admin.password !== password) {
+    if (!verifyPassword(password, admin.password)) {
       return { error: "Invalid password", status: 401 };
     }
 
-    // Generate JWT token
     const token = jwt.sign(
       { id: admin.id, email: admin.email, name: admin.name },
       SECRET_KEY,
@@ -40,10 +39,10 @@ export const authController = {
   },
 
   // Verify token
-  verifyToken: (token) => {
+  verifyToken: async (token) => {
     try {
       const decoded = jwt.verify(token, SECRET_KEY);
-      const admin = AdminModel.findById(decoded.id);
+      const admin = await AdminModel.findById(decoded.id);
 
       if (!admin) {
         return { error: "Admin not found", status: 401 };
@@ -56,18 +55,79 @@ export const authController = {
           email: admin.email,
         },
       };
-    } catch (err) {
+    } catch {
       return { error: "Invalid token", status: 401 };
     }
   },
 
-  // Get stats (sample data)
-  getStats: () => {
+  listAdmins: async () => {
+    return AdminModel.getAll();
+  },
+
+  createAdmin: async ({ name, email, password }) => {
+    const cleanName = String(name || "").trim();
+    const cleanEmail = String(email || "").trim().toLowerCase();
+    const cleanPassword = String(password || "");
+
+    if (!cleanName) {
+      return { error: "Admin name is required", status: 400 };
+    }
+    if (!/^\S+@\S+\.\S+$/.test(cleanEmail)) {
+      return { error: "A valid email address is required", status: 400 };
+    }
+    if (cleanPassword.length < 6) {
+      return { error: "Password must be at least 6 characters", status: 400 };
+    }
+
+    return AdminModel.create({
+      name: cleanName,
+      email: cleanEmail,
+      password: cleanPassword,
+    });
+  },
+
+  updateAdmin: async (id, { name, email, password }) => {
+    if (email !== undefined && !/^\S+@\S+\.\S+$/.test(String(email).trim())) {
+      return { error: "A valid email address is required", status: 400 };
+    }
+    if (password !== undefined && password !== "" && String(password).length < 6) {
+      return { error: "Password must be at least 6 characters", status: 400 };
+    }
+
+    const updated = await AdminModel.update(id, { name, email, password });
+    if (!updated) {
+      return { error: "Admin not found", status: 404 };
+    }
+    return updated;
+  },
+
+  deleteAdmin: async (id, currentAdminId) => {
+    const numericId = Number(id);
+    if (Number(currentAdminId) === numericId) {
+      return { error: "You cannot delete the currently logged-in admin", status: 400 };
+    }
+
+    const allAdmins = await AdminModel.getAll();
+    if (allAdmins.length <= 1) {
+      return { error: "Cannot delete the last remaining admin", status: 400 };
+    }
+
+    const deleted = await AdminModel.delete(numericId);
+    if (!deleted) {
+      return { error: "Admin not found", status: 404 };
+    }
+    return { message: "Admin deleted successfully" };
+  },
+
+  // Get live stats
+  getStats: async () => {
+    const productStats = await ProductModel.getStats();
+    const admins = await AdminModel.getAll();
     return {
-      products: 24,
-      orders: 156,
-      users: 342,
-      revenue: 12500,
+      products: productStats.total,
+      featured: productStats.featured,
+      categories: productStats.categories.length,
+      admins: admins.length,
     };
   },
 };

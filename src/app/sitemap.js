@@ -4,7 +4,7 @@ import { SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export default function sitemap() {
+export default async function sitemap() {
   const now = new Date();
 
   const staticRoutes = [
@@ -24,7 +24,7 @@ export default function sitemap() {
     { url: `${SITE_URL}/begin-conversation`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
   ];
 
-  const products = productController.getAllProducts();
+  const products = await productController.getAllProducts();
   const productRoutes = (Array.isArray(products) ? products : [])
     .filter((p) => p?.slug && p.slug !== "test")
     .map((p) => ({
