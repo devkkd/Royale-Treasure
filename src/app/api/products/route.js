@@ -7,13 +7,32 @@ const noStoreHeaders = {
   "Cache-Control": "no-store, no-cache, must-revalidate",
 };
 
-// GET /api/products - Public endpoint (supports optional ?slug=, ?category=, ?featured=true)
+function toCardSummary(p) {
+  const cover = p.images?.[0] || p.mainImage || "";
+  return {
+    id: p.id,
+    name: p.name || p.title,
+    title: p.title || p.name,
+    slug: p.slug,
+    category: p.category || "Heritage Collection",
+    tagline: p.tagline || "",
+    price: p.price || "",
+    priceRange: p.priceRange,
+    mainImage: cover,
+    images: cover ? [cover] : [],
+    status: p.status || "in-stock",
+    featured: Boolean(p.featured),
+  };
+}
+
+// GET /api/products - Public endpoint (returns lightweight card fields unless ?full=true or ?slug=)
 export async function GET(req) {
   try {
     const { searchParams } = new URL(req.url);
     const slug = searchParams.get("slug");
     const category = searchParams.get("category");
     const featured = searchParams.get("featured");
+    const full = searchParams.get("full") === "true";
 
     if (slug) {
       const product = productController.getProductBySlug(slug);
@@ -36,7 +55,8 @@ export async function GET(req) {
       products = products.filter((p) => p.featured);
     }
 
-    return NextResponse.json(products, { headers: noStoreHeaders });
+    const payload = full ? products : products.map(toCardSummary);
+    return NextResponse.json(payload, { headers: noStoreHeaders });
   } catch (error) {
     console.error("Get products error:", error);
     return NextResponse.json(

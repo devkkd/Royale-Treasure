@@ -27,13 +27,7 @@ export const products = [
     origin: "To be confirmed",
     price: "₹80,000 - ₹2,50,000",
     images: [
-      "/images/products/1.png",
-      "/images/products/1.png",
-      "/images/products/1.png",
-      "/images/products/1.png",
-      "/images/products/1.png",
-      "/images/products/1.png",
-      "/images/products/1.png",
+      "/images/products/1.webp",
     ],
 
     // two paragraphs shown under the enquiry button
@@ -89,7 +83,7 @@ export const products = [
         { title: "Delivery arrangements:", text: "Timelines may vary depending on the destination, product availability, and transportation requirements." },
       ],
       closing:
-        "For delivery confirmation and further assistance, please contact royale Treasure with your location and product details.",
+        "For delivery confirmation and further assistance, please contact Royale Treasure with your location and product details.",
     },
   },
 
@@ -101,48 +95,45 @@ export const products = [
     title: "The Marquee Dining Hall",
     category: "Heritage Furniture | Event Dining",
     tagline: "A Celebration of Gathering",
-    period: "To be confirmed",
-    material: "Wood; species to be identified",
-    origin: "To be confirmed",
+    period: "Heritage Inspired | Restored & Curated",
+    material: "Seasoned hardwood with hand-finished patina",
+    origin: "Jaipur, Rajasthan, India",
     price: "₹1,20,000 - ₹3,50,000",
     images: [
-      "/images/products/2.png",
-      "/images/products/2.png",
-      "/images/products/2.png",
-      "/images/products/2.png",
-      "/images/products/2.png",
-      "/images/products/2.png",
-      "/images/products/2.png",
+      "/images/products/2.webp",
     ],
 
     intro: [
-      "Sample description for The Marquee Dining Hall. Replace this with the story of the piece — its character, craftsmanship, and the spaces it suits.",
-      "Add a second paragraph here, or delete this line if one paragraph is enough.",
+      "Conceived for grand banquet halls, heritage hotels, and ceremonial dining spaces, The Marquee Dining Hall brings architectural presence and warm timber craftsmanship to large-scale hospitality.",
+      "Each table and seating grouping is proportioned for unhurried conversation, combining sturdy joinery with an understated royal character suited to palaces, resorts, and private estates.",
     ],
 
     details: {
       lead: "The Marquee Dining Hall",
       paragraphs: [
-        "Sample product details. Describe the piece, its materials, and the craftsmanship behind it.",
-        "Add a second details paragraph here, or delete this line.",
+        "Designed to anchor expansive dining rooms and courtyard pavilions, The Marquee Dining Hall pairs generous solid-timber surfaces with balanced, classic silhouettes. Every detail is finished by skilled artisans in Jaipur to honour traditional proportions while meeting modern hospitality durability.",
+        "Whether curated for boutique hotel conversions, private dining pavilions, or estate residences, the ensemble establishes an atmosphere of quiet grandeur and enduring warmth.",
       ],
       features: [
-        "Add the first key feature here.",
-        "Add the second key feature here.",
-        "Add the third key feature here.",
+        "Generously proportioned dining layout suited for hospitality and banquet spaces.",
+        "Solid seasoned hardwood construction with traditional mortise-and-tenon strength.",
+        "Hand-rubbed heritage patina designed to age gracefully with regular use.",
+        "Customisable seating configurations and finishes on request.",
+        "Curated and finished by Royale Treasure artisans in Jaipur.",
       ],
     },
 
     care: {
-      intro: "Sample care introduction. Explain how to look after this piece so it lasts for years to come.",
+      intro: "Thoughtful maintenance keeps solid hardwood dining furniture resilient across busy hospitality seasons and intimate family gatherings alike.",
       tips: [
-        { title: "Regular dusting:", text: "Clean with a soft, dry cloth to prevent dust accumulation." },
-        { title: "Protect from sunlight:", text: "Avoid prolonged exposure to direct sunlight and excessive heat." },
-        { title: "Handle with care:", text: "Lift furniture when moving it rather than dragging it across floors." },
+        { title: "Regular dusting:", text: "Wipe surfaces daily with a soft, dry cotton cloth to remove dust without dulling the natural finish." },
+        { title: "Protect from heat and moisture:", text: "Use mats, runners, and coasters beneath hot serving dishes and chilled glassware." },
+        { title: "Avoid harsh chemicals:", text: "Clean only with mild wood-safe formulations and promptly blot any spills dry." },
+        { title: "Climate stability:", text: "Keep away from prolonged direct afternoon sunlight or damp air vents to prevent timber movement." },
       ],
       note: {
         title: "A Note on Preservation",
-        text: "Sample closing note about caring for this piece over time.",
+        text: "Periodic conditioning with beeswax or a finish-appropriate wood balm preserves the rich depth of the grain for decades.",
       },
     },
 
@@ -155,7 +146,7 @@ export const products = [
         { title: "Delivery arrangements:", text: "Timelines may vary depending on the destination, product availability, and transportation requirements." },
       ],
       closing:
-        "For delivery confirmation and further assistance, please contact royale Treasure with your location and product details.",
+        "For delivery confirmation and further assistance, please contact Royale Treasure with your location and product details.",
     },
   },
 
@@ -167,48 +158,45 @@ export const products = [
     title: "The Stained Glass Lounge",
     category: "Heritage Furniture | Living Room",
     tagline: "A Study in Colour and Craft",
-    period: "To be confirmed",
-    material: "Wood and glass; details to be identified",
-    origin: "To be confirmed",
+    period: "Heritage Inspired | Restored Timber & Glass",
+    material: "Hand-carved hardwood and artisanal stained glass",
+    origin: "Jaipur, Rajasthan, India",
     price: "₹95,000 - ₹2,80,000",
     images: [
-      "/images/products/3.png",
-      "/images/products/3.png",
-      "/images/products/3.png",
-      "/images/products/3.png",
-      "/images/products/3.png",
-      "/images/products/3.png",
-      "/images/products/3.png",
+      "/images/products/3.webp",
     ],
 
     intro: [
-      "Sample description for The Stained Glass Lounge. Replace this with the story of the piece — its character, craftsmanship, and the spaces it suits.",
-      "Add a second paragraph here, or delete this line if one paragraph is enough.",
+      "Inspired by the sunlit verandas and colour-washed haveli rooms of Rajasthan, The Stained Glass Lounge pairs carved timber architecture with luminous stained glass detailing.",
+      "Ideal for boutique hotel lobbies, drawing rooms, and private lounges, it transforms shifting daylight into an intimate interplay of jewel-toned reflections and handcrafted woodwork.",
     ],
 
     details: {
       lead: "The Stained Glass Lounge",
       paragraphs: [
-        "Sample product details. Describe the piece, its materials, and the craftsmanship behind it.",
-        "Add a second details paragraph here, or delete this line.",
+        "Crafted as a focal point for serene living rooms and hospitality lounges, The Stained Glass Lounge combines solid wood framing with traditionally fitted stained glass accents that cast warm colour across surrounding interiors.",
+        "Each piece is curated and finished in our Jaipur studio, balancing heritage motifs with comfortable proportions so historic craft integrates effortlessly into contemporary living.",
       ],
       features: [
-        "Add the first key feature here.",
-        "Add the second key feature here.",
-        "Add the third key feature here.",
+        "Artisanal stained glass inlays set within hand-finished hardwood frames.",
+        "Warm architectural detailing drawn from traditional Rajasthani havelis.",
+        "Designed for boutique hospitality lounges, libraries, and private residences.",
+        "Custom colour palettes and timber finishes available on commission.",
+        "Authenticated and restored to Royale Treasure standards in Jaipur.",
       ],
     },
 
     care: {
-      intro: "Sample care introduction. Explain how to look after this piece so it lasts for years to come.",
+      intro: "With gentle routine care, both the hand-carved timber and stained glass elements retain their clarity and lustre for generations.",
       tips: [
-        { title: "Regular dusting:", text: "Clean with a soft, dry cloth to prevent dust accumulation." },
-        { title: "Protect from sunlight:", text: "Avoid prolonged exposure to direct sunlight and excessive heat." },
-        { title: "Handle with care:", text: "Lift furniture when moving it rather than dragging it across floors." },
+        { title: "Glass cleaning:", text: "Clean stained glass panes gently using a soft microfibre cloth lightly dampened with plain water or ammonia-free glass cleaner." },
+        { title: "Timber care:", text: "Dust the wooden frame with a dry, lint-free cloth and avoid letting moisture pool along glass beading." },
+        { title: "Placement:", text: "Position away from high-impact walkways and extreme heat sources to safeguard glass joints." },
+        { title: "Moving:", text: "Always lift from the solid timber base rather than pressing against glass panels." },
       ],
       note: {
         title: "A Note on Preservation",
-        text: "Sample closing note about caring for this piece over time.",
+        text: "Subtle variations in handmade glass and timber grain are hallmarks of authentic craftsmanship and deepen in character over time.",
       },
     },
 
@@ -221,7 +209,7 @@ export const products = [
         { title: "Delivery arrangements:", text: "Timelines may vary depending on the destination, product availability, and transportation requirements." },
       ],
       closing:
-        "For delivery confirmation and further assistance, please contact royale Treasure with your location and product details.",
+        "For delivery confirmation and further assistance, please contact Royale Treasure with your location and product details.",
     },
   },
 ];

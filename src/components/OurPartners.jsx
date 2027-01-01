@@ -9,7 +9,7 @@ const partners = [
   { name: "Kanha Lodge", logo: "/images/Brand Logos/09 Kanha Earth Lodge.png" },
   { name: "Kalanjali", logo: "/images/Brand Logos/10 Kalanjali.png" },
   { name: "Kings Lodge", logo: "/images/Brand Logos/13 Kings Lodge Bandhavgarh.png" },
-  { name: "Castle Mandawa", logo: "/images/Brand Logos/14 Castle Mandawa.png" },
+  { name: "Castle Mandawa", logo: "/images/Brand Logos/14 Castle Mandawa.webp" },
   { name: "Pench Lodge", logo: "/images/Brand Logos/17 Pench Tree Lodge.png" },
   { name: "Rajmahal", logo: "/images/Brand Logos/18 Rajmahal Palace.png" },
   { name: "Samode", logo: "/images/Brand Logos/19 Samode Hotels.png" },
@@ -18,7 +18,7 @@ const partners = [
   { name: "SaffronStays", logo: "/images/Brand Logos/25 SaffronStays Kanota.png" },
   { name: "Singhvilas", logo: "/images/Brand Logos/26 Singhvilas Ranthambore.png" },
   { name: "Dev Vilas", logo: "/images/Brand Logos/27 Dev Vilas Ranthambore.png" },
-  { name: "Cottons", logo: "/images/Brand Logos/28 Cottonss Jaipur.png" },
+  { name: "Cottons", logo: "/images/Brand Logos/28 Cottons Jaipur.png" },
   { name: "Soma Shop", logo: "/images/Brand Logos/30 Soma Shop Jaipur.png" },
   { name: "Mandawa", logo: "/images/Brand Logos/31 Mandawa Haveli.png" },
   { name: "Infinity Kanha", logo: "/images/Brand Logos/32 Infinity Kanha Wilderness.png" },
@@ -34,6 +34,8 @@ function PartnerCard({ partner }) {
         <img
           src={partner.logo}
           alt={partner.name}
+          loading="lazy"
+          decoding="async"
           className="max-w-[80%] max-h-[80%] object-contain"
           onError={(e) => {
             e.target.style.display = "none";

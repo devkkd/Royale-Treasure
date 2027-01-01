@@ -32,19 +32,20 @@ const A = ({ href, children }) => (
 );
 
 const mainLinks = [
-  { label: "royale Treasure", href: "/" },
+  { label: "Royale Treasure", href: "/" },
   { label: "Legacy", href: "/legacy" },
+  { label: "Services", href: "/services" },
   { label: "Contact Us", href: "/contact-us" },
   { label: "Begin Conversation", href: "/begin-conversation" },
 ];
 
 const services = [
-  "Interior Design",
-  "Fort & Heritage Restoration",
-  "Hotel & Resort Conversion",
-  "Artefacts & Furniture",
-  "Art Installation",
-  "Antique Restoration",
+  { label: "Interior Design", href: "/services/interior-design" },
+  { label: "Fort & Heritage Restoration", href: "/services/heritage-restoration" },
+  { label: "Hotel & Resort Conversion", href: "/services/hotel-conversion" },
+  { label: "Artefacts & Furniture", href: "/services/artefacts-furniture" },
+  { label: "Art Installation", href: "/services/art-installation" },
+  { label: "Antique Restoration", href: "/services/antique-restoration" },
 ];
 
 const trusted = [
@@ -99,7 +100,9 @@ export default function Footer() {
       <div className="flex flex-col items-center px-6 pb-6 pt-8 md:px-[5%] md:pb-[1.45vw] md:pt-[2.6vw] text-center">
         <img
           src="/images/footer-logo.png"
-          alt="royale Treasure"
+          alt="Royale Treasure"
+          loading="lazy"
+          decoding="async"
           className="h-auto w-[120px] md:w-[16.5vw] md:min-w-[130px] object-contain"
         />
 
@@ -110,7 +113,7 @@ export default function Footer() {
         <p className={`${para} mt-4 md:mt-[1.75vw] max-w-full md:max-w-[74vw]`}>
           <Lines
             lines={[
-              "royale Treasure is a Jaipur-based design and curation house with over 25 years of experience in luxury interiors, heritage hospitality,",
+              "Royale Treasure is a Jaipur-based design and curation house with over 25 years of experience in luxury interiors, heritage hospitality,",
               "rare artefacts, and turnkey project execution blending heritage aesthetics with contemporary luxury to create timeless spaces",
               "that reflect culture, elegance and individuality.",
             ]}
@@ -147,10 +150,10 @@ export default function Footer() {
 
         {/* col 2 */}
         <div>
-          <p className={smallBold}>Services</p>
+          <p className={smallBold}><A href="/services">Services</A></p>
           <ul className={small}>
             {services.map((s) => (
-              <li key={s}><A href="/services">{s}</A></li>
+              <li key={s.href}><A href={s.href}>{s.label}</A></li>
             ))}
           </ul>
         </div>
@@ -197,7 +200,7 @@ export default function Footer() {
         <MobileAccordion title="Services">
           <ul className={`${small} flex flex-col gap-2`}>
             {services.map((s) => (
-              <li key={s}>{s}</li>
+              <li key={s.href}><A href={s.href}>{s.label}</A></li>
             ))}
           </ul>
         </MobileAccordion>
@@ -250,7 +253,7 @@ export default function Footer() {
 
       {/* ── 5. Copyright ── */}
       <div className="px-6 pb-8 pt-5 md:px-[5%] md:pb-[2vw] md:pt-[1.65vw] text-center">
-        <p className={small}>© {year} royale Treasures · All rights reserved · Jaipur, Rajasthan, India</p>
+        <p className={small}>© {year} Royale Treasure · All rights reserved · Jaipur, Rajasthan, India</p>
 
         <p className={`${serif} mt-4 md:mt-[1.8vw] text-[12px] md:text-[clamp(11px,1.72vw,28px)] font-bold uppercase leading-[1.3] ${RED}`}>
           "The finest things were made to last if only someone cares enough to ensure they do."

@@ -1,7 +1,5 @@
 "use client";
 
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 import { Fragment, useEffect, useRef, useState } from "react";
 
 const T = "font-['Times_New_Roman']";
@@ -67,10 +65,7 @@ function Reveal({ className = "", delay = 0, children }) {
 
 export default function FoundingTeamPage() {
   return (
-    <>
-      <Header />
-
-      <main className="min-h-screen pt-[120px] md:pt-[150px] pb-0">
+    <main className="min-h-screen pt-[120px] md:pt-[150px] pb-0">
 
         {/* Hero Section */}
         <section className="py-[6vw] md:py-[8vw] px-[5.3%]">
@@ -106,7 +101,7 @@ export default function FoundingTeamPage() {
             <Reveal>
               <div className="relative h-[300px] md:h-[400px] lg:h-[800px]  rounded-lg">
                 <img
-                  src="/images/founder-right.png"
+                  src="/images/founder-right.webp"
                   alt="Vikramaditya Singh Bijoliya"
                   className="w-full h-full object-contain"
                 />
@@ -238,7 +233,7 @@ export default function FoundingTeamPage() {
             <Reveal className="md:order-1">
               <div className="relative h-[300px] md:h-[400px] lg:h-[800px] rounded-lg">
                 <img
-                  src="/images/curator-portrait.png"
+                  src="/images/curator-portrait.webp"
                   alt="Padmini Kumari"
                   className="w-full h-full object-contain"
                   onError={(e) => {
@@ -326,8 +321,5 @@ export default function FoundingTeamPage() {
         </section>
 
       </main>
-
-      {/* <Footer /> */}
-    </>
   );
 }

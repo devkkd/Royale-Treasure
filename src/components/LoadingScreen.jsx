@@ -37,7 +37,7 @@ export default function LoadingScreen({ onComplete }) {
         fixed inset-0 z-[9999]
         flex flex-col items-center justify-center
         bg-royale-cream
-        bg-[url('/images/backgroud.png')] bg-repeat bg-auto
+        bg-[url('/images/backgroud.webp')] bg-repeat bg-auto
         px-6
         transition-opacity duration-700
         ${fadeOut ? "opacity-0 pointer-events-none" : "opacity-100"}
@@ -46,7 +46,7 @@ export default function LoadingScreen({ onComplete }) {
       {/* ── Logo ── */}
       <Image
         src="/logo.png"
-        alt="royale Treasure Logo"
+        alt="Royale Treasure Logo"
         width={210}
         height={210}
         priority

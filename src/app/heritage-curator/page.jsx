@@ -135,7 +135,7 @@ export default function HeritageCuratorPage() {
 
             <div className="mt-4 lg:mt-[3.65vw] lg:max-w-[51vw]">
               <p className={`${T} text-[clamp(11.2px,1.22vw,18.9px)] font-bold leading-[1.5] text-[#2b2b2b]`}>
-                Founder &amp; Creative Director, royaleeTreasurers:
+                Founder &amp; Creative Director, Royale Treasure:
               </p>
               <p className={body}>
                 Directs a multidisciplinary practice dedicated to the conservation, restoration, and architectural
@@ -161,7 +161,7 @@ export default function HeritageCuratorPage() {
           delay={120}
           className="mx-auto flex w-[70%] flex-col items-center text-center lg:absolute lg:left-[67.9vw] lg:top-[0.7vw] lg:mx-0 lg:mt-0 lg:w-[27.8vw]"
         >
-          <img src="/images/curator-portrait.png" alt="Padmini Kumari" className="h-auto w-full object-contain" />
+          <img src="/images/curator-portrait.webp" alt="Padmini Kumari" decoding="async" className="h-auto w-full object-contain" />
           <p
             className={`font-['Cedarville_Cursive'] mt-3 text-[clamp(10.5px,1.48vw,23.4px)] leading-[1.35] ${ORANGE} lg:mt-[0.72vw]`}
           >
@@ -198,7 +198,7 @@ export default function HeritageCuratorPage() {
         {/* Jawai Bandh + Fateh Bilas (image left, text right) */}
         <div className="mt-8 grid grid-cols-1 items-start gap-6 px-6 lg:mt-[5.02vw] lg:grid-cols-[45vw_1fr] lg:gap-x-[6.9vw] lg:px-0 lg:pl-[7vw]">
           <Reveal>
-            <img src="/images/jawai.png" alt="Jawai Bandh spiritual site" className="h-auto w-full object-contain" />
+            <img src="/images/jawai.webp" alt="Jawai Bandh spiritual site" loading="lazy" decoding="async" className="h-auto w-full object-contain" />
           </Reveal>
 
           <Reveal delay={120} className="lg:max-w-[30.7vw] lg:pt-[1.36vw]">
@@ -238,7 +238,7 @@ export default function HeritageCuratorPage() {
           </Reveal>
 
           <Reveal delay={120}>
-            <img src="/images/curator-commercial.png" alt="Commercial and wildlife hospitality" className="h-auto w-full object-contain" />
+            <img src="/images/curator-commercial.webp" alt="Commercial and wildlife hospitality" loading="lazy" decoding="async" className="h-auto w-full object-contain" />
           </Reveal>
         </div>
       </section>
@@ -252,7 +252,7 @@ export default function HeritageCuratorPage() {
         <div className="mt-8 grid grid-cols-1 gap-10 px-6 lg:mt-[4.42vw] lg:grid-cols-[58.7vw_1fr] lg:gap-0 lg:px-0 lg:pl-[1.2vw]">
           {/* Jaipur Literature Festival */}
           <Reveal>
-            <img src="/images/curator-jlf.png" alt="Jaipur Literature Festival" className="h-auto w-full object-contain lg:w-[45.8vw]" />
+            <img src="/images/curator-jlf.webp" alt="Jaipur Literature Festival" loading="lazy" decoding="async" className="h-auto w-full object-contain lg:w-[45.8vw]" />
             <div className="mt-3 lg:mt-[3.57vw] lg:max-w-[43.5vw] lg:pl-[4.7vw]">
               <h3 className={hd}>Jaipur Literature Festival</h3>
               <p className={`${T} mt-1 text-[clamp(11.2px,1.12vw,16.2px)] leading-[1.58] text-[#2b2b2b] lg:mt-[1.36vw]`}>
@@ -264,7 +264,7 @@ export default function HeritageCuratorPage() {
 
           {/* Jaigarh Heritage Festival */}
           <Reveal delay={120}>
-            <img src="/images/curator-jaigarh.png" alt="Jaigarh Heritage Festival" className="h-auto w-full object-contain" />
+            <img src="/images/curator-jaigarh.webp" alt="Jaigarh Heritage Festival" loading="lazy" decoding="async" className="h-auto w-full object-contain" />
             <div className="mt-3 px-0 lg:mt-[3.57vw] lg:max-w-[36vw] lg:pl-[3.8vw]">
               <h3 className={hd}>Jaigarh Heritage Festival</h3>
               <p className={`${T} mt-1 text-[clamp(11.2px,1.12vw,16.2px)] leading-[1.58] text-[#2b2b2b] lg:mt-[1.36vw]`}>
@@ -285,10 +285,10 @@ export default function HeritageCuratorPage() {
         {/* two watercolors */}
         <div className="mt-8 grid grid-cols-1 items-center gap-6 px-6 lg:mt-[1.19vw] lg:grid-cols-[29.9vw_1fr] lg:gap-x-[7.1vw] lg:px-0 lg:pl-[0.7vw]">
           <Reveal>
-            <img src="/images/curator-paris-left.png" alt="" className="mx-auto h-auto w-[70%] object-contain lg:w-full" />
+            <img src="/images/curator-paris-left.webp" alt="" loading="lazy" decoding="async" className="mx-auto h-auto w-[70%] object-contain lg:w-full" />
           </Reveal>
           <Reveal delay={120}>
-            <img src="/images/curator-paris-right.png" alt="Exhibition in France" className="h-auto w-full object-contain" />
+            <img src="/images/curator-paris-right.webp" alt="Exhibition in France" loading="lazy" decoding="async" className="h-auto w-full object-contain" />
           </Reveal>
         </div>
 
@@ -314,7 +314,7 @@ export default function HeritageCuratorPage() {
         {/* Project 01 / Project 02 */}
         <div className="mt-10 grid grid-cols-1 gap-10 px-6 lg:mt-[5.95vw] lg:grid-cols-[50.6vw_1fr] lg:gap-0 lg:px-0 lg:pl-[6.6vw]">
           <Reveal className="flex items-center gap-4 lg:gap-[5.2vw]">
-            <img src="/images/curator-jali.png" alt="Timeless jali" className="h-auto w-[40%] shrink-0 object-contain lg:w-[23.5vw]" />
+            <img src="/images/curator-jali.webp" alt="Timeless jali" loading="lazy" decoding="async" className="h-auto w-[40%] shrink-0 object-contain lg:w-[23.5vw]" />
             <div>
               <p className={`${T} text-[clamp(12.1px,1.71vw,27px)] font-bold leading-[1.5] ${MAROON}`}>Project 01</p>
               <p className={`${T} mt-1 text-[clamp(11.2px,1.4vw,21.6px)] font-bold leading-[1.5] text-[#2b2b2b] lg:mt-[1.1vw]`}>
@@ -328,7 +328,7 @@ export default function HeritageCuratorPage() {
           </Reveal>
 
           <Reveal delay={120} className="flex items-center gap-4 lg:gap-[4.7vw]">
-            <img src="/images/curator-doors.png" alt="Carved wooden doors" className="h-auto w-[25%] shrink-0 object-contain lg:w-[13.4vw]" />
+            <img src="/images/curator-doors.webp" alt="Carved wooden doors" loading="lazy" decoding="async" className="h-auto w-[25%] shrink-0 object-contain lg:w-[13.4vw]" />
             <div>
               <p className={`${T} text-[clamp(12.1px,1.71vw,27px)] font-bold leading-[1.5] ${MAROON}`}>Project 02</p>
               <p className={`${T} mt-1 text-[clamp(11.2px,1.4vw,21.6px)] font-bold leading-[1.5] text-[#2b2b2b] lg:mt-[1.1vw]`}>
@@ -345,10 +345,10 @@ export default function HeritageCuratorPage() {
         {/* two more watercolors */}
         <div className="mt-10 grid grid-cols-1 items-center gap-6 px-6 lg:mt-[8.58vw] lg:grid-cols-[26vw_52.2vw] lg:gap-x-[13.4vw] lg:px-0 lg:pl-[5.2vw]">
           <Reveal>
-            <img src="/images/curator-pink-room.png" alt="royale Treasure pink room" className="mx-auto h-auto w-[70%] object-contain lg:w-full" />
+            <img src="/images/curator-pink-room.webp" alt="Royale Treasure pink room" loading="lazy" decoding="async" className="mx-auto h-auto w-[70%] object-contain lg:w-full" />
           </Reveal>
           <Reveal delay={120}>
-            <img src="/images/curator-amitabh.png" alt="Sir Amitabh Bachchan at Diggi Palace" className="h-auto w-full object-contain" />
+            <img src="/images/curator-amitabh.webp" alt="Sir Amitabh Bachchan at Diggi Palace" loading="lazy" decoding="async" className="h-auto w-full object-contain" />
           </Reveal>
         </div>
 

@@ -19,13 +19,13 @@ export default function NotFound() {
     >
       {/* Decorative watercolor blobs — reuse existing images */}
       <img
-        src="/images/hero-left.png"
+        src="/images/hero-left.webp"
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute bottom-0 left-0 w-[280px] sm:w-[340px] lg:w-[400px] object-contain opacity-40 select-none"
       />
       <img
-        src="/images/hero-right.png"
+        src="/images/hero-right.webp"
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute bottom-0 right-0 w-[280px] sm:w-[360px] lg:w-[440px] object-contain opacity-30 select-none"
@@ -37,7 +37,7 @@ export default function NotFound() {
         {/* Logo */}
         {/* <Image
           src="/logo.png"
-          alt="royale Treasure"
+          alt="Royale Treasure"
           width={90}
           height={90}
           priority

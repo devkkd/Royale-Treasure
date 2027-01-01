@@ -4,10 +4,10 @@ const ORANGE = "text-[#B5651D]";
 
 const doors = [
   {
-    title: "royale Treasure",
+    title: "Royale Treasure",
     text: "Objects & Interiors, Given New Rooms to Live in.",
-    img: "/images/collection-right.png",
-    alt: "royale Treasure",
+    img: "/images/collection-right.webp",
+    alt: "Royale Treasure",
     imgW: "md:w-[15.2vw]", // image widths follow the Figma sizes
   },
   {
@@ -52,6 +52,8 @@ export default function ThreeDoors() {
               <img
                 src={d.img}
                 alt={d.alt}
+                loading="lazy"
+                decoding="async"
                 className={`h-auto object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03] max-md:w-[60vw] ${d.imgW}`}
               />
             </div>

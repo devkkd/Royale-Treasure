@@ -40,6 +40,7 @@ function Gallery({ images, title }) {
           key={safeIndex}
           src={validImages[safeIndex]}
           alt={title}
+          decoding="async"
           className="h-full w-full object-cover"
           style={{ animation: "rt-fade .5s ease-out" }}
         />
@@ -57,7 +58,13 @@ function Gallery({ images, title }) {
               className={`aspect-[47/44] w-[clamp(52px,6.1vw,92px)] shrink-0 overflow-hidden outline outline-1 outline-offset-2 transition-all duration-300 ${i === safeIndex ? "outline-[#651A1A]" : "outline-transparent hover:outline-[#651A1A]/40"
                 }`}
             >
-              <img src={src} alt="" className="h-full w-full object-cover" />
+              <img
+                src={src}
+                alt={`${title} — view ${i + 1}`}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
             </button>
           ))}
         </div>

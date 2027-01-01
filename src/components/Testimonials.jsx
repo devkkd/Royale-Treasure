@@ -5,7 +5,7 @@ const testimonials = [
   //   lines: ["Duke Rajeshwar Singh", "Jodhpur, Rajasthan"],
   // },
   // {
-  //   text: "This year the art installations depict poetry in the woods – signifying the celebration of art and literature, while the wall arts showcase ideas being transformed into art. royale Treasure understands the soul of this festival.",
+  //   text: "This year the art installations depict poetry in the woods – signifying the celebration of art and literature, while the wall arts showcase ideas being transformed into art. Royale Treasure understands the soul of this festival.",
   //   lines: ["Padmini Kumari, Patrika Plus", "Jaipur Literature Festival"],
   // },
   {
@@ -72,7 +72,7 @@ function Card({ t }) {
       className="mr-[clamp(16px,3.13vw,48px)] flex min-h-[21.8vw] w-[clamp(220px,16.6vw,320px)] shrink-0 flex-col border border-[#2b2b2b]/35 px-[1.6vw] pt-[1.6vw] pb-[1.6vw] max-md:min-h-0 max-md:px-5 max-md:py-5"
     >
       {/* <QuoteMark /> */}
-      <img src="/images/card-quote.png" className="w-5" />
+      <img src="/images/card-quote.png" alt="" aria-hidden="true" loading="lazy" decoding="async" className="w-5" />
 
       <p className={`${sans} mt-[1.65vw] text-[clamp(10px,0.92vw,14px)] leading-[1.5] text-[#3a3a3a] max-md:mt-4`}>
         {t.text}

@@ -1,12 +1,22 @@
 import "./globals.css";
 import ClientWrapper from "@/components/ClientWrapper";
+import { BRAND_NAME, SITE_URL, buildPageMetadata } from "@/lib/seo";
 
 export const metadata = {
-  title: "royale Treasure",
-  description: "Uncovering Stories, Preserved Through Time",
+  metadataBase: new URL(SITE_URL),
+  ...buildPageMetadata({
+    title: `${BRAND_NAME} | Luxury Heritage Interiors & Restoration in Jaipur`,
+    description:
+      "Turnkey heritage interiors, fort restoration and bespoke artefacts for hotels, resorts and private homes in Jaipur and across India.",
+    path: "/",
+  }),
   icons: {
     icon: "/favicon.ico",
     apple: "/favicon.ico",
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 

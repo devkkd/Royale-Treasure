@@ -1,11 +1,9 @@
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { connection } from "next/server";
 import ProductDetail from "@/components/ProductDetail";
 import { productController } from "@/backend/controllers/productController";
 import { getProductMetadata, getProductSchema } from "@/lib/seo";
 
-export const instant = false;
+export const dynamic = "force-dynamic";
 
 function transformProduct(product) {
   let imagesArray = [];
@@ -57,16 +55,16 @@ function transformProduct(product) {
 }
 
 export async function generateMetadata({ params }) {
-  await connection();
   const { slug } = await params;
   const product = productController.getProductBySlug(slug);
-  if (!product || product.error) return {};
+  if (!product || product.error) {
+    notFound();
+  }
   return getProductMetadata(product);
 }
 
-async function DynamicProductContent({ paramsPromise }) {
-  await connection();
-  const { slug } = await paramsPromise;
+export default async function Page({ params }) {
+  const { slug } = await params;
 
   const product = productController.getProductBySlug(slug);
   if (!product || product.error) {
@@ -87,21 +85,5 @@ async function DynamicProductContent({ paramsPromise }) {
       )}
       <ProductDetail product={transformedProduct} related={related} />
     </>
-  );
-}
-
-export default function Page({ params }) {
-  return (
-    <Suspense
-      fallback={
-        <main className="relative w-full pb-16 pt-36 text-center">
-          <p className="font-['Times_New_Roman'] text-sm uppercase tracking-[0.1em] text-[#651A1A]">
-            Loading Heritage Piece...
-          </p>
-        </main>
-      }
-    >
-      <DynamicProductContent paramsPromise={params} />
-    </Suspense>
   );
 }

@@ -4,11 +4,11 @@
 const PROFILE_URL = "https://www.instagram.com/reel/DfARBmay2Ev/?dlrf=MWNwczJzem43d2czbA==";
 
 const posts = [
-  { img: "/images/reel.png", alt: "Antique wooden cabinet", type: "reel", href: PROFILE_URL, likes: 22, comments: 4 },
-  { img: "/images/reel.png", alt: "Heritage living room", type: "carousel", href: PROFILE_URL, likes: 52, comments: 9 },
-  { img: "/images/reel.png", alt: "Carved arch and old door", type: "carousel", href: PROFILE_URL, likes: 72, comments: 13 },
-  { img: "/images/reel.png", alt: "Wooden horse at the entrance", type: "reel", href: PROFILE_URL, likes: 32, comments: 10 },
-  { img: "/images/reel.png", alt: "Dining room interior", type: "carousel", href: PROFILE_URL, likes: 82, comments: 17 },
+  { img: "/images/reel.webp", alt: "Antique wooden cabinet", type: "reel", href: PROFILE_URL, likes: 22, comments: 4 },
+  { img: "/images/reel.webp", alt: "Heritage living room", type: "carousel", href: PROFILE_URL, likes: 52, comments: 9 },
+  { img: "/images/reel.webp", alt: "Carved arch and old door", type: "carousel", href: PROFILE_URL, likes: 72, comments: 13 },
+  { img: "/images/reel.webp", alt: "Wooden horse at the entrance", type: "reel", href: PROFILE_URL, likes: 32, comments: 10 },
+  { img: "/images/reel.webp", alt: "Dining room interior", type: "carousel", href: PROFILE_URL, likes: 82, comments: 17 },
 ];
 
 const sans = "font-['Hanken_Grotesk',ui-sans-serif,system-ui,sans-serif]";

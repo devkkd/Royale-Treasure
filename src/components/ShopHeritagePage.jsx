@@ -20,9 +20,12 @@ const Lines = ({ lines }) =>
     </Fragment>
   ));
 
-export default function ShopHeritagePage() {
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
+export default function ShopHeritagePage({
+  initialProducts = [],
+  isLoadingInitial = false,
+}) {
+  const [products, setProducts] = useState(initialProducts);
+  const [loading, setLoading] = useState(isLoadingInitial);
   const [error, setError] = useState("");
 
   const fetchProducts = useCallback(async () => {
@@ -40,14 +43,19 @@ export default function ShopHeritagePage() {
       setError("");
     } catch (err) {
       console.error("Error fetching products:", err);
-      setError("Unable to load heritage collection right now.");
-      setProducts([]);
+      if (products.length === 0) {
+        setError("Unable to load heritage collection right now.");
+      }
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [products.length]);
 
   useEffect(() => {
+    if (!isLoadingInitial && initialProducts.length > 0) {
+      return;
+    }
+
     let cancelled = false;
     fetch("/api/products", { cache: "no-store" })
       .then((res) => {
@@ -63,7 +71,6 @@ export default function ShopHeritagePage() {
         if (cancelled) return;
         console.error("Error fetching products:", err);
         setError("Unable to load heritage collection right now.");
-        setProducts([]);
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -72,7 +79,7 @@ export default function ShopHeritagePage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [initialProducts.length, isLoadingInitial]);
 
   const handleRetry = () => {
     setLoading(true);
@@ -104,7 +111,7 @@ export default function ShopHeritagePage() {
           >
             <Lines
               lines={[
-                "Explore royale Treasure’s collection of extraordinary heritage pieces, each reflecting the artistry, craftsmanship, and stories of a bygone era.",
+                "Explore Royale Treasure’s collection of extraordinary heritage pieces, each reflecting the artistry, craftsmanship, and stories of a bygone era.",
                 "From timeless antiques to distinctive objects of cultural significance, discover pieces that bring history into the present and offer a lasting",
                 "connection to the past.",
               ]}

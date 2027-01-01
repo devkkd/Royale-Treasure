@@ -107,8 +107,10 @@ export default function WhatWeDo() {
 
       {/* Top-right watercolor image — desktop only */}
       <img
-        src="/images/what-we-do-right.png"
+        src="/images/what-we-do-right.webp"
         alt="Heritage verandah"
+        loading="lazy"
+        decoding="async"
         className="pointer-events-none absolute right-[2.2%] top-0 hidden h-auto w-[30%] object-contain md:block"
       />
 
@@ -125,7 +127,7 @@ export default function WhatWeDo() {
             lines={[
               <>
                 From historic spaces and heritage properties to rare artefacts and bespoke interiors,{" "}
-                <strong>royale Treasure</strong> combines
+                <strong>Royale Treasure</strong> combines
               </>,
               "craftsmanship, restoration, and design to preserve stories and create spaces that last.",
             ]}

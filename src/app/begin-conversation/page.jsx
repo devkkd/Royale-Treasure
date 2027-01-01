@@ -568,7 +568,7 @@ export default function BeginConversationPage() {
 
     // ── Build WhatsApp message ──
     const lines = [
-      `*New Enquiry – royale Treasure*`,
+      `*New Enquiry – Royale Treasure*`,
       ``,
       `*Name:* ${form.name.trim()}`,
       `*Email:* ${form.email.trim()}`,
@@ -636,7 +636,7 @@ export default function BeginConversationPage() {
       <section
         className="mt-12 px-6 py-10 lg:mt-[5.25vw] lg:px-0 lg:pb-[2.4vw] lg:pt-[2.6vw]"
         style={{
-          backgroundImage: "url('/images/form-background.png')",
+          backgroundImage: "url('/images/form-background.webp')",
           backgroundRepeat: "repeat",
           backgroundSize: "auto",
           backgroundColor: "#FBE9E7",

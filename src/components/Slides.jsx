@@ -1193,10 +1193,13 @@ export function HeroSlide({ vertical = false }) {
         <h1 className={`${h1} ${MAROON} mt-2`}>
           They Are<br />
           <span className={ORANGE}>Discovered</span>
+          <span className="mt-2 block text-[11px] font-bold tracking-[0.12em] text-[#2b2b2b]">
+            Luxury Heritage Interior Design &amp; Restoration in Jaipur
+          </span>
         </h1>
 
-        <p className={`${body} mt-3 max-w-[34ch]`}>
-          A Journey Through Objects, Spaces, Stories And Memories Collected Across Time.
+        <p className={`${body} mt-3 max-w-[36ch]`}>
+          Turnkey heritage interiors, fort restoration, and curated antiques in Jaipur — a journey through objects, spaces, stories and memories collected across time.
         </p>
 
         <div className="mt-4">
@@ -1208,12 +1211,14 @@ export function HeroSlide({ vertical = false }) {
         </p>
 
         <div className="relative flex-1 mt-4 min-h-[220px]">
-          <img src="/images/hero-left.png" alt="Royale Treasure store"
+          <img src="/images/hero-left.webp" alt="Royale Treasure store"
+            fetchPriority="high" decoding="async"
             className="absolute bottom-1 left-0 w-[62%] object-contain" />
           <p className={`${cursive} text-[14px] absolute left-[8%] top-[30%] z-10 max-w-[34%]`}>
             A thing of beauty is a joy forever
           </p>
-          <img src="/images/hero-right.png" alt="Heritage palace"
+          <img src="/images/hero-right.webp" alt="Heritage palace"
+            fetchPriority="high" decoding="async"
             className="absolute -top-[9%] right-0 w-[65%] object-contain" />
         </div>
 
@@ -1230,27 +1235,32 @@ export function HeroSlide({ vertical = false }) {
           <p className={eyebrow}>Some Treasures Are Not Found.</p>
         </Px>
         <Px speed={4} className="absolute left-[-3%] top-[calc(var(--u)*3.3)] z-10">
-          <h1 className={`${h1} ${MAROON}`}>They Are<br /><span className={ORANGE}>Discovered</span></h1>
+          <h1>
+            <span className={`block ${h1} ${MAROON}`}>They Are<br /><span className={ORANGE}>Discovered</span></span>
+            <span className={`block ${eyebrow} mt-[calc(var(--u)*0.4)]`}>
+              Luxury Heritage Interior Design &amp; Restoration in Jaipur
+            </span>
+          </h1>
         </Px>
         <Px speed={5} className="absolute left-[27.8%] top-[calc(var(--u)*8.1)] z-10">
           <p className={`${body} lg:!text-[clamp(13px,calc(var(--u)*1.3),21px)]`}>
-            A Journey Through Objects, Spaces, Stories<br />And Memories Collected Across Time.
+            Turnkey Heritage Interiors, Fort Restoration &amp; Antiques.<br />A Journey Through Objects, Spaces &amp; Memories Collected Across Time.
           </p>
         </Px>
-        <Px speed={4} className="absolute left-[-3%] top-[calc(var(--u)*13.9)] z-10">
+        <Px speed={4} className="absolute left-[-3%] top-[calc(var(--u)*14.6)] z-10">
           <CTA>Scroll to Begin</CTA>
         </Px>
         <Px speed={10} className="absolute right-[2.5%] top-[-2%] z-10">
           <p className={`${cursive} text-[clamp(14px,calc(var(--u)*1.56),23px)]`}>A finer way to experience time.</p>
         </Px>
         <Px speed={0} className="absolute bottom-0 left-[-5%] w-[40%]">
-          <img src="/images/hero-left.png" alt="Royale Treasure store" className="h-auto w-full object-contain" />
+          <img src="/images/hero-left.webp" alt="Royale Treasure store" fetchPriority="high" decoding="async" className="h-auto w-full object-contain" />
         </Px>
         <Px speed={4} className="absolute left-[18.5%] top-[calc(var(--u)*13)] z-10">
           <p className={`${cursive} text-[clamp(24px,calc(var(--u)*1.55),22px)]`}>A thing of beauty is a <br />joy forever.</p>
         </Px>
         <Px speed={0} className={`absolute ${BLEED_R} bottom-[calc(var(--u)*7.5)] w-[56%]`}>
-          <img src="/images/right.png" alt="Heritage palace" className="h-auto w-full object-contain" />
+          <img src="/images/right.webp" alt="Heritage palace" fetchPriority="high" decoding="async" className="h-auto w-full object-contain" />
         </Px>
         <Px speed={3} className="absolute bottom-[calc(var(--u)*1.7)] left-[44.8%] z-10">
           <p className={eyebrow}>A World, Collected Over Time.</p>
@@ -1278,14 +1288,14 @@ export function StorySlide({ vertical = false }) {
         <h2 className={`${h2} ${MAROON} mt-2`}>
           Every Story<br /><span className={ORANGE}>Begins Somewhere</span>
         </h2>
-        <p className={`${body} font-bold mt-4`}>royale Treasure began with more than a collection of objects</p>
+        <p className={`${body} font-bold mt-4`}>Royale Treasure began with more than a collection of objects</p>
         <p className={`${body} mt-2`}>
-          It began with curiosity - for forgotten spaces, extraordinary craftsmanship, and stories waiting to be remembered.
+          It began with curiosity - for forgotten spaces, extraordinary craftsmanship, and stories waiting to be remembered.
         </p>
         <div className="mt-4"><CTA>Explore the Story</CTA></div>
 
         <div className="relative flex-1 mt-4 min-h-[200px]">
-          <img src="/images/story-right.png" alt="Story illustration"
+          <img src="/images/story-right.webp" alt="Story illustration" loading="lazy" decoding="async"
             className="absolute top-[3%] right-0 w-[85%] object-contain" />
           <p className={`${cursive} text-[17px] absolute bottom-[20%] left-0 max-w-[60%]`}>
             Old doors open new stories.
@@ -1311,9 +1321,9 @@ export function StorySlide({ vertical = false }) {
           <h2 className={`${h2} ${MAROON}`}>Every Story<br /><span className={ORANGE}>Begins Somewhere</span></h2>
         </Px>
         <Px speed={6} className="absolute left-[17.8%] top-[calc(var(--u)*15.6)] z-10 flex w-[30%] flex-col items-start gap-[calc(var(--u)*1.5)]">
-          <p className={`${body} font-bold`}>royale Treasure began with more than a collection of objects</p>
+          <p className={`${body} font-bold`}>Royale Treasure began with more than a collection of objects</p>
           <p className={body}>
-            It began with curiosity - for forgotten spaces, extraordinary craftsmanship, and stories waiting to be remembered.
+            It began with curiosity - for forgotten spaces, extraordinary craftsmanship, and stories waiting to be remembered.
           </p>
           <CTA>Explore the Story</CTA>
         </Px>
@@ -1328,7 +1338,7 @@ export function StorySlide({ vertical = false }) {
           <p className={`${cursive} text-[clamp(14px,calc(var(--u)*1.9),28px)]`}>Old doors open<br />new stories.</p>
         </Px>
         <Px speed={0} className={`absolute ${BLEED_R} bottom-[calc(var(--u)*5.6)] w-[51%]`}>
-          <img src="/images/story-right.png" alt="Story illustration" className="h-auto w-full object-contain" />
+          <img src="/images/story-right.webp" alt="Story illustration" loading="lazy" decoding="async" className="h-auto w-full object-contain" />
         </Px>
       </Stage>
 
@@ -1401,8 +1411,10 @@ export function FounderSlide({ vertical = false }) {
         {/* founders image + names */}
         <div className="relative mt-auto flex ml-4 pt-4">
           <img
-            src="/images/founder-right.png"
+            src="/images/founder-right.webp"
             alt="Founders"
+            loading="lazy"
+            decoding="async"
             className="h-auto w-[42%] object-contain"
           />
           <div className="flex w-[42%] ml-6 text-center items-center justify-center">
@@ -1419,7 +1431,7 @@ export function FounderSlide({ vertical = false }) {
       {/* ── DESKTOP ── */}
       <Stage>
         <Px speed={0} className={`absolute ${BLEED_L} bottom-[calc(var(--u)*6.2)] w-[15.5%]`}>
-          <img src="/images/founder-left.png" alt="" className="h-auto w-full object-contain translate-x-[-23.5%]" />
+          <img src="/images/founder-left.webp" alt="" loading="lazy" decoding="async" className="h-auto w-full object-contain translate-x-[-23.5%]" />
         </Px>
 
         <Px speed={5} className="absolute left-[18.4%] top-[calc(var(--u)*1.8)] z-10">
@@ -1450,7 +1462,7 @@ export function FounderSlide({ vertical = false }) {
 
         {/* Founders image */}
         <Px speed={0} className="absolute bottom-[calc(var(--u)*4.2)] right-[2%] w-[25%]">
-          <img src="/images/founder-right.png" alt="Founders" className="h-auto w-full object-contain" />
+          <img src="/images/founder-right.webp" alt="Founders" loading="lazy" decoding="async" className="h-auto w-full object-contain" />
         </Px>
 
         {/* Name under the man */}
@@ -1497,9 +1509,9 @@ export function CollectionSlide({ vertical = false }) {
         </div>
 
         <div className="relative flex-1 mt-4 min-h-[200px]">
-          <img src="/images/collection-left.png" alt="Collection objects"
+          <img src="/images/collection-left.webp" alt="Collection objects" loading="lazy" decoding="async"
             className="absolute bottom-0 left-0 w-[68%] object-contain" />
-          <img src="/images/collection-right.png" alt="Heritage furniture"
+          <img src="/images/collection-right.webp" alt="Heritage furniture" loading="lazy" decoding="async"
             className="absolute top-[2%] right-0 w-[70%] object-contain" />
           <p className={`${cursive} text-[14px] absolute bottom-[50%] left-[5%] z-10`}>
             Objects carry the memory of places.
@@ -1525,10 +1537,10 @@ export function CollectionSlide({ vertical = false }) {
           </Link>
         </Px>
         <Px speed={0} className={`absolute ${BLEED_L} bottom-0 w-[34.5%]`}>
-          <img src="/images/collection-left.png" alt="Collection objects" className="h-auto w-full object-contain" />
+          <img src="/images/collection-left.webp" alt="Collection objects" loading="lazy" decoding="async" className="h-auto w-full object-contain" />
         </Px>
         <Px speed={0} className={`absolute ${BLEED_R} bottom-[calc(var(--u)*7.9)] w-[54%]`}>
-          <img src="/images/collection-right.png" alt="Heritage furniture" className="h-auto w-full object-contain" />
+          <img src="/images/collection-right.webp" alt="Heritage furniture" loading="lazy" decoding="async" className="h-auto w-full object-contain" />
         </Px>
         <Px speed={7} className="absolute bottom-[calc(var(--u)*4)] left-[35%] z-10">
           <p className={`${cursive} text-[clamp(13px,calc(var(--u)*1.6),24px)]`}>Objects carry the<br />memory of places.</p>
@@ -1559,11 +1571,11 @@ export function SpacesSlide({ vertical = false }) {
         <div className="mt-4"><CTA>Step Inside</CTA></div>
 
         <div className="relative flex-1 mt-1 min-h-[200px]">
-          <img src="/images/spaces-right.png" alt="royale Treasure entrance"
+          <img src="/images/spaces-right.webp" alt="Royale Treasure entrance" loading="lazy" decoding="async"
             className="absolute top-0 right-12 w-[75%] object-contain" />
-          <img src="/images/spaces-center.png" alt="Heritage space"
+          <img src="/images/spaces-center.webp" alt="Heritage space" loading="lazy" decoding="async"
             className="absolute bottom-1 right-[5%] w-[40%] object-contain" />
-          <img src="/images/spaces-left.png" alt=""
+          <img src="/images/spaces-left.webp" alt="" loading="lazy" decoding="async"
             className="absolute bottom-7 left-0 w-[42%] object-contain" />
         </div>
 
@@ -1589,13 +1601,13 @@ export function SpacesSlide({ vertical = false }) {
           <CTA>Step Inside</CTA>
         </Px>
         <Px speed={0} className="absolute bottom-[calc(var(--u)*2.2)] left-[0.3%] w-[25%]">
-          <img src="/images/spaces-left.png" alt="" className="h-auto w-full object-contain" />
+          <img src="/images/spaces-left.webp" alt="" loading="lazy" decoding="async" className="h-auto w-full object-contain" />
         </Px>
         <Px speed={0} className="absolute bottom-[calc(var(--u)*7.3)] left-[28.6%] w-[22.2%]">
-          <img src="/images/spaces-center.png" alt="Heritage space" className="h-auto w-full object-contain" />
+          <img src="/images/spaces-center.webp" alt="Heritage space" loading="lazy" decoding="async" className="h-auto w-full object-contain" />
         </Px>
         <Px speed={0} className={`absolute ${BLEED_R} top-0 w-[47%]`}>
-          <img src="/images/spaces-right.png" alt="royale Treasure entrance" className="h-auto w-full object-contain" />
+          <img src="/images/spaces-right.webp" alt="Royale Treasure entrance" loading="lazy" decoding="async" className="h-auto w-full object-contain" />
         </Px>
         <Px speed={6} className="absolute left-[62.2%] top-[calc(var(--u)*31.6)] z-10">
           <ul className={`${eyebrow} flex flex-col`}>

@@ -111,7 +111,7 @@ export default function LegacyPage() {
           <p className={`${T} text-[clamp(10px,1.18vw,18px)] leading-[1.65] text-[#2b2b2b]`}>
             <Lines
               lines={[
-                "royale Treasure is built on a deep appreciation for history, craftsmanship, and the extraordinary objects that carry stories across generations.",
+                "Royale Treasure is built on a deep appreciation for history, craftsmanship, and the extraordinary objects that carry stories across generations.",
                 "For us, heritage is not something to simply preserve behind glass. It is something to understand, restore, and thoughtfully bring into the present.",
               ]}
             />
@@ -138,7 +138,7 @@ export default function LegacyPage() {
         </Reveal>
 
         <Reveal delay={120} className="lg:w-1/2">
-          <img src="/images/legacy/1.png" alt="Heritage interior" className="h-auto w-full object-contain" />
+          <img src="/images/legacy/1.webp" alt="Heritage interior" loading="lazy" decoding="async" className="h-auto w-full object-contain" />
         </Reveal>
       </section>
       {/* ───────────────── EXPERTISE HEADING ───────────────── */}
@@ -193,7 +193,7 @@ export default function LegacyPage() {
             <Lines
               lines={[
                 "Rajasthan has always been a living archive of architecture, art, and extraordinary craftsmanship.",
-                "Its forts, palaces, havelis, artisans, and traditions continue to inspire everything we do at royalee",
+                "Its forts, palaces, havelis, artisans, and traditions continue to inspire everything we do at Royale",
                 "Treasure.",
                 "Our roots give us a deep understanding of heritage not simply as history, but as a living cultural",
                 "language that continues to evolve.",
@@ -213,7 +213,7 @@ export default function LegacyPage() {
         </Reveal>
 
         <Reveal delay={120} className="lg:w-1/2">
-          <img src="/images/legacy/2.png" alt="Rajasthan haveli" className="h-auto w-full object-contain" />
+          <img src="/images/legacy/2.webp" alt="Rajasthan haveli" loading="lazy" decoding="async" className="h-auto w-full object-contain" />
         </Reveal>
       </section>
 
@@ -257,7 +257,7 @@ export default function LegacyPage() {
         </Reveal>
 
         <Reveal delay={120} className="lg:flex-1">
-          <img src="/images/legacy/3.png" alt="Fort in Rajasthan" className="h-auto w-full object-contain" />
+          <img src="/images/legacy/3.webp" alt="Fort in Rajasthan" loading="lazy" decoding="async" className="h-auto w-full object-contain" />
         </Reveal>
       </section>
     </main>

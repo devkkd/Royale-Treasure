@@ -11,7 +11,7 @@ export default function Philosophy() {
   return (
     <section
       className="relative flex min-h-[70vw] w-full items-center justify-center overflow-hidden  bg-cover bg-center md:min-h-[40vw]"
-      style={{ backgroundImage: "url('/images/philosophy-bg.png')" }}
+      style={{ backgroundImage: "url('/images/philosophy-bg.webp')" }}
     >
       {/* ── Thin inner frame (same insets as Figma) ── */}
       <div className="pointer-events-none absolute inset-x-[6.9%] bottom-[1.4vw] top-[2.6vw] border border-white/50 max-md:inset-x-[4%]" />
