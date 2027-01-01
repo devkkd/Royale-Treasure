@@ -16,29 +16,29 @@ const colHeading = `${T} text-[clamp(13px,1.5vw,22px)] font-bold uppercase leadi
 // ─── Gallery: big image + thumbnails ─────────────────────────────────────────
 function Gallery({ images, title }) {
   const [active, setActive] = useState(0);
-  
-  // Ensure images is an array with at least one image
-  const validImages = Array.isArray(images) && images.length > 0 ? images : [];
+
+  const validImages = Array.isArray(images) ? images.filter(Boolean) : [];
+  const safeIndex = active < validImages.length ? active : 0;
   const many = validImages.length > 1;
 
   if (validImages.length === 0) {
     return (
-      <div className="aspect-[572/318] w-full overflow-hidden bg-[#e9e2d8] flex items-center justify-center">
-        <div className="text-center text-[#999]">
-          <p>No image available</p>
-        </div>
+      <div className="flex aspect-[572/318] w-full items-center justify-center overflow-hidden bg-[#e9e2d8]">
+        <p className={`${T} text-sm uppercase tracking-[0.08em] text-[#2b2b2b]/50`}>
+          No image available
+        </p>
       </div>
     );
   }
 
   return (
-    <div className="">
+    <div>
       <style>{`@keyframes rt-fade { from { opacity: .2 } to { opacity: 1 } }`}</style>
 
-      <div className="aspect-[572/318]  w-full overflow-hidden bg-[#e9e2d8]">
+      <div className="aspect-[572/318] w-full overflow-hidden bg-[#e9e2d8]">
         <img
-          key={active}
-          src={validImages[active]}
+          key={safeIndex}
+          src={validImages[safeIndex]}
           alt={title}
           className="h-full w-full object-cover"
           style={{ animation: "rt-fade .5s ease-out" }}
@@ -53,16 +53,12 @@ function Gallery({ images, title }) {
               type="button"
               onClick={() => setActive(i)}
               aria-label={`Show photo ${i + 1}`}
-              aria-current={i === active}
+              aria-current={i === safeIndex}
               className={`aspect-[47/44] w-[clamp(52px,6.1vw,92px)] shrink-0 overflow-hidden outline outline-1 outline-offset-2 transition-all duration-300 ${
-                i === active ? "outline-[#651A1A]" : "outline-transparent hover:outline-[#651A1A]/40"
+                i === safeIndex ? "outline-[#651A1A]" : "outline-transparent hover:outline-[#651A1A]/40"
               }`}
             >
-              <img 
-                src={src} 
-                alt=""
-                className="h-full w-full object-cover"
-              />
+              <img src={src} alt="" className="h-full w-full object-cover" />
             </button>
           ))}
         </div>
@@ -71,24 +67,51 @@ function Gallery({ images, title }) {
   );
 }
 
-// small label/value line: "Period: To be confirmed"
 const Fact = ({ label, value }) => (
   <p className={info}>
     <strong>{label}:</strong> {value}
   </p>
 );
 
+function formatPrice(p) {
+  if (p.price && typeof p.price === "string" && p.price.trim()) {
+    return p.price;
+  }
+  const min = Number(p.priceRange?.min);
+  const max = Number(p.priceRange?.max);
+  if (Number.isFinite(min) && min > 0 && Number.isFinite(max) && max > 0) {
+    return `₹${min.toLocaleString("en-IN")} - ₹${max.toLocaleString("en-IN")}`;
+  }
+  if (Number.isFinite(min) && min > 0) {
+    return `₹${min.toLocaleString("en-IN")}`;
+  }
+  if (Number.isFinite(max) && max > 0) {
+    return `Up to ₹${max.toLocaleString("en-IN")}`;
+  }
+  return "Contact for price";
+}
+
 // ═══════════════════════════════════════════════════════════════════════════════
 export default function ProductDetail({ product: p, related = [] }) {
-  // Handle both static (title) and admin (name) formats
   const title = p.title || p.name;
-  const price = p.price || (p.priceRange ? `₹${p.priceRange.min.toLocaleString()} - ₹${p.priceRange.max.toLocaleString()}` : "Contact for price");
-  
+  const price = formatPrice(p);
   const enquiryHref = `/begin-conversation?product=${encodeURIComponent(title)}`;
 
+  const introParagraphs =
+    Array.isArray(p.intro) && p.intro.length > 0
+      ? p.intro
+      : (p.description || "")
+          .split(/\n\s*\n/)
+          .map((t) => t.trim())
+          .filter(Boolean);
+
+  const features =
+    Array.isArray(p.details?.features) && p.details.features.length > 0
+      ? p.details.features
+      : [p.material, p.period, p.origin].filter(Boolean);
+
   return (
-    // pt = room for your fixed header (the Figma crop started below it) — tweak if needed
-    <main className="relative w-full overflow-hidden pb-16 pt-28 lg:pb-[8vw] top-16">
+    <main className="relative top-16 w-full overflow-hidden pb-16 pt-28 lg:pb-[8vw]">
       <div className="px-4 sm:px-6 lg:pl-[5.4%] lg:pr-[4.9%]">
         {/* ───────────── Top: gallery + info ───────────── */}
         <section className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,60.9fr)_minmax(0,27.6fr)] lg:gap-x-[3.16vw] lg:gap-y-0">
@@ -126,7 +149,7 @@ export default function ProductDetail({ product: p, related = [] }) {
             </Link>
 
             <div className="mt-5 lg:mt-[2.5vw]">
-              {(p.intro || [p.description]).map((t, i) => (
+              {introParagraphs.map((t, i) => (
                 <p key={i} className={`${info} ${i > 0 ? "mt-4 lg:mt-[2.6vw]" : ""}`}>
                   {t}
                 </p>
@@ -143,7 +166,7 @@ export default function ProductDetail({ product: p, related = [] }) {
               <h2 className={colHeading}>Product Details</h2>
               <div className="mt-3 lg:mt-[1.8vw]">
                 <p className={small}>
-                  <strong>{p.details?.lead || "Heritage Piece"}</strong>
+                  <strong>{p.details?.lead || title || "Heritage Piece"}</strong>
                   <br />
                   {p.details?.paragraphs?.[0] || p.description || "No details available"}
                 </p>
@@ -152,12 +175,16 @@ export default function ProductDetail({ product: p, related = [] }) {
                     {t}
                   </p>
                 ))}
-                <p className={`${small} mt-3 font-bold lg:mt-[1.3vw]`}>Features:</p>
-                <ul className={`${small} list-disc pl-[1.6vw] max-lg:pl-5`}>
-                  {(p.details?.features || [p.material, p.period, p.origin].filter(Boolean)).map((f) => (
-                    <li key={f}>{f}</li>
-                  ))}
-                </ul>
+                {features.length > 0 && (
+                  <>
+                    <p className={`${small} mt-3 font-bold lg:mt-[1.3vw]`}>Features:</p>
+                    <ul className={`${small} list-disc pl-[1.6vw] max-lg:pl-5`}>
+                      {features.map((f, i) => (
+                        <li key={`${f}-${i}`}>{f}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
               </div>
             </div>
 
@@ -166,8 +193,8 @@ export default function ProductDetail({ product: p, related = [] }) {
               <h2 className={colHeading}>Care &amp; Preservation</h2>
               <div className="mt-3 lg:mt-[1.8vw]">
                 <p className={small}>{p.care?.intro || "Proper care is essential to preserve this heritage piece."}</p>
-                {(p.care?.tips || []).map((t) => (
-                  <p key={t.title} className={`${small} mt-3 lg:mt-[1.15vw]`}>
+                {(p.care?.tips || []).map((t, i) => (
+                  <p key={`${t.title}-${i}`} className={`${small} mt-3 lg:mt-[1.15vw]`}>
                     <strong>{t.title}</strong> {t.text}
                   </p>
                 ))}
@@ -186,8 +213,8 @@ export default function ProductDetail({ product: p, related = [] }) {
               <h2 className={colHeading}>Delivery &amp; Shipping</h2>
               <div className="mt-3 lg:mt-[1.8vw]">
                 <p className={small}>{p.delivery?.intro || "We provide secure and careful delivery of all products."}</p>
-                {(p.delivery?.items || []).map((d) => (
-                  <p key={d.title} className={`${small} mt-3 lg:mt-[1.15vw]`}>
+                {(p.delivery?.items || []).map((d, i) => (
+                  <p key={`${d.title}-${i}`} className={`${small} mt-3 lg:mt-[1.15vw]`}>
                     <strong>{d.title}</strong>
                     <br />
                     {d.text}
@@ -201,7 +228,7 @@ export default function ProductDetail({ product: p, related = [] }) {
           </section>
         </Reveal>
 
-        {/* ───────────── More products (no heading, like Figma) ───────────── */}
+        {/* ───────────── More products ───────────── */}
         {related.length > 0 && (
           <Reveal className="mt-10 lg:mt-[5.2vw]">
             <ProductGrid products={related} topBorder={false} />

@@ -1,35 +1,45 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { FiX, FiSave, FiAlertCircle } from "react-icons/fi";
 import ImageUploader from "./ImageUploader";
 
-export default function ProductModal({
-  isOpen,
-  onClose,
-  onSubmit,
-  initialData,
-  isEditing,
-}) {
-  const [formData, setFormData] = useState(getDefaultFormData());
-  const [errors, setErrors] = useState({});
-  const [loading, setLoading] = useState(false);
+function buildInitialFormData(initialData, isEditing) {
+  if (isEditing && initialData) {
+    const existingImages =
+      Array.isArray(initialData.images) && initialData.images.length > 0
+        ? initialData.images
+        : initialData.mainImage
+        ? [initialData.mainImage]
+        : [];
 
-  function getDefaultFormData() {
+    const existingFeatures = Array.isArray(initialData.details?.features)
+      ? initialData.details.features.join("\n")
+      : "";
+
     return {
-      name: "",
-      tagline: "",
-      description: "",
-      period: "",
-      material: "",
-      origin: "",
-      mainImage: "",
-      images: [],
-      dimensions: { length: "", width: "", height: "" },
-      condition: "Good",
-      status: "in-stock",
-      featured: false,
-      seo: {
+      name: initialData.name || initialData.title || "",
+      slug: initialData.slug || "",
+      category: initialData.category || "Heritage Collection",
+      tagline: initialData.tagline || "",
+      description: initialData.description || "",
+      period: initialData.period || "",
+      material: initialData.material || "",
+      origin: initialData.origin || "",
+      price: initialData.price || "",
+      priceRange: {
+        min: initialData.priceRange?.min ?? "",
+        max: initialData.priceRange?.max ?? "",
+        currency: initialData.priceRange?.currency || "INR",
+      },
+      featuresText: existingFeatures,
+      mainImage: initialData.mainImage || existingImages[0] || "",
+      images: existingImages,
+      dimensions: initialData.dimensions || { length: "", width: "", height: "" },
+      condition: initialData.condition || "Good",
+      status: initialData.status || "in-stock",
+      featured: initialData.featured || false,
+      seo: initialData.seo || {
         metaTitle: "",
         metaDescription: "",
         keywords: "",
@@ -38,63 +48,81 @@ export default function ProductModal({
     };
   }
 
-  // Update form data when initialData or isEditing changes
-  useEffect(() => {
-    if (isEditing && initialData) {
-      console.log("🔄 Loading product data:", initialData.name);
-      setFormData({
-        name: initialData.name || "",
-        tagline: initialData.tagline || "",
-        description: initialData.description || "",
-        period: initialData.period || "",
-        material: initialData.material || "",
-        origin: initialData.origin || "",
-        mainImage: initialData.mainImage || initialData.images?.[0] || "",
-        images: initialData.images || [],
-        dimensions: initialData.dimensions || { length: "", width: "", height: "" },
-        condition: initialData.condition || "Good",
-        status: initialData.status || "in-stock",
-        featured: initialData.featured || false,
-        seo: initialData.seo || {
-          metaTitle: "",
-          metaDescription: "",
-          keywords: "",
-          schema: "Product",
-        },
-      });
-      setErrors({});
-    } else {
-      // Reset form when creating new product
-      setFormData(getDefaultFormData());
-      setErrors({});
-    }
-  }, [isEditing, initialData, isOpen]);
+  return {
+    name: "",
+    slug: "",
+    category: "Heritage Collection",
+    tagline: "",
+    description: "",
+    period: "",
+    material: "",
+    origin: "",
+    price: "",
+    priceRange: { min: "", max: "", currency: "INR" },
+    featuresText: "",
+    mainImage: "",
+    images: [],
+    dimensions: { length: "", width: "", height: "" },
+    condition: "Good",
+    status: "in-stock",
+    featured: false,
+    seo: {
+      metaTitle: "",
+      metaDescription: "",
+      keywords: "",
+      schema: "Product",
+    },
+  };
+}
+
+export default function ProductModal(props) {
+  if (!props.isOpen) return null;
+  const modalKey = props.isEditing ? `edit-${props.initialData?.id}` : "create-new";
+  return <ProductModalContent key={modalKey} {...props} />;
+}
+
+function ProductModalContent({
+  onClose,
+  onSubmit,
+  initialData,
+  isEditing,
+}) {
+  const [formData, setFormData] = useState(() =>
+    buildInitialFormData(initialData, isEditing)
+  );
+  const [errors, setErrors] = useState({});
+  const [loading, setLoading] = useState(false);
 
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
 
     if (name.startsWith("dimensions.")) {
       const field = name.split(".")[1];
-      setFormData({
-        ...formData,
-        dimensions: { ...formData.dimensions, [field]: value },
-      });
+      setFormData((prev) => ({
+        ...prev,
+        dimensions: { ...prev.dimensions, [field]: value },
+      }));
+    } else if (name.startsWith("priceRange.")) {
+      const field = name.split(".")[1];
+      setFormData((prev) => ({
+        ...prev,
+        priceRange: { ...prev.priceRange, [field]: value },
+      }));
     } else if (name.startsWith("seo.")) {
       const field = name.split(".")[1];
-      setFormData({
-        ...formData,
-        seo: { ...formData.seo, [field]: value },
-      });
+      setFormData((prev) => ({
+        ...prev,
+        seo: { ...prev.seo, [field]: value },
+      }));
     } else {
-      setFormData({
-        ...formData,
+      setFormData((prev) => ({
+        ...prev,
         [name]: type === "checkbox" ? checked : value,
-      });
+      }));
     }
 
-    // Clear error for this field
     if (errors[name]) {
-      setErrors({ ...errors, [name]: "" });
+      setErrors((prev) => ({ ...prev, [name]: "" }));
     }
   };
 
@@ -115,22 +143,56 @@ export default function ProductModal({
 
     if (!validateForm()) return;
 
+    const features = formData.featuresText
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean);
+
+    const payload = {
+      name: formData.name.trim(),
+      slug: formData.slug.trim(),
+      category: formData.category.trim() || "Heritage Collection",
+      tagline: formData.tagline.trim(),
+      description: formData.description.trim(),
+      period: formData.period.trim(),
+      material: formData.material.trim(),
+      origin: formData.origin.trim(),
+      price: formData.price.trim(),
+      priceRange:
+        formData.priceRange.min !== "" || formData.priceRange.max !== ""
+          ? {
+              min: formData.priceRange.min !== "" ? Number(formData.priceRange.min) : "",
+              max: formData.priceRange.max !== "" ? Number(formData.priceRange.max) : "",
+              currency: "INR",
+            }
+          : undefined,
+      mainImage: formData.images[0] || formData.mainImage || "",
+      images: formData.images,
+      dimensions: formData.dimensions,
+      condition: formData.condition,
+      status: formData.status,
+      featured: formData.featured,
+      seo: formData.seo,
+      ...(features.length > 0 ? { features } : {}),
+    };
+
     setLoading(true);
     try {
-      await onSubmit(formData);
-      setFormData(getDefaultFormData());
-      setErrors({});
+      const saved = await onSubmit(payload);
+      if (saved !== false) {
+        setFormData(buildInitialFormData(null, false));
+        setErrors({});
+      }
     } finally {
       setLoading(false);
     }
   };
 
-  if (!isOpen) return null;
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "rgba(0, 0, 0, 0.5)" }}>
-      {/* Modal Container */}
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      style={{ background: "rgba(0, 0, 0, 0.5)" }}
+    >
       <div
         className="rounded-lg shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
         style={{
@@ -141,19 +203,17 @@ export default function ProductModal({
       >
         {/* Header */}
         <div
-          className="sticky top-0 flex justify-between items-center px-8 py-6 border-b"
+          className="sticky top-0 z-10 flex justify-between items-center px-8 py-6 border-b"
           style={{
             background: "var(--color-royal-cream)",
             borderColor: "var(--color-royal-border)",
           }}
         >
-          <h2
-            className="text-2xl font-bold"
-            style={{ color: "var(--color-royal)" }}
-          >
+          <h2 className="text-2xl font-bold" style={{ color: "var(--color-royal)" }}>
             {isEditing ? "Edit Product" : "Create New Product"}
           </h2>
           <button
+            type="button"
             onClick={onClose}
             className="p-2 rounded-lg hover:bg-gray-200 transition"
             disabled={loading}
@@ -183,9 +243,7 @@ export default function ProductModal({
                   errors.name ? "border-red-500" : ""
                 }`}
                 style={{
-                  borderColor: errors.name
-                    ? "#ef4444"
-                    : "var(--color-royal-border)",
+                  borderColor: errors.name ? "#ef4444" : "var(--color-royal-border)",
                 }}
                 disabled={loading}
               />
@@ -214,9 +272,7 @@ export default function ProductModal({
                   errors.tagline ? "border-red-500" : ""
                 }`}
                 style={{
-                  borderColor: errors.tagline
-                    ? "#ef4444"
-                    : "var(--color-royal-border)",
+                  borderColor: errors.tagline ? "#ef4444" : "var(--color-royal-border)",
                 }}
                 disabled={loading}
               />
@@ -226,6 +282,107 @@ export default function ProductModal({
                   {errors.tagline}
                 </p>
               )}
+            </div>
+          </div>
+
+          {/* Category & Slug */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div>
+              <label
+                className="block text-sm font-semibold mb-2"
+                style={{ color: "var(--color-royal-brown)" }}
+              >
+                Category
+              </label>
+              <input
+                type="text"
+                name="category"
+                value={formData.category}
+                onChange={handleInputChange}
+                placeholder="e.g., Heritage Furniture | Rustic Dining"
+                className="w-full px-4 py-2 rounded border focus:outline-none transition"
+                style={{ borderColor: "var(--color-royal-border)" }}
+                disabled={loading}
+              />
+            </div>
+
+            <div>
+              <label
+                className="block text-sm font-semibold mb-2"
+                style={{ color: "var(--color-royal-brown)" }}
+              >
+                URL Slug <span className="text-xs font-normal">(auto-generated if blank)</span>
+              </label>
+              <input
+                type="text"
+                name="slug"
+                value={formData.slug}
+                onChange={handleInputChange}
+                placeholder="e.g., marquee-dining-hall"
+                className="w-full px-4 py-2 rounded border focus:outline-none transition"
+                style={{ borderColor: "var(--color-royal-border)" }}
+                disabled={loading}
+              />
+            </div>
+          </div>
+
+          {/* Price Section */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <div>
+              <label
+                className="block text-sm font-semibold mb-2"
+                style={{ color: "var(--color-royal-brown)" }}
+              >
+                Display Price
+              </label>
+              <input
+                type="text"
+                name="price"
+                value={formData.price}
+                onChange={handleInputChange}
+                placeholder="e.g., ₹80,000 - ₹2,50,000"
+                className="w-full px-4 py-2 rounded border focus:outline-none transition"
+                style={{ borderColor: "var(--color-royal-border)" }}
+                disabled={loading}
+              />
+            </div>
+
+            <div>
+              <label
+                className="block text-sm font-semibold mb-2"
+                style={{ color: "var(--color-royal-brown)" }}
+              >
+                Min Price (₹)
+              </label>
+              <input
+                type="number"
+                name="priceRange.min"
+                value={formData.priceRange.min}
+                onChange={handleInputChange}
+                placeholder="e.g., 80000"
+                className="w-full px-4 py-2 rounded border focus:outline-none transition"
+                style={{ borderColor: "var(--color-royal-border)" }}
+                disabled={loading}
+              />
+            </div>
+
+            <div>
+              <label
+                className="block text-sm font-semibold mb-2"
+                style={{ color: "var(--color-royal-brown)" }}
+              >
+                Max Price (₹)
+              </label>
+              <input
+                type="number"
+                name="priceRange.max"
+                value={formData.priceRange.max}
+                onChange={handleInputChange}
+                placeholder="e.g., 250000"
+                className="w-full px-4 py-2 rounded border focus:outline-none transition"
+                style={{ borderColor: "var(--color-royal-border)" }}
+                disabled={loading}
+              />
             </div>
           </div>
 
@@ -247,9 +404,7 @@ export default function ProductModal({
                 errors.description ? "border-red-500" : ""
               }`}
               style={{
-                borderColor: errors.description
-                  ? "#ef4444"
-                  : "var(--color-royal-border)",
+                borderColor: errors.description ? "#ef4444" : "var(--color-royal-border)",
               }}
               disabled={loading}
             />
@@ -261,12 +416,29 @@ export default function ProductModal({
             )}
           </div>
 
+          {/* Key Features */}
+          <div className="mb-6">
+            <label
+              className="block text-sm font-semibold mb-2"
+              style={{ color: "var(--color-royal-brown)" }}
+            >
+              Key Features <span className="text-xs font-normal">(one per line, optional)</span>
+            </label>
+            <textarea
+              name="featuresText"
+              value={formData.featuresText}
+              onChange={handleInputChange}
+              placeholder={"Handcrafted solid timber\nNatural grain finish\nBespoke heritage design"}
+              rows="3"
+              className="w-full px-4 py-2 rounded border focus:outline-none transition"
+              style={{ borderColor: "var(--color-royal-border)" }}
+              disabled={loading}
+            />
+          </div>
+
           {/* Details Section */}
           <div className="mb-6">
-            <h3
-              className="text-lg font-semibold mb-4"
-              style={{ color: "var(--color-royal)" }}
-            >
+            <h3 className="text-lg font-semibold mb-4" style={{ color: "var(--color-royal)" }}>
               Product Details
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -331,10 +503,7 @@ export default function ProductModal({
 
           {/* Dimensions Section */}
           <div className="mb-6">
-            <h3
-              className="text-lg font-semibold mb-4"
-              style={{ color: "var(--color-royal)" }}
-            >
+            <h3 className="text-lg font-semibold mb-4" style={{ color: "var(--color-royal)" }}>
               Dimensions
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -399,27 +568,23 @@ export default function ProductModal({
 
           {/* Images & Status */}
           <div className="mb-6">
-            <h3
-              className="text-lg font-semibold mb-4"
-              style={{ color: "var(--color-royal)" }}
-            >
+            <h3 className="text-lg font-semibold mb-4" style={{ color: "var(--color-royal)" }}>
               Media & Status
             </h3>
             <div className="grid grid-cols-1 gap-6">
-              {/* Multiple Images Uploader */}
               <div>
                 <ImageUploader
                   mode="multiple"
                   images={formData.images || []}
-                  onImageUpload={(urls) => {
-                    // If single URL, add to array. If array, replace.
-                    const imageArray = Array.isArray(urls) ? urls : [...(formData.images || []), urls];
-                    setFormData({
-                      ...formData,
+                  onImageUpload={(nextImages) => {
+                    const imageArray = Array.isArray(nextImages)
+                      ? nextImages.filter(Boolean)
+                      : [nextImages].filter(Boolean);
+                    setFormData((prev) => ({
+                      ...prev,
                       images: imageArray,
-                      // Also set mainImage to first image if not set
-                      mainImage: formData.mainImage || imageArray[0] || "",
-                    });
+                      mainImage: imageArray[0] || "",
+                    }));
                   }}
                 />
               </div>
@@ -473,10 +638,10 @@ export default function ProductModal({
           </div>
 
           {/* Featured Checkbox */}
-          <div className="mb-8 flex items-center gap-3 p-4 rounded"
-            style={{ background: "var(--color-royal-gold)", opacity: 0.1 }}>
+          <div className="mb-8 flex items-center gap-3 p-4 rounded border" style={{ borderColor: "var(--color-royal-border)" }}>
             <input
               type="checkbox"
+              id="featured-checkbox"
               name="featured"
               checked={formData.featured}
               onChange={handleInputChange}
@@ -484,6 +649,7 @@ export default function ProductModal({
               disabled={loading}
             />
             <label
+              htmlFor="featured-checkbox"
               className="text-sm font-semibold cursor-pointer"
               style={{ color: "var(--color-royal-brown)" }}
             >
@@ -493,10 +659,7 @@ export default function ProductModal({
 
           {/* SEO Section */}
           <div className="mb-8">
-            <h3
-              className="text-lg font-semibold mb-4"
-              style={{ color: "var(--color-royal)" }}
-            >
+            <h3 className="text-lg font-semibold mb-4" style={{ color: "var(--color-royal)" }}>
               SEO Settings (Optional)
             </h3>
             <div className="grid grid-cols-1 gap-4">
@@ -519,7 +682,7 @@ export default function ProductModal({
                   maxLength="60"
                 />
                 <p className="text-xs text-gray-500 mt-1">
-                  {formData.seo?.metaTitle?.length || 0}/60 characters (ideal for search engines)
+                  {formData.seo?.metaTitle?.length || 0}/60 characters
                 </p>
               </div>
 
@@ -534,7 +697,7 @@ export default function ProductModal({
                   name="seo.metaDescription"
                   value={formData.seo?.metaDescription || ""}
                   onChange={handleInputChange}
-                  placeholder="e.g., Discover this exquisite heritage dining furniture piece. Handcrafted excellence with timeless appeal."
+                  placeholder="e.g., Discover this exquisite heritage dining furniture piece."
                   rows="3"
                   className="w-full px-4 py-2 rounded border focus:outline-none transition"
                   style={{ borderColor: "var(--color-royal-border)" }}
@@ -542,7 +705,7 @@ export default function ProductModal({
                   maxLength="160"
                 />
                 <p className="text-xs text-gray-500 mt-1">
-                  {formData.seo?.metaDescription?.length || 0}/160 characters (ideal for search engines)
+                  {formData.seo?.metaDescription?.length || 0}/160 characters
                 </p>
               </div>
 
@@ -563,18 +726,12 @@ export default function ProductModal({
                   style={{ borderColor: "var(--color-royal-border)" }}
                   disabled={loading}
                 />
-                <p className="text-xs text-gray-500 mt-1">
-                  Separate keywords with commas
-                </p>
               </div>
             </div>
           </div>
 
           {/* Footer - Action Buttons */}
-          <div
-            className="flex gap-4 pt-6 border-t"
-            style={{ borderColor: "var(--color-royal-border)" }}
-          >
+          <div className="flex gap-4 pt-6 border-t" style={{ borderColor: "var(--color-royal-border)" }}>
             <button
               type="submit"
               disabled={loading}
@@ -582,11 +739,7 @@ export default function ProductModal({
               style={{ background: "var(--color-royal)" }}
             >
               <FiSave size={18} />
-              {loading
-                ? "Saving..."
-                : isEditing
-                  ? "Update Product"
-                  : "Create Product"}
+              {loading ? "Saving..." : isEditing ? "Update Product" : "Create Product"}
             </button>
             <button
               type="button"

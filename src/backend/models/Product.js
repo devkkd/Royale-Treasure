@@ -1,10 +1,9 @@
-// Product Model - Database layer
+// Product Model - File-based JSON persistence layer
 import fs from "fs";
 import path from "path";
 
 const PRODUCTS_FILE = path.join(process.cwd(), "data", "products.json");
 
-// Ensure data directory exists
 function ensureDataDir() {
   const dir = path.dirname(PRODUCTS_FILE);
   if (!fs.existsSync(dir)) {
@@ -12,218 +11,272 @@ function ensureDataDir() {
   }
 }
 
-// Load products from file
+function slugify(value = "") {
+  return value
+    .toString()
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function ensureUniqueSlug(baseSlug, products, ignoreId = null) {
+  const cleanBase = slugify(baseSlug) || `heritage-piece-${Date.now()}`;
+  let candidate = cleanBase;
+  let counter = 2;
+
+  while (
+    products.some(
+      (p) => p.slug === candidate && (ignoreId === null || p.id !== ignoreId)
+    )
+  ) {
+    candidate = `${cleanBase}-${counter}`;
+    counter += 1;
+  }
+
+  return candidate;
+}
+
+function normalizeImages(imagesInput, mainImageInput) {
+  const list = Array.isArray(imagesInput)
+    ? imagesInput.map((s) => (typeof s === "string" ? s.trim() : "")).filter(Boolean)
+    : [];
+
+  const cleanMain = typeof mainImageInput === "string" ? mainImageInput.trim() : "";
+
+  if (cleanMain && !list.includes(cleanMain)) {
+    list.unshift(cleanMain);
+  }
+
+  const mainImage = cleanMain && list.includes(cleanMain) ? cleanMain : list[0] || "";
+  return { images: list, mainImage };
+}
+
+function normalizePricing(priceInput, priceRangeInput) {
+  const range =
+    priceRangeInput && typeof priceRangeInput === "object"
+      ? {
+          min:
+            priceRangeInput.min !== undefined && priceRangeInput.min !== ""
+              ? Number(priceRangeInput.min)
+              : null,
+          max:
+            priceRangeInput.max !== undefined && priceRangeInput.max !== ""
+              ? Number(priceRangeInput.max)
+              : null,
+          currency: priceRangeInput.currency || "INR",
+        }
+      : null;
+
+  const hasValidMin = range && Number.isFinite(range.min) && range.min > 0;
+  const hasValidMax = range && Number.isFinite(range.max) && range.max > 0;
+
+  let price = typeof priceInput === "string" ? priceInput.trim() : "";
+  if (!price) {
+    if (hasValidMin && hasValidMax) {
+      price = `₹${range.min.toLocaleString("en-IN")} - ₹${range.max.toLocaleString("en-IN")}`;
+    } else if (hasValidMin) {
+      price = `₹${range.min.toLocaleString("en-IN")}`;
+    } else if (hasValidMax) {
+      price = `Up to ₹${range.max.toLocaleString("en-IN")}`;
+    }
+  }
+
+  const cleanRange =
+    hasValidMin || hasValidMax
+      ? {
+          min: hasValidMin ? range.min : 0,
+          max: hasValidMax ? range.max : range.min || 0,
+          currency: range.currency || "INR",
+        }
+      : undefined;
+
+  return { price, priceRange: cleanRange };
+}
+
+function buildProductRecord(data, products, existing = null) {
+  const name = (data.name || data.title || existing?.name || "").trim();
+  const slugSource =
+    data.slug !== undefined && data.slug.trim() !== ""
+      ? data.slug
+      : existing?.slug || name;
+  const slug = ensureUniqueSlug(slugSource, products, existing?.id ?? null);
+
+  const { images, mainImage } = normalizeImages(
+    data.images !== undefined ? data.images : existing?.images,
+    data.mainImage !== undefined ? data.mainImage : existing?.mainImage
+  );
+
+  const { price, priceRange } = normalizePricing(
+    data.price !== undefined ? data.price : existing?.price,
+    data.priceRange !== undefined ? data.priceRange : existing?.priceRange
+  );
+
+  const description = (
+    data.description !== undefined ? data.description : existing?.description || ""
+  ).trim();
+
+  const intro =
+    Array.isArray(data.intro) && data.intro.length > 0
+      ? data.intro
+      : existing?.intro && existing.intro.length > 0
+      ? existing.intro
+      : description
+      ? description.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
+      : [];
+
+  const featuresInput = data.details?.features ?? data.features;
+  const features = Array.isArray(featuresInput)
+    ? featuresInput.map((f) => String(f).trim()).filter(Boolean)
+    : existing?.details?.features;
+
+  const details =
+    data.details || features
+      ? {
+          lead: data.details?.lead || existing?.details?.lead || name,
+          paragraphs:
+            Array.isArray(data.details?.paragraphs) && data.details.paragraphs.length > 0
+              ? data.details.paragraphs
+              : existing?.details?.paragraphs || intro,
+          features: features || [],
+        }
+      : existing?.details;
+
+  const now = new Date().toISOString();
+
+  return {
+    ...(existing || {}),
+    ...data,
+    id: existing ? existing.id : products.length > 0 ? Math.max(...products.map((p) => Number(p.id) || 0)) + 1 : 1,
+    name,
+    slug,
+    category: (data.category ?? existing?.category ?? "Heritage Collection").trim() || "Heritage Collection",
+    subcategory: (data.subcategory ?? existing?.subcategory ?? "").trim(),
+    tagline: (data.tagline ?? existing?.tagline ?? "").trim(),
+    description,
+    period: (data.period ?? existing?.period ?? "To be confirmed").trim() || "To be confirmed",
+    material: (data.material ?? existing?.material ?? "To be confirmed").trim() || "To be confirmed",
+    origin: (data.origin ?? existing?.origin ?? "To be confirmed").trim() || "To be confirmed",
+    price,
+    ...(priceRange ? { priceRange } : {}),
+    mainImage,
+    images,
+    intro,
+    ...(details ? { details } : {}),
+    dimensions: {
+      length: data.dimensions?.length ?? existing?.dimensions?.length ?? "",
+      width: data.dimensions?.width ?? existing?.dimensions?.width ?? "",
+      height: data.dimensions?.height ?? existing?.dimensions?.height ?? "",
+    },
+    condition: data.condition ?? existing?.condition ?? "Good",
+    status: data.status ?? existing?.status ?? "in-stock",
+    featured: Boolean(data.featured ?? existing?.featured ?? false),
+    seo: {
+      metaTitle: data.seo?.metaTitle ?? existing?.seo?.metaTitle ?? "",
+      metaDescription: data.seo?.metaDescription ?? existing?.seo?.metaDescription ?? "",
+      keywords: data.seo?.keywords ?? existing?.seo?.keywords ?? "",
+      schema: data.seo?.schema ?? existing?.seo?.schema ?? "Product",
+    },
+    createdAt: existing?.createdAt || now,
+    updatedAt: now,
+  };
+}
+
 function loadProducts() {
   ensureDataDir();
   if (!fs.existsSync(PRODUCTS_FILE)) {
-    // Create default products
-    const defaultProducts = [
-      {
-        id: 1,
-        name: "The Marquee Dining Hall",
-        slug: "the-marquee-dining-hall",
-        category: "Heritage Furniture",
-        subcategory: "Event Dining",
-        tagline: "A Celebration of Gathering",
-        description: `Sample description for The Marquee Dining Hall. Replace this with the story of the piece—its character, craftsmanship, and the spaces it suits.
-
-Add a second paragraph here, or delete this line if one paragraph is enough.`,
-        period: "To be confirmed",
-        material: "Wood, species to be identified",
-        origin: "To be confirmed",
-        priceRange: {
-          min: 120000,
-          max: 350000,
-          currency: "INR",
-        },
-        mainImage: "/images/products/1.png",
-        images: [
-          "/images/products/1.png",
-          "/images/products/1.png",
-          "/images/products/1.png",
-          "/images/products/1.png",
-          "/images/products/1.png",
-          "/images/products/1.png",
-          "/images/products/1.png",
-        ],
-        dimensions: {
-          length: "To be confirmed",
-          width: "To be confirmed",
-          height: "To be confirmed",
-        },
-        condition: "Excellent",
-        status: "in-stock",
-        featured: true,
-        seo: {
-          metaTitle: "The Marquee Dining Hall - Heritage Furniture | Royale Treasure",
-          metaDescription: "Discover this exquisite heritage dining furniture piece. Handcrafted excellence with timeless appeal.",
-          keywords: "heritage furniture, dining hall, antique dining, handcrafted furniture",
-          schema: "Product",
-        },
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      },
-      {
-        id: 2,
-        name: "Golden Trinket Box",
-        slug: "golden-trinket-box",
-        category: "Decorative Objects",
-        subcategory: "Storage",
-        tagline: "Handcrafted elegance",
-        description: "Complete vintage jewelry collection",
-        period: "19th Century",
-        material: "Brass with golden inlays",
-        origin: "India",
-        priceRange: {
-          min: 15000,
-          max: 25000,
-          currency: "INR",
-        },
-        mainImage: "/images/products/2.png",
-        images: ["/images/products/2.png"],
-        dimensions: {
-          length: "30cm",
-          width: "20cm",
-          height: "15cm",
-        },
-        condition: "Good",
-        status: "in-stock",
-        featured: false,
-        seo: {
-          metaTitle: "Golden Trinket Box - Vintage Decorative Objects | Royale Treasure",
-          metaDescription: "Handcrafted brass trinket box with golden inlays from the 19th century. A perfect addition to any heritage collection.",
-          keywords: "vintage trinket box, brass box, decorative objects, antique storage",
-          schema: "Product",
-        },
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      },
-      {
-        id: 3,
-        name: "Royal Marble Sculpture",
-        slug: "royal-marble-sculpture",
-        category: "Art & Sculpture",
-        subcategory: "Marble",
-        tagline: "Limited edition",
-        description: "Limited edition marble sculpture",
-        period: "20th Century",
-        material: "Italian Marble",
-        origin: "Italy",
-        priceRange: {
-          min: 50000,
-          max: 100000,
-          currency: "INR",
-        },
-        mainImage: "/images/products/3.png",
-        images: ["/images/products/3.png"],
-        dimensions: {
-          length: "40cm",
-          width: "30cm",
-          height: "60cm",
-        },
-        condition: "Pristine",
-        status: "out-of-stock",
-        featured: true,
-        seo: {
-          metaTitle: "Royal Marble Sculpture - Italian Art | Royale Treasure",
-          metaDescription: "Exquisite Italian marble sculpture with pristine condition. A limited edition piece of refined artistry.",
-          keywords: "marble sculpture, Italian marble, art collection, limited edition",
-          schema: "Product",
-        },
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      },
-    ];
-    fs.writeFileSync(PRODUCTS_FILE, JSON.stringify(defaultProducts, null, 2));
-    return defaultProducts;
+    fs.writeFileSync(PRODUCTS_FILE, "[]");
+    return [];
   }
-  return JSON.parse(fs.readFileSync(PRODUCTS_FILE, "utf8"));
+
+  try {
+    const raw = fs.readFileSync(PRODUCTS_FILE, "utf8").trim();
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (err) {
+    console.error("Failed to read products.json:", err);
+    return [];
+  }
 }
 
-// Save products to file
 function saveProducts(products) {
   ensureDataDir();
   fs.writeFileSync(PRODUCTS_FILE, JSON.stringify(products, null, 2));
 }
 
 export const ProductModel = {
-  // Find product by id
   findById: (id) => {
-    const products = loadProducts();
-    return products.find((product) => product.id === id);
+    const numericId = Number(id);
+    if (!Number.isFinite(numericId)) return undefined;
+    return loadProducts().find((product) => Number(product.id) === numericId);
   },
 
-  // Find product by slug
   findBySlug: (slug) => {
     const products = loadProducts();
     return products.find((product) => product.slug === slug);
   },
 
-  // Get all products
   getAll: () => {
     return loadProducts();
   },
 
-  // Get featured products
   getFeatured: () => {
-    const products = loadProducts();
-    return products.filter((p) => p.featured);
+    return loadProducts().filter((p) => p.featured);
   },
 
-  // Get by category
   getByCategory: (category) => {
-    const products = loadProducts();
-    return products.filter((p) => p.category === category);
+    return loadProducts().filter((p) => p.category === category);
   },
 
-  // Create new product
+  getRelated: (slug, limit = 3) => {
+    const products = loadProducts();
+    const current = products.find((p) => p.slug === slug);
+    const others = products.filter((p) => p.slug !== slug);
+    if (!current) return others.slice(0, limit);
+
+    const sameCategory = others.filter((p) => p.category === current.category);
+    const remaining = others.filter((p) => p.category !== current.category);
+    return [...sameCategory, ...remaining].slice(0, limit);
+  },
+
   create: (productData) => {
     const products = loadProducts();
-    const newProduct = {
-      id: products.length > 0 ? Math.max(...products.map((p) => p.id)) + 1 : 1,
-      slug: productData.name
-        .toLowerCase()
-        .replace(/\s+/g, "-")
-        .replace(/[^\w-]/g, ""),
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      ...productData,
-    };
+    const newProduct = buildProductRecord(productData, products, null);
     products.push(newProduct);
     saveProducts(products);
     return newProduct;
   },
 
-  // Update product
   update: (id, updateData) => {
+    const numericId = Number(id);
     const products = loadProducts();
-    const index = products.findIndex((product) => product.id === id);
+    const index = products.findIndex((product) => Number(product.id) === numericId);
     if (index === -1) return null;
 
-    products[index] = {
-      ...products[index],
-      ...updateData,
-      updatedAt: new Date().toISOString(),
-    };
+    const updatedProduct = buildProductRecord(updateData, products, products[index]);
+    products[index] = updatedProduct;
     saveProducts(products);
-    return products[index];
+    return updatedProduct;
   },
 
-  // Delete product
   delete: (id) => {
+    const numericId = Number(id);
     const products = loadProducts();
-    const filtered = products.filter((product) => product.id !== id);
+    const filtered = products.filter((product) => Number(product.id) !== numericId);
+    if (filtered.length === products.length) return false;
     saveProducts(filtered);
     return true;
   },
 
-  // Get stats
   getStats: () => {
     const products = loadProducts();
     return {
       total: products.length,
       featured: products.filter((p) => p.featured).length,
-      categories: [...new Set(products.map((p) => p.category))],
+      categories: [...new Set(products.map((p) => p.category).filter(Boolean))],
     };
   },
 };

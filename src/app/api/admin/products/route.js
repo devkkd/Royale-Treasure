@@ -1,8 +1,8 @@
 import { productController } from "@/backend/controllers/productController";
 import { authController } from "@/backend/controllers/authController";
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 
-// Middleware to verify token
 function verifyToken(req) {
   const authHeader = req.headers.get("authorization");
   if (!authHeader?.startsWith("Bearer ")) {
@@ -11,7 +11,7 @@ function verifyToken(req) {
 
   const token = authHeader.substring(7);
   const result = authController.verifyToken(token);
-  
+
   if (result.error) {
     return { error: result.error, status: result.status };
   }
@@ -24,14 +24,13 @@ export async function GET(req) {
   try {
     const auth = verifyToken(req);
     if (auth.error) {
-      return NextResponse.json(
-        { message: auth.error },
-        { status: auth.status }
-      );
+      return NextResponse.json({ message: auth.error }, { status: auth.status });
     }
 
     const products = productController.getAllProducts();
-    return NextResponse.json(products);
+    return NextResponse.json(products, {
+      headers: { "Cache-Control": "no-store" },
+    });
   } catch (error) {
     console.error("Get products error:", error);
     return NextResponse.json(
@@ -46,10 +45,7 @@ export async function POST(req) {
   try {
     const auth = verifyToken(req);
     if (auth.error) {
-      return NextResponse.json(
-        { message: auth.error },
-        { status: auth.status }
-      );
+      return NextResponse.json({ message: auth.error }, { status: auth.status });
     }
 
     const body = await req.json();
@@ -61,6 +57,9 @@ export async function POST(req) {
         { status: result.status }
       );
     }
+
+    revalidatePath("/shop-heritage");
+    revalidatePath(`/shop-heritage/${result.slug}`);
 
     return NextResponse.json(result, { status: 201 });
   } catch (error) {

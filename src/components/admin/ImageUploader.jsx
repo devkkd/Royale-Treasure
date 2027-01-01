@@ -1,27 +1,44 @@
 "use client";
 
 import { useState } from "react";
-import { FiUpload, FiX, FiCheck, FiAlertCircle, FiTrash2 } from "react-icons/fi";
+import { FiUpload, FiCheck, FiAlertCircle, FiTrash2, FiPlus } from "react-icons/fi";
 
-export default function ImageUploader({ 
-  onImageUpload, 
+export default function ImageUploader({
+  onImageUpload,
   currentImage,
   mode = "single", // "single" or "multiple"
-  images = []
+  images = [],
 }) {
   const [uploading, setUploading] = useState(false);
   const [preview, setPreview] = useState(currentImage || null);
   const [error, setError] = useState("");
   const [uploadProgress, setUploadProgress] = useState(0);
+  const [manualUrl, setManualUrl] = useState("");
+
+  const uploadToLocalEndpoint = async (file, token) => {
+    const localForm = new FormData();
+    localForm.append("file", file);
+
+    const localRes = await fetch("/api/upload/local", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}` },
+      body: localForm,
+    });
+
+    if (!localRes.ok) {
+      const errData = await localRes.json().catch(() => ({}));
+      throw new Error(errData.error || "Local file upload failed");
+    }
+
+    const localData = await localRes.json();
+    return localData.url;
+  };
 
   const handleImageSelect = async (e) => {
     const fileList = e.target.files;
     if (!fileList || fileList.length === 0) return;
 
-    // For single mode, use first file. For multiple, use all files
     const filesToUpload = mode === "single" ? [fileList[0]] : Array.from(fileList);
-
-    // Validate files
     const validTypes = ["image/jpeg", "image/png", "image/webp"];
     const maxSize = 10 * 1024 * 1024; // 10MB
 
@@ -39,45 +56,35 @@ export default function ImageUploader({
 
     setUploading(true);
     setError("");
-    setUploadProgress(0);
+    setUploadProgress(5);
 
     try {
       const uploadedUrls = [];
+      const token = localStorage.getItem("adminToken");
 
-      // Upload each file
       for (let i = 0; i < filesToUpload.length; i++) {
         const file = filesToUpload[i];
-        const progressStart = (i / filesToUpload.length) * 70;
-        const progressEnd = ((i + 1) / filesToUpload.length) * 70;
+        const progressEnd = Math.round(((i + 1) / filesToUpload.length) * 90);
 
-        // 1. Get signed upload URL from our backend
-        const token = localStorage.getItem("adminToken");
         const uploadRes = await fetch("/api/upload", {
           method: "POST",
           headers: { Authorization: `Bearer ${token}` },
         });
 
         if (!uploadRes.ok) {
-          const data = await uploadRes.json();
-          throw new Error(data.error || "Failed to upload image");
+          const data = await uploadRes.json().catch(() => ({}));
+          throw new Error(data.error || "Failed to initialize upload");
         }
 
         const { uploadUrl, isLocalMode, accountHash } = await uploadRes.json();
-        setUploadProgress(progressStart + 10);
 
-        // 2. If local mode, use base64 (for development)
         if (isLocalMode) {
-          const base64 = await new Promise((resolve) => {
-            const reader = new FileReader();
-            reader.onload = (e) => resolve(e.target.result);
-            reader.readAsDataURL(file);
-          });
-          uploadedUrls.push(base64);
-          setUploadProgress(Math.min(progressEnd, 70));
+          const localUrl = await uploadToLocalEndpoint(file, token);
+          uploadedUrls.push(localUrl);
+          setUploadProgress(progressEnd);
           continue;
         }
 
-        // 3. If Cloudflare mode, upload directly
         const formData = new FormData();
         formData.append("file", file);
 
@@ -87,33 +94,52 @@ export default function ImageUploader({
         });
 
         if (!cfRes.ok) {
-          throw new Error("Upload to Cloudflare failed");
+          const localUrl = await uploadToLocalEndpoint(file, token);
+          uploadedUrls.push(localUrl);
+          setUploadProgress(progressEnd);
+          continue;
         }
 
         const result = await cfRes.json();
-        
-        // 4. Build image URL with account hash
-        const imageId = result.result.id || result.id;
+        const imageId = result.result?.id || result.id;
         const imageUrl = `https://imagedelivery.net/${accountHash}/${imageId}/content`;
-        
+
         uploadedUrls.push(imageUrl);
-        setUploadProgress(Math.min(progressEnd, 70));
+        setUploadProgress(progressEnd);
       }
 
-      // Call the callback with all uploaded URLs
-      onImageUpload(uploadedUrls);
-      setUploadProgress(100);
+      if (mode === "single") {
+        const firstUrl = uploadedUrls[0] || "";
+        setPreview(firstUrl);
+        onImageUpload(firstUrl);
+      } else {
+        onImageUpload([...(images || []), ...uploadedUrls]);
+      }
 
-      setTimeout(() => {
-        setUploadProgress(0);
-      }, 1000);
+      setUploadProgress(100);
+      setTimeout(() => setUploadProgress(0), 800);
     } catch (err) {
       console.error("Upload error:", err);
       setError(err.message || "Upload failed. Please try again.");
       setUploadProgress(0);
     } finally {
       setUploading(false);
+      e.target.value = "";
     }
+  };
+
+  const handleAddManualUrl = () => {
+    const trimmed = manualUrl.trim();
+    if (!trimmed) return;
+
+    if (mode === "single") {
+      setPreview(trimmed);
+      onImageUpload(trimmed);
+    } else {
+      onImageUpload([...(images || []), trimmed]);
+    }
+    setManualUrl("");
+    setError("");
   };
 
   return (
@@ -122,7 +148,7 @@ export default function ImageUploader({
         className="block text-sm font-semibold mb-3"
         style={{ color: "var(--color-royal-brown)" }}
       >
-        Product {mode === "single" ? "Image" : "Images"} 
+        Product {mode === "single" ? "Image" : "Images"}
         {mode === "multiple" && <span className="text-xs font-normal ml-1">(Multiple)</span>}
       </label>
 
@@ -131,13 +157,21 @@ export default function ImageUploader({
         <div className="mb-4">
           <div className="grid grid-cols-3 gap-2 md:grid-cols-4">
             {images.map((img, idx) => (
-              <div key={idx} className="relative group rounded-lg overflow-hidden border-2"
-                style={{ borderColor: "var(--color-royal-gold)" }}>
+              <div
+                key={`${img}-${idx}`}
+                className="relative group rounded-lg overflow-hidden border-2"
+                style={{ borderColor: "var(--color-royal-gold)" }}
+              >
                 <img
                   src={img}
                   alt={`Product image ${idx + 1}`}
                   className="w-full h-24 object-cover"
                 />
+                {idx === 0 && (
+                  <span className="absolute bottom-1 left-1 rounded bg-black/70 px-1.5 py-0.5 text-[10px] text-white">
+                    Cover
+                  </span>
+                )}
                 <button
                   type="button"
                   onClick={() => {
@@ -153,20 +187,18 @@ export default function ImageUploader({
             ))}
           </div>
           <p className="text-xs mt-2" style={{ color: "var(--color-royal-brown-mid)" }}>
-            {images.length} image{images.length !== 1 ? "s" : ""} uploaded
+            {images.length} image{images.length !== 1 ? "s" : ""} selected (first image is used as cover)
           </p>
         </div>
       )}
 
       {/* Image Preview (Single Mode) */}
       {mode === "single" && preview && (
-        <div className="relative mb-4 rounded-lg overflow-hidden border-2"
-          style={{ borderColor: "var(--color-royal-gold)" }}>
-          <img
-            src={preview}
-            alt="Preview"
-            className="w-full h-48 object-cover"
-          />
+        <div
+          className="relative mb-4 rounded-lg overflow-hidden border-2"
+          style={{ borderColor: "var(--color-royal-gold)" }}
+        >
+          <img src={preview} alt="Preview" className="w-full h-48 object-cover" />
           <div className="absolute top-2 right-2 bg-green-500 text-white p-2 rounded-full">
             <FiCheck size={20} />
           </div>
@@ -176,8 +208,10 @@ export default function ImageUploader({
       {/* Upload Progress */}
       {uploading && uploadProgress > 0 && (
         <div className="mb-4">
-          <div className="relative h-2 rounded-full overflow-hidden"
-            style={{ background: "var(--color-royal-border)" }}>
+          <div
+            className="relative h-2 rounded-full overflow-hidden"
+            style={{ background: "var(--color-royal-border)" }}
+          >
             <div
               className="h-full transition-all duration-300"
               style={{
@@ -186,8 +220,7 @@ export default function ImageUploader({
               }}
             />
           </div>
-          <p className="text-xs text-center mt-2"
-            style={{ color: "var(--color-royal-brown-mid)" }}>
+          <p className="text-xs text-center mt-2" style={{ color: "var(--color-royal-brown-mid)" }}>
             {uploadProgress}% uploading...
           </p>
         </div>
@@ -195,7 +228,7 @@ export default function ImageUploader({
 
       {/* Upload Area */}
       <div
-        className="relative border-2 border-dashed rounded-lg p-8 text-center transition hover:bg-gray-50 cursor-pointer group"
+        className="relative border-2 border-dashed rounded-lg p-6 text-center transition hover:bg-gray-50 cursor-pointer group"
         style={{
           borderColor: error ? "#ef4444" : "var(--color-royal-border)",
           background: error ? "rgba(239, 68, 68, 0.05)" : "transparent",
@@ -203,7 +236,7 @@ export default function ImageUploader({
       >
         <input
           type="file"
-          accept="image/*"
+          accept="image/jpeg,image/png,image/webp"
           onChange={handleImageSelect}
           disabled={uploading}
           multiple={mode === "multiple"}
@@ -213,10 +246,7 @@ export default function ImageUploader({
         <div>
           {uploading ? (
             <>
-              <div
-                className="text-3xl mb-2"
-                style={{ color: "var(--color-royal-gold)" }}
-              >
+              <div className="text-3xl mb-2" style={{ color: "var(--color-royal-gold)" }}>
                 ⏳
               </div>
               <p style={{ color: "var(--color-royal-brown)" }}>
@@ -225,54 +255,56 @@ export default function ImageUploader({
             </>
           ) : error ? (
             <>
-              <FiAlertCircle
-                size={32}
-                className="mx-auto mb-2"
-                style={{ color: "#ef4444" }}
-              />
+              <FiAlertCircle size={32} className="mx-auto mb-2" style={{ color: "#ef4444" }} />
               <p style={{ color: "#ef4444" }} className="font-semibold">
-                {error.includes("Cloudflare") ? "⚙️ " + error : error}
+                {error}
               </p>
-              <p
-                className="text-xs mt-1"
-                style={{ color: "var(--color-royal-brown-mid)" }}
-              >
-                {error.includes("not configured") 
-                  ? "Using development mode (base64)" 
-                  : "Click to try again"}
+              <p className="text-xs mt-1" style={{ color: "var(--color-royal-brown-mid)" }}>
+                Click to try again
               </p>
             </>
           ) : (
             <>
               <FiUpload
-                size={32}
+                size={28}
                 className="mx-auto mb-2 group-hover:scale-110 transition"
                 style={{ color: "var(--color-royal-gold)" }}
               />
-              <p
-                className="font-semibold"
-                style={{ color: "var(--color-royal-brown)" }}
-              >
+              <p className="font-semibold" style={{ color: "var(--color-royal-brown)" }}>
                 Click to upload {mode === "multiple" ? "images" : "image"}
               </p>
-              <p
-                className="text-xs mt-1"
-                style={{ color: "var(--color-royal-brown-mid)" }}
-              >
-                {mode === "multiple" 
+              <p className="text-xs mt-1" style={{ color: "var(--color-royal-brown-mid)" }}>
+                {mode === "multiple"
                   ? "JPEG, PNG, WebP • Max 10MB each • Select multiple files"
-                  : "JPEG, PNG, WebP • Max 10MB"
-                }
+                  : "JPEG, PNG, WebP • Max 10MB"}
               </p>
             </>
           )}
         </div>
       </div>
 
-      {/* Info */}
-      <p className="text-xs mt-3" style={{ color: "var(--color-royal-brown-mid)" }}>
-        💡 Images are uploaded to Cloudflare CDN for fast global delivery
-      </p>
+      {/* Optional Manual URL Input */}
+      <div className="mt-3 flex gap-2">
+        <input
+          type="text"
+          value={manualUrl}
+          onChange={(e) => setManualUrl(e.target.value)}
+          placeholder="Or paste image path/URL (e.g. /images/products/1.png)"
+          className="flex-1 px-3 py-2 text-xs rounded border focus:outline-none"
+          style={{ borderColor: "var(--color-royal-border)" }}
+          disabled={uploading}
+        />
+        <button
+          type="button"
+          onClick={handleAddManualUrl}
+          disabled={uploading || !manualUrl.trim()}
+          className="inline-flex items-center gap-1 px-3 py-2 rounded text-xs font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
+          style={{ background: "var(--color-royal)" }}
+        >
+          <FiPlus size={14} />
+          Add URL
+        </button>
+      </div>
     </div>
   );
 }

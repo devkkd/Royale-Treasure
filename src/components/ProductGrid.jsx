@@ -5,21 +5,30 @@ const LINE = "border-[#E8CFCB]"; // soft pink divider lines
 
 // ─── One product card (image, bold title, 2 meta lines) ──────────────────────
 export function ProductCard({ product }) {
-  // Handle both static (title, images) and admin (name, mainImage) formats
   const title = product.title || product.name;
-  const image = product.images?.[0] || product.mainImage;
-  const category = product.category || "Heritage";
-  const price = product.price || "Contact for price";
-  
+  const image = product.images?.[0] || product.mainImage || "";
+  const category = product.category || "Heritage Collection";
+  const subtitle =
+    product.tagline ||
+    product.description?.substring(0, 60) ||
+    product.price ||
+    "Heritage Piece";
+
   return (
     <Link href={`/shop-heritage/${product.slug}`} className="group block">
       <div className="aspect-[4/3] overflow-hidden bg-[#e9e2d8]">
-        <img
-          src={image}
-          alt={title}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-        />
+        {image ? (
+          <img
+            src={image}
+            alt={title}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center text-xs uppercase tracking-[0.1em] text-[#2b2b2b]/50">
+            No Image
+          </div>
+        )}
       </div>
 
       <h3
@@ -31,7 +40,7 @@ export function ProductCard({ product }) {
       <p className={`${T} mt-2 text-[clamp(10.5px,0.98vw,15px)] leading-[1.6] text-[#2b2b2b] lg:mt-[0.95vw]`}>
         {category}
         <br />
-        {product.tagline || product.description?.substring(0, 50) || "Heritage Piece"}
+        {subtitle}
       </p>
     </Link>
   );

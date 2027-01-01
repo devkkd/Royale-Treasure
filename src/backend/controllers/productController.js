@@ -2,26 +2,22 @@
 import { ProductModel } from "@/backend/models/Product";
 
 export const productController = {
-  // Get all products
   getAllProducts: () => {
     return ProductModel.getAll();
   },
 
-  // Get featured products
   getFeaturedProducts: () => {
     return ProductModel.getFeatured();
   },
 
-  // Get product by ID
   getProductById: (id) => {
-    const product = ProductModel.findById(parseInt(id));
+    const product = ProductModel.findById(id);
     if (!product) {
       return { error: "Product not found", status: 404 };
     }
     return product;
   },
 
-  // Get product by slug
   getProductBySlug: (slug) => {
     const product = ProductModel.findBySlug(slug);
     if (!product) {
@@ -30,42 +26,39 @@ export const productController = {
     return product;
   },
 
-  // Get by category
+  getRelatedProducts: (slug, limit = 3) => {
+    return ProductModel.getRelated(slug, limit);
+  },
+
   getProductsByCategory: (category) => {
     return ProductModel.getByCategory(category);
   },
 
-  // Create product
   createProduct: (productData) => {
-    if (!productData.name) {
+    const productName = (productData?.name || productData?.title || "").trim();
+    if (!productName) {
       return { error: "Product name is required", status: 400 };
     }
 
-    const newProduct = ProductModel.create(productData);
-    return newProduct;
+    return ProductModel.create({ ...productData, name: productName });
   },
 
-  // Update product
   updateProduct: (id, updateData) => {
-    const updated = ProductModel.update(parseInt(id), updateData);
+    const updated = ProductModel.update(id, updateData);
     if (!updated) {
       return { error: "Product not found", status: 404 };
     }
     return updated;
   },
 
-  // Delete product
   deleteProduct: (id) => {
-    const product = ProductModel.findById(parseInt(id));
-    if (!product) {
+    const deleted = ProductModel.delete(id);
+    if (!deleted) {
       return { error: "Product not found", status: 404 };
     }
-
-    ProductModel.delete(parseInt(id));
     return { message: "Product deleted successfully" };
   },
 
-  // Get product stats
   getProductStats: () => {
     return ProductModel.getStats();
   },

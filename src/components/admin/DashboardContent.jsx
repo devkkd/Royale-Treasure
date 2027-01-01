@@ -8,26 +8,30 @@ export default function DashboardContent({ user }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchProducts();
-  }, []);
+    let active = true;
+    const loadProducts = async () => {
+      try {
+        const token = localStorage.getItem("adminToken");
+        const res = await fetch("/api/admin/products", {
+          headers: { Authorization: `Bearer ${token}` },
+        });
 
-  const fetchProducts = async () => {
-    try {
-      const token = localStorage.getItem("adminToken");
-      const res = await fetch("/api/admin/products", {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-
-      if (res.ok) {
-        const data = await res.json();
-        setProducts(data);
+        if (res.ok && active) {
+          const data = await res.json();
+          setProducts(data);
+        }
+      } catch (err) {
+        console.error("Failed to fetch products");
+      } finally {
+        if (active) setLoading(false);
       }
-    } catch (err) {
-      console.error("Failed to fetch products");
-    } finally {
-      setLoading(false);
-    }
-  };
+    };
+
+    loadProducts();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <div>
@@ -39,7 +43,7 @@ export default function DashboardContent({ user }) {
           Dashboard
         </h1>
         <p style={{ color: "var(--color-royal-brown-mid)" }}>
-          Welcome back! Here's an overview of your products.
+          Welcome back! Here&apos;s an overview of your products.
         </p>
       </div>
 
@@ -160,8 +164,16 @@ function ProductStatusCard({ product }) {
             {product.description || "No description"}
           </p>
           <div className="text-sm" style={{ color: "var(--color-royal-brown)" }}>
-            <p>Price: ${product.price}</p>
-            <p>Stock: {product.stock} units</p>
+            <p>
+              Price:{" "}
+              {product.price ||
+                (product.priceRange?.min
+                  ? `₹${Number(product.priceRange.min).toLocaleString("en-IN")} - ₹${Number(
+                      product.priceRange.max || product.priceRange.min
+                    ).toLocaleString("en-IN")}`
+                  : "Contact for price")}
+            </p>
+            <p>Category: {product.category || "Heritage Collection"}</p>
           </div>
         </div>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import AdminLayout from "@/components/AdminLayout";
 import ProductModal from "@/components/admin/ProductModal";
@@ -15,11 +15,7 @@ export default function AdminProducts() {
   const [editingId, setEditingId] = useState(null);
   const [editingProduct, setEditingProduct] = useState(null);
 
-  useEffect(() => {
-    verifyAndFetch();
-  }, []);
-
-  const verifyAndFetch = async () => {
+  const verifyAndFetch = useCallback(async () => {
     const token = localStorage.getItem("adminToken");
     if (!token) {
       router.push("/admin/login");
@@ -53,7 +49,52 @@ export default function AdminProducts() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [router]);
+
+  useEffect(() => {
+    let active = true;
+    const loadInitial = async () => {
+      const token = localStorage.getItem("adminToken");
+      if (!token) {
+        router.push("/admin/login");
+        return;
+      }
+
+      try {
+        const verifyRes = await fetch("/api/admin/verify", {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+
+        if (!verifyRes.ok) {
+          localStorage.removeItem("adminToken");
+          router.push("/admin/login");
+          return;
+        }
+
+        const userData = await verifyRes.json();
+        if (!active) return;
+        setUser(userData.user);
+
+        const productsRes = await fetch("/api/admin/products", {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+
+        if (productsRes.ok && active) {
+          const data = await productsRes.json();
+          setProducts(data);
+        }
+      } catch (err) {
+        console.error("Error:", err);
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+
+    loadInitial();
+    return () => {
+      active = false;
+    };
+  }, [router]);
 
   const handleOpenModal = (product = null) => {
     if (product) {
@@ -92,12 +133,16 @@ export default function AdminProducts() {
       if (res.ok) {
         await verifyAndFetch();
         handleCloseModal();
+        return true;
       } else {
-        alert("Failed to save product");
+        const errData = await res.json().catch(() => ({}));
+        alert(errData.message || "Failed to save product");
+        return false;
       }
     } catch (err) {
       console.error("Error:", err);
       alert("Error saving product");
+      return false;
     }
   };
 
@@ -231,9 +276,12 @@ export default function AdminProducts() {
                     className="text-sm truncate"
                     style={{ color: "var(--color-royal-brown-mid)" }}
                   >
+                    {product.category || "Heritage Collection"} •{" "}
                     {product.price ||
-                      (product.priceRange
-                        ? `₹${product.priceRange.min.toLocaleString()} - ₹${product.priceRange.max.toLocaleString()}`
+                      (product.priceRange?.min
+                        ? `₹${Number(product.priceRange.min).toLocaleString("en-IN")} - ₹${Number(
+                            product.priceRange.max || product.priceRange.min
+                          ).toLocaleString("en-IN")}`
                         : "Price TBD")}
                   </p>
                   <p

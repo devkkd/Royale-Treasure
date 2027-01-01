@@ -1,9 +1,8 @@
 "use client";
 
-import { Fragment, useState, useEffect } from "react";
+import { Fragment, useState, useEffect, useCallback } from "react";
 import Reveal from "./Reveal";
 import ProductGrid from "./ProductGrid";
-import { products as staticProducts } from "@/data/products";
 
 const T = "font-['Times_New_Roman']";
 
@@ -22,51 +21,66 @@ const Lines = ({ lines }) =>
   ));
 
 export default function ShopHeritagePage() {
-  const [products, setProducts] = useState(staticProducts);
+  const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  useEffect(() => {
-    // Fetch from public API
-    const fetchProducts = async () => {
-      try {
-        console.log("Fetching products from /api/products");
-        const res = await fetch("/api/products", {
-          cache: "no-store",
-        });
-        
-        if (res.ok) {
-          const data = await res.json();
-          console.log("Fetched products:", data);
-          if (Array.isArray(data) && data.length > 0) {
-            setProducts(data);
-          }
-        } else {
-          console.log("API response not ok, status:", res.status);
-        }
-      } catch (err) {
-        console.error("Error fetching products:", err);
-      } finally {
-        setLoading(false);
+  const fetchProducts = useCallback(async () => {
+    try {
+      const res = await fetch("/api/products", {
+        cache: "no-store",
+      });
+
+      if (!res.ok) {
+        throw new Error(`Failed to load products (${res.status})`);
       }
-    };
 
-    fetchProducts();
+      const data = await res.json();
+      setProducts(Array.isArray(data) ? data : []);
+      setError("");
+    } catch (err) {
+      console.error("Error fetching products:", err);
+      setError("Unable to load heritage collection right now.");
+      setProducts([]);
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  if (loading) {
-    return (
-      <main className="relative w-full overflow-hidden pb-16 pt-18 lg:pb-[8vw] lg:pt-[13vw]">
-        <section className="px-6 text-center">
-          <p className={`${T} text-[clamp(11px,1.53vw,22px)] font-bold uppercase leading-[1.4] text-[#651A1A]`}>
-            Loading...
-          </p>
-        </section>
-      </main>
-    );
-  }
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/products", { cache: "no-store" })
+      .then((res) => {
+        if (!res.ok) throw new Error(`Failed to load products (${res.status})`);
+        return res.json();
+      })
+      .then((data) => {
+        if (cancelled) return;
+        setProducts(Array.isArray(data) ? data : []);
+        setError("");
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        console.error("Error fetching products:", err);
+        setError("Unable to load heritage collection right now.");
+        setProducts([]);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const handleRetry = () => {
+    setLoading(true);
+    setError("");
+    fetchProducts();
+  };
 
   return (
-    // pt = room for your fixed header (the Figma crop started below it) — tweak if needed
     <main className="relative w-full overflow-hidden pb-16 pt-18 lg:pb-[8vw] lg:pt-[13vw]">
       {/* ───────────── Intro ───────────── */}
       <section className="px-6 text-center">
@@ -99,11 +113,36 @@ export default function ShopHeritagePage() {
         </Reveal>
       </section>
 
-      {/* ───────────── Products (no category filter) ───────────── */}
+      {/* ───────────── Products ───────────── */}
       <section className="mt-10 px-4 sm:px-6 lg:mt-[5.2vw] lg:pl-[5.3%] lg:pr-[4.6%]">
-        <Reveal delay={120}>
-          <ProductGrid products={products} />
-        </Reveal>
+        {loading ? (
+          <div className="border-t border-[#E8CFCB] py-16 text-center">
+            <p className={`${T} text-[clamp(13px,1.2vw,18px)] uppercase tracking-[0.08em] text-[#651A1A]`}>
+              Loading Heritage Collection...
+            </p>
+          </div>
+        ) : error ? (
+          <div className="border-t border-[#E8CFCB] py-16 text-center">
+            <p className={`${T} text-[clamp(13px,1.2vw,18px)] text-[#651A1A]`}>{error}</p>
+            <button
+              type="button"
+              onClick={handleRetry}
+              className={`${T} mt-4 border border-[#651A1A] px-6 py-2 text-xs uppercase tracking-[0.1em] text-[#651A1A] transition hover:bg-[#651A1A] hover:text-white`}
+            >
+              Try Again
+            </button>
+          </div>
+        ) : products.length === 0 ? (
+          <div className="border-t border-[#E8CFCB] py-16 text-center">
+            <p className={`${T} text-[clamp(14px,1.3vw,20px)] text-[#2b2b2b]`}>
+              No heritage pieces available at the moment.
+            </p>
+          </div>
+        ) : (
+          <Reveal delay={120}>
+            <ProductGrid products={products} />
+          </Reveal>
+        )}
       </section>
     </main>
   );

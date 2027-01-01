@@ -1,8 +1,8 @@
 import { productController } from "@/backend/controllers/productController";
 import { authController } from "@/backend/controllers/authController";
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 
-// Middleware to verify token
 function verifyToken(req) {
   const authHeader = req.headers.get("authorization");
   if (!authHeader?.startsWith("Bearer ")) {
@@ -11,7 +11,7 @@ function verifyToken(req) {
 
   const token = authHeader.substring(7);
   const result = authController.verifyToken(token);
-  
+
   if (result.error) {
     return { error: result.error, status: result.status };
   }
@@ -23,13 +23,10 @@ function verifyToken(req) {
 export async function GET(req, { params }) {
   try {
     const { id } = await params;
-    
+
     const auth = verifyToken(req);
     if (auth.error) {
-      return NextResponse.json(
-        { message: auth.error },
-        { status: auth.status }
-      );
+      return NextResponse.json({ message: auth.error }, { status: auth.status });
     }
 
     const result = productController.getProductById(id);
@@ -55,13 +52,10 @@ export async function GET(req, { params }) {
 export async function PUT(req, { params }) {
   try {
     const { id } = await params;
-    
+
     const auth = verifyToken(req);
     if (auth.error) {
-      return NextResponse.json(
-        { message: auth.error },
-        { status: auth.status }
-      );
+      return NextResponse.json({ message: auth.error }, { status: auth.status });
     }
 
     const body = await req.json();
@@ -73,6 +67,9 @@ export async function PUT(req, { params }) {
         { status: result.status }
       );
     }
+
+    revalidatePath("/shop-heritage");
+    revalidatePath(`/shop-heritage/${result.slug}`);
 
     return NextResponse.json(result);
   } catch (error) {
@@ -88,15 +85,13 @@ export async function PUT(req, { params }) {
 export async function DELETE(req, { params }) {
   try {
     const { id } = await params;
-    
+
     const auth = verifyToken(req);
     if (auth.error) {
-      return NextResponse.json(
-        { message: auth.error },
-        { status: auth.status }
-      );
+      return NextResponse.json({ message: auth.error }, { status: auth.status });
     }
 
+    const existing = productController.getProductById(id);
     const result = productController.deleteProduct(id);
 
     if (result.error) {
@@ -104,6 +99,11 @@ export async function DELETE(req, { params }) {
         { message: result.error },
         { status: result.status }
       );
+    }
+
+    revalidatePath("/shop-heritage");
+    if (existing?.slug) {
+      revalidatePath(`/shop-heritage/${existing.slug}`);
     }
 
     return NextResponse.json(result);
