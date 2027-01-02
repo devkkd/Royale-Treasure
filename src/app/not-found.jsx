@@ -9,7 +9,7 @@ const ORANGE = "text-[#B5651D]";
 export default function NotFound() {
   return (
     <main
-      className="relative mt-5 w-full overflow-hidden flex flex-col items-center justify-center px-6 text-center"
+      className="relative mt-30 w-full overflow-hidden flex flex-col items-center justify-center px-6 text-center"
       style={{
         backgroundImage: "url('/images/backgroud.png')",
         backgroundRepeat: "repeat",

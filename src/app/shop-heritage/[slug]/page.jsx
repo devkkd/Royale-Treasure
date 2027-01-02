@@ -1,7 +1,11 @@
 import { notFound } from "next/navigation";
 import ProductDetail from "@/components/ProductDetail";
 import { productController } from "@/backend/controllers/productController";
-import { getProductMetadata, getProductSchema } from "@/lib/seo";
+import {
+  getProductBreadcrumbSchema,
+  getProductMetadata,
+  getProductSchema,
+} from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -74,6 +78,7 @@ export default async function Page({ params }) {
   const related = await productController.getRelatedProducts(slug, 3);
   const transformedProduct = transformProduct(product);
   const schema = getProductSchema(product);
+  const breadcrumbSchema = getProductBreadcrumbSchema(product);
 
   return (
     <>
@@ -81,6 +86,12 @@ export default async function Page({ params }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      )}
+      {breadcrumbSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
         />
       )}
       <ProductDetail product={transformedProduct} related={related} />

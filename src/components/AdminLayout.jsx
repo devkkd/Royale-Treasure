@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { FiMenu, FiX, FiLogOut, FiHome, FiPackage, FiShoppingCart, FiUsers, FiSettings } from "react-icons/fi";
+import { FiMenu, FiX, FiLogOut, FiHome, FiPackage, FiFileText, FiUsers } from "react-icons/fi";
 
 export default function AdminLayout({ children, user }) {
   const router = useRouter();
@@ -17,6 +17,7 @@ export default function AdminLayout({ children, user }) {
   const menuItems = [
     { label: "Dashboard", icon: FiHome, href: "/admin/dashboard" },
     { label: "Products", icon: FiPackage, href: "/admin/products" },
+    { label: "Blogs", icon: FiFileText, href: "/admin/blogs" },
     { label: "Admins", icon: FiUsers, href: "/admin/users" },
     // { label: "Orders", icon: FiShoppingCart, href: "/admin/orders" },
     // { label: "Settings", icon: FiSettings, href: "/admin/settings" },

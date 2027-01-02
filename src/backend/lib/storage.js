@@ -176,10 +176,11 @@ async function blobReadJson(pathname) {
 }
 
 const LOCAL_PRODUCTS_FILE = path.join(process.cwd(), "data", "products.json");
+const LOCAL_BLOGS_FILE = path.join(process.cwd(), "data", "blogs.json");
 
-export async function readLocalProductsFile() {
+async function readLocalJsonArray(filePath) {
   try {
-    const raw = (await fs.readFile(LOCAL_PRODUCTS_FILE, "utf8")).trim();
+    const raw = (await fs.readFile(filePath, "utf8")).trim();
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed : [];
@@ -188,19 +189,19 @@ export async function readLocalProductsFile() {
   }
 }
 
-async function writeLocalProductsFile(products) {
-  await fs.mkdir(path.dirname(LOCAL_PRODUCTS_FILE), { recursive: true });
-  await fs.writeFile(LOCAL_PRODUCTS_FILE, JSON.stringify(products, null, 2));
+async function writeLocalJsonArray(filePath, items) {
+  await fs.mkdir(path.dirname(filePath), { recursive: true });
+  await fs.writeFile(filePath, JSON.stringify(items, null, 2));
 }
 
-export async function readProductsStore() {
+async function readJsonStore(blobKey, localFilePath) {
   if (isBlobConfigured()) {
     try {
-      const remote = await blobReadJson("data/products.json");
+      const remote = await blobReadJson(blobKey);
       if (Array.isArray(remote)) return remote;
-      const seed = await readLocalProductsFile();
+      const seed = await readLocalJsonArray(localFilePath);
       if (seed.length > 0) {
-        await blobPut("data/products.json", JSON.stringify(seed, null, 2), "application/json", {
+        await blobPut(blobKey, JSON.stringify(seed, null, 2), "application/json", {
           randomSuffix: false,
           allowOverwrite: true,
         }).catch((err) => console.warn("Blob seed warning:", err.message));
@@ -213,14 +214,14 @@ export async function readProductsStore() {
 
   if (isR2Configured()) {
     try {
-      const res = await r2Request("GET", "data/products.json");
+      const res = await r2Request("GET", blobKey);
       if (res.ok) {
         const parsed = await res.json();
         if (Array.isArray(parsed)) return parsed;
       } else if (res.status === 404) {
-        const seed = await readLocalProductsFile();
+        const seed = await readLocalJsonArray(localFilePath);
         if (seed.length > 0) {
-          await r2Request("PUT", "data/products.json", JSON.stringify(seed, null, 2), "application/json").catch(() => {});
+          await r2Request("PUT", blobKey, JSON.stringify(seed, null, 2), "application/json").catch(() => {});
         }
         return seed;
       }
@@ -229,19 +230,19 @@ export async function readProductsStore() {
     }
   }
 
-  return readLocalProductsFile();
+  return readLocalJsonArray(localFilePath);
 }
 
-export async function writeProductsStore(products) {
+async function writeJsonStore(blobKey, localFilePath, items, resourceLabel = "records") {
   const remoteErrors = [];
 
   if (isBlobConfigured()) {
     try {
-      await blobPut("data/products.json", JSON.stringify(products, null, 2), "application/json", {
+      await blobPut(blobKey, JSON.stringify(items, null, 2), "application/json", {
         randomSuffix: false,
         allowOverwrite: true,
       });
-      await writeLocalProductsFile(products).catch(() => {});
+      await writeLocalJsonArray(localFilePath, items).catch(() => {});
       return;
     } catch (err) {
       remoteErrors.push(`Vercel Blob: ${err.message}`);
@@ -250,9 +251,9 @@ export async function writeProductsStore(products) {
 
   if (isR2Configured()) {
     try {
-      const res = await r2Request("PUT", "data/products.json", JSON.stringify(products, null, 2), "application/json");
+      const res = await r2Request("PUT", blobKey, JSON.stringify(items, null, 2), "application/json");
       if (res.ok) {
-        await writeLocalProductsFile(products).catch(() => {});
+        await writeLocalJsonArray(localFilePath, items).catch(() => {});
         return;
       }
       const errText = await res.text().catch(() => "");
@@ -263,18 +264,42 @@ export async function writeProductsStore(products) {
   }
 
   try {
-    await writeLocalProductsFile(products);
+    await writeLocalJsonArray(localFilePath, items);
     return;
   } catch (err) {
     if (err.code === "EROFS" || err.code === "EACCES" || isVercelEnv()) {
       const detail = remoteErrors.length > 0 ? ` (${remoteErrors.join("; ")})` : "";
       throw new StorageConfigError(
-        `Vercel filesystem is read-only. Configure MONGODB_URI (MongoDB Atlas) or Vercel Blob / Cloudflare R2 in Vercel Environment Variables to save products${detail}.`,
+        `Vercel filesystem is read-only. Configure MONGODB_URI (MongoDB Atlas) or Vercel Blob / Cloudflare R2 in Vercel Environment Variables to save ${resourceLabel}${detail}.`,
         503
       );
     }
     throw err;
   }
+}
+
+export async function readLocalProductsFile() {
+  return readLocalJsonArray(LOCAL_PRODUCTS_FILE);
+}
+
+export async function readProductsStore() {
+  return readJsonStore("data/products.json", LOCAL_PRODUCTS_FILE);
+}
+
+export async function writeProductsStore(products) {
+  return writeJsonStore("data/products.json", LOCAL_PRODUCTS_FILE, products, "products");
+}
+
+export async function readLocalBlogsFile() {
+  return readLocalJsonArray(LOCAL_BLOGS_FILE);
+}
+
+export async function readBlogsStore() {
+  return readJsonStore("data/blogs.json", LOCAL_BLOGS_FILE);
+}
+
+export async function writeBlogsStore(blogs) {
+  return writeJsonStore("data/blogs.json", LOCAL_BLOGS_FILE, blogs, "blogs");
 }
 
 export async function saveMongoImage({ buffer, filename, contentType }) {

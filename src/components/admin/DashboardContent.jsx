@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { FiTrendingUp, FiPackage, FiAlertCircle, FiCheckCircle } from "react-icons/fi";
+import { FiPackage, FiAlertCircle, FiCheckCircle, FiFileText } from "react-icons/fi";
 
 export default function DashboardContent({ user }) {
   const [products, setProducts] = useState([]);
+  const [blogsCount, setBlogsCount] = useState(0);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -12,16 +13,25 @@ export default function DashboardContent({ user }) {
     const loadProducts = async () => {
       try {
         const token = localStorage.getItem("adminToken");
-        const res = await fetch("/api/admin/products", {
-          headers: { Authorization: `Bearer ${token}` },
-        });
+        const [prodRes, blogRes] = await Promise.all([
+          fetch("/api/admin/products", {
+            headers: { Authorization: `Bearer ${token}` },
+          }),
+          fetch("/api/admin/blogs", {
+            headers: { Authorization: `Bearer ${token}` },
+          }),
+        ]);
 
-        if (res.ok && active) {
-          const data = await res.json();
-          setProducts(data);
+        if (prodRes.ok && active) {
+          const data = await prodRes.json();
+          setProducts(Array.isArray(data) ? data : []);
+        }
+        if (blogRes.ok && active) {
+          const blogsData = await blogRes.json();
+          setBlogsCount(Array.isArray(blogsData) ? blogsData.length : 0);
         }
       } catch (err) {
-        console.error("Failed to fetch products");
+        console.error("Failed to fetch dashboard data", err);
       } finally {
         if (active) setLoading(false);
       }
@@ -97,7 +107,7 @@ export default function DashboardContent({ user }) {
         >
           Quick Stats
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
           <StatCard
             title="Total Products"
             value={products.length}
@@ -112,6 +122,11 @@ export default function DashboardContent({ user }) {
             title="Out of Stock"
             value={products.filter((p) => p.status === "out-of-stock").length}
             icon={FiAlertCircle}
+          />
+          <StatCard
+            title="Blog Posts"
+            value={blogsCount}
+            icon={FiFileText}
           />
         </div>
       </div>
@@ -164,16 +179,8 @@ function ProductStatusCard({ product }) {
             {product.description || "No description"}
           </p>
           <div className="text-sm" style={{ color: "var(--color-royale-brown)" }}>
-            <p>
-              Price:{" "}
-              {product.price ||
-                (product.priceRange?.min
-                  ? `₹${Number(product.priceRange.min).toLocaleString("en-IN")} - ₹${Number(
-                    product.priceRange.max || product.priceRange.min
-                  ).toLocaleString("en-IN")}`
-                  : "Contact for price")}
-            </p>
             <p>Category: {product.category || "Heritage Collection"}</p>
+            {product.origin ? <p>Origin: {product.origin}</p> : null}
           </div>
         </div>
 

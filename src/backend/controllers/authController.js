@@ -1,6 +1,7 @@
 // Auth Controller - Business logic
 import { AdminModel, verifyPassword } from "@/backend/models/Admin";
 import { ProductModel } from "@/backend/models/Product";
+import { isMongoConnectionError } from "@/backend/lib/mongodb";
 import jwt from "jsonwebtoken";
 
 const SECRET_KEY = process.env.JWT_SECRET || "your-secret-key-change-in-production";
@@ -40,10 +41,15 @@ export const authController = {
 
   // Verify token
   verifyToken: async (token) => {
+    let decoded;
     try {
-      const decoded = jwt.verify(token, SECRET_KEY);
-      const admin = await AdminModel.findById(decoded.id);
+      decoded = jwt.verify(token, SECRET_KEY);
+    } catch {
+      return { error: "Invalid token", status: 401 };
+    }
 
+    try {
+      const admin = await AdminModel.findById(decoded.id);
       if (!admin) {
         return { error: "Admin not found", status: 401 };
       }
@@ -55,8 +61,15 @@ export const authController = {
           email: admin.email,
         },
       };
-    } catch {
-      return { error: "Invalid token", status: 401 };
+    } catch (err) {
+      if (isMongoConnectionError(err)) {
+        return {
+          error:
+            "MongoDB Atlas connection failed: add 0.0.0.0/0 in Atlas Network Access.",
+          status: 503,
+        };
+      }
+      throw err;
     }
   },
 

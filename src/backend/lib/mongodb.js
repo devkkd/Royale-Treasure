@@ -25,11 +25,30 @@ async function ensureIndexes(db) {
       db.collection("products").createIndex({ slug: 1 }, { unique: true }),
       db.collection("admins").createIndex({ id: 1 }, { unique: true }),
       db.collection("admins").createIndex({ email: 1 }, { unique: true }),
+      db.collection("blogs").createIndex({ id: 1 }, { unique: true }),
+      db.collection("blogs").createIndex({ slug: 1 }, { unique: true }),
     ]);
     globalForMongo._rtMongoIndexesReady = true;
   } catch (err) {
     console.warn("MongoDB index creation warning:", err.message);
   }
+}
+
+export function isMongoConnectionError(err) {
+  const name = err?.name || "";
+  const msg = err?.message || "";
+  const code = err?.code || "";
+  return (
+    name.includes("MongoServerSelectionError") ||
+    name.includes("MongoNetworkError") ||
+    code === "ECONNREFUSED" ||
+    code === "ENOTFOUND" ||
+    code === "ETIMEDOUT" ||
+    code === "EAI_AGAIN" ||
+    msg.includes("tlsv1 alert") ||
+    msg.includes("querySrv") ||
+    msg.includes("Server selection timed out")
+  );
 }
 
 export async function getMongoDb() {
@@ -48,11 +67,25 @@ export async function getMongoDb() {
       serverSelectionTimeoutMS: 8000,
     });
     globalForMongo._rtMongoUri = uri;
-    globalForMongo._rtMongoClientPromise = client.connect();
+    globalForMongo._rtMongoIndexesReady = false;
+    globalForMongo._rtMongoClientPromise = client.connect().catch((err) => {
+      // Clear cached promise on failure so next request retries cleanly
+      globalForMongo._rtMongoClientPromise = null;
+      globalForMongo._rtMongoIndexesReady = false;
+      throw err;
+    });
   }
 
-  const client = await globalForMongo._rtMongoClientPromise;
-  const db = client.db(getDbName());
-  await ensureIndexes(db);
-  return db;
+  try {
+    const client = await globalForMongo._rtMongoClientPromise;
+    const db = client.db(getDbName());
+    await ensureIndexes(db);
+    return db;
+  } catch (err) {
+    if (isMongoConnectionError(err)) {
+      globalForMongo._rtMongoClientPromise = null;
+      globalForMongo._rtMongoIndexesReady = false;
+    }
+    throw err;
+  }
 }

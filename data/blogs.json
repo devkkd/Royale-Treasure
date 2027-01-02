@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "title": "Preserving Living Heritage: The Philosophy Behind Restoring Rajasthan's Forts & Havelis",
+    "slug": "preserving-living-heritage-restoring-rajasthans-forts-and-havelis",
+    "category": "Heritage Restoration",
+    "author": "Vikramaditya Singh Bijoliya",
+    "excerpt": "True architectural restoration respects the soul of lime plaster, hand-carved stone, and weathered timber while preparing historic spaces to welcome modern life.",
+    "content": "## Listening to the Architecture First\nEvery historic fort and haveli in Rajasthan carries decades of monsoon seasons, footsteps, and artisan memory embedded within its walls. Before a single chisel or brush touches a surface, restoration begins with quiet observation — understanding traditional lime-mortar breathability, natural pigments, and timber joinery.\n\n## Craftsmanship Over Replacement\nReplacing aged stone or hand-forged iron with modern industrial substitutes erases the patina that gives a heritage property its unmistakable presence. Our Jaipur atelier works alongside multigenerational stone carvers, thikri glass artisans, and timber restorers so repaired sections age gracefully alongside centuries-old originals.\n\n> Heritage is not something to keep frozen behind glass — it thrives when spaces are lived in, gathered around, and experienced with reverence.\n\n## Preparing Historic Spaces for Modern Hospitality\nWhether converting an ancestral haveli into an intimate boutique hotel or reviving a ceremonial courtyard for cultural gatherings, modern comfort and acoustic or climate sensibility are woven discreetly behind traditional facades.",
+    "coverImage": "/images/products/2.webp",
+    "images": ["/images/products/2.webp"],
+    "tags": ["Heritage Restoration", "Jaipur", "Haveli Architecture", "Hospitality Design"],
+    "readTime": "4 min read",
+    "status": "published",
+    "featured": true,
+    "publishedAt": "2027-01-01T09:00:00.000Z",
+    "seo": {
+      "metaTitle": "Restoring Rajasthan Forts & Havelis | Royale Treasure",
+      "metaDescription": "Discover how Royale Treasure preserves historic Jaipur havelis and forts with traditional lime plaster, stone craft, and hospitality-ready restoration.",
+      "keywords": "heritage restoration jaipur, haveli restoration rajasthan, fort restoration india, royale treasure",
+      "schema": "BlogPosting",
+      "customSchema": ""
+    },
+    "createdAt": "2027-01-01T09:00:00.000Z",
+    "updatedAt": "2027-01-01T09:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "title": "Curating Antiques & Bespoke Timber Pieces for Characterful Hospitality Spaces",
+    "slug": "curating-antiques-and-bespoke-timber-for-hospitality-spaces",
+    "category": "Curation & Interiors",
+    "author": "Padmini Kumari",
+    "excerpt": "How seasoned hardwood furniture, stained glass accents, and provenance-rich artefacts anchor memorable lobbies, dining rooms, and private suites.",
+    "content": "## Objects That Anchor a Room's Story\nGuests remember atmosphere long after they check out. A weathered railway-sleeper dining table, an intricately turned colonnade column, or jewel-toned stained glass catching late-afternoon light immediately grounds a hospitality interior in authenticity.\n\n## Balancing Patina with Practical Durability\nCurating antiques for hotels, resorts, and lodges requires both aesthetic discernment and technical care:\n- Inspecting timber grain, structural joinery, and seasoned moisture stability.\n- Finishing tabletops with natural, hand-rubbed oils and waxes suited to regular dining use.\n- Pairing statement heritage focal pieces with quiet, tactile textiles that let craftsmanship breathe.\n\n## Bespoke Sourcing from Jaipur to Worldwide Destinations\nFrom jungle lodges in Bandhavgarh and Kanha to heritage palaces across Rajasthan and private residences overseas, every Royale Treasure commission is tailored to the architecture and story of its destination.",
+    "coverImage": "/images/products/3.webp",
+    "images": ["/images/products/3.webp"],
+    "tags": ["Antique Curation", "Timber Furniture", "Boutique Hotels", "Interior Design"],
+    "readTime": "3 min read",
+    "status": "published",
+    "featured": false,
+    "publishedAt": "2027-01-01T11:30:00.000Z",
+    "seo": {
+      "metaTitle": "Curating Antiques for Hospitality Spaces | Royale Treasure",
+      "metaDescription": "Learn how curated antiques, seasoned hardwood furniture, and artisanal craft elevate luxury hotels, resorts, and residences from Jaipur.",
+      "keywords": "antique curation jaipur, luxury hotel furniture india, heritage interior design, royale treasure",
+      "schema": "Article",
+      "customSchema": ""
+    },
+    "createdAt": "2027-01-01T11:30:00.000Z",
+    "updatedAt": "2027-01-01T11:30:00.000Z"
+  }
+]

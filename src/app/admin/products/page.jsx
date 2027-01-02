@@ -364,13 +364,8 @@ export default function AdminProducts() {
                     className="text-sm truncate"
                     style={{ color: "var(--color-royale-brown-mid)" }}
                   >
-                    {product.category || "Heritage Collection"} •{" "}
-                    {product.price ||
-                      (product.priceRange?.min
-                        ? `₹${Number(product.priceRange.min).toLocaleString("en-IN")} - ₹${Number(
-                          product.priceRange.max || product.priceRange.min
-                        ).toLocaleString("en-IN")}`
-                        : "Price TBD")}
+                    {product.category || "Heritage Collection"}
+                    {product.origin ? ` • ${product.origin}` : ""}
                   </p>
                   <p
                     className="text-xs mt-1"

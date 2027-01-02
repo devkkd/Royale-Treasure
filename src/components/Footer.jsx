@@ -35,6 +35,7 @@ const mainLinks = [
   { label: "Royale Treasure", href: "/" },
   { label: "Legacy", href: "/legacy" },
   { label: "Services", href: "/services" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact Us", href: "/contact-us" },
   { label: "Begin Conversation", href: "/begin-conversation" },
 ];

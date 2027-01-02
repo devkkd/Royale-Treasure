@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { FiX, FiSave, FiAlertCircle } from "react-icons/fi";
+import { FiX, FiSave, FiAlertCircle, FiCode, FiRefreshCw } from "react-icons/fi";
 import ImageUploader from "./ImageUploader";
+import { buildAutoProductSeo, getProductSchema } from "@/lib/seo";
 
 function buildInitialFormData(initialData, isEditing) {
   if (isEditing && initialData) {
@@ -26,12 +27,6 @@ function buildInitialFormData(initialData, isEditing) {
       period: initialData.period || "",
       material: initialData.material || "",
       origin: initialData.origin || "",
-      price: initialData.price || "",
-      priceRange: {
-        min: initialData.priceRange?.min ?? "",
-        max: initialData.priceRange?.max ?? "",
-        currency: initialData.priceRange?.currency || "INR",
-      },
       featuresText: existingFeatures,
       mainImage: initialData.mainImage || existingImages[0] || "",
       images: existingImages,
@@ -57,8 +52,6 @@ function buildInitialFormData(initialData, isEditing) {
     period: "",
     material: "",
     origin: "",
-    price: "",
-    priceRange: { min: "", max: "", currency: "INR" },
     featuresText: "",
     mainImage: "",
     images: [],
@@ -92,6 +85,28 @@ function ProductModalContent({
   );
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
+  const [showSchemaPreview, setShowSchemaPreview] = useState(false);
+
+  const handleAutoGenerateSeo = () => {
+    const generated = buildAutoProductSeo({
+      ...formData,
+      seo: { schema: formData.seo?.schema || "Product" },
+    });
+    setFormData((prev) => ({
+      ...prev,
+      seo: {
+        metaTitle: generated.metaTitle,
+        metaDescription: generated.metaDescription,
+        keywords: generated.keywords,
+        schema: generated.schema,
+      },
+    }));
+  };
+
+  const liveSchemaPreview = getProductSchema({
+    ...formData,
+    id: initialData?.id || "new",
+  });
 
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -101,12 +116,6 @@ function ProductModalContent({
       setFormData((prev) => ({
         ...prev,
         dimensions: { ...prev.dimensions, [field]: value },
-      }));
-    } else if (name.startsWith("priceRange.")) {
-      const field = name.split(".")[1];
-      setFormData((prev) => ({
-        ...prev,
-        priceRange: { ...prev.priceRange, [field]: value },
       }));
     } else if (name.startsWith("seo.")) {
       const field = name.split(".")[1];
@@ -157,15 +166,6 @@ function ProductModalContent({
       period: formData.period.trim(),
       material: formData.material.trim(),
       origin: formData.origin.trim(),
-      price: formData.price.trim(),
-      priceRange:
-        formData.priceRange.min !== "" || formData.priceRange.max !== ""
-          ? {
-            min: formData.priceRange.min !== "" ? Number(formData.priceRange.min) : "",
-            max: formData.priceRange.max !== "" ? Number(formData.priceRange.max) : "",
-            currency: "INR",
-          }
-          : undefined,
       mainImage: formData.images[0] || formData.mainImage || "",
       images: formData.images,
       dimensions: formData.dimensions,
@@ -317,66 +317,6 @@ function ProductModalContent({
                 value={formData.slug}
                 onChange={handleInputChange}
                 placeholder="e.g., marquee-dining-hall"
-                className="w-full px-4 py-2 rounded border focus:outline-none transition"
-                style={{ borderColor: "var(--color-royale-border)" }}
-                disabled={loading}
-              />
-            </div>
-          </div>
-
-          {/* Price Section */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-            <div>
-              <label
-                className="block text-sm font-semibold mb-2"
-                style={{ color: "var(--color-royale-brown)" }}
-              >
-                Display Price
-              </label>
-              <input
-                type="text"
-                name="price"
-                value={formData.price}
-                onChange={handleInputChange}
-                placeholder="e.g., ₹80,000 - ₹2,50,000"
-                className="w-full px-4 py-2 rounded border focus:outline-none transition"
-                style={{ borderColor: "var(--color-royale-border)" }}
-                disabled={loading}
-              />
-            </div>
-
-            <div>
-              <label
-                className="block text-sm font-semibold mb-2"
-                style={{ color: "var(--color-royale-brown)" }}
-              >
-                Min Price (₹)
-              </label>
-              <input
-                type="number"
-                name="priceRange.min"
-                value={formData.priceRange.min}
-                onChange={handleInputChange}
-                placeholder="e.g., 80000"
-                className="w-full px-4 py-2 rounded border focus:outline-none transition"
-                style={{ borderColor: "var(--color-royale-border)" }}
-                disabled={loading}
-              />
-            </div>
-
-            <div>
-              <label
-                className="block text-sm font-semibold mb-2"
-                style={{ color: "var(--color-royale-brown)" }}
-              >
-                Max Price (₹)
-              </label>
-              <input
-                type="number"
-                name="priceRange.max"
-                value={formData.priceRange.max}
-                onChange={handleInputChange}
-                placeholder="e.g., 250000"
                 className="w-full px-4 py-2 rounded border focus:outline-none transition"
                 style={{ borderColor: "var(--color-royale-border)" }}
                 disabled={loading}
@@ -654,12 +594,68 @@ function ProductModalContent({
             </label>
           </div>
 
-          {/* SEO Section */}
+          {/* SEO & Auto Schema Section */}
           <div className="mb-8">
-            <h3 className="text-lg font-semibold mb-4" style={{ color: "var(--color-royale)" }}>
-              SEO Settings (Optional)
-            </h3>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 className="text-lg font-semibold" style={{ color: "var(--color-royale)" }}>
+                  SEO &amp; Auto Schema
+                </h3>
+                <p className="text-xs" style={{ color: "var(--color-royale-brown-mid)" }}>
+                  Blank fields are auto-generated on save along with Schema.org JSON-LD.
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleAutoGenerateSeo}
+                  disabled={loading}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold border transition hover:bg-gray-100"
+                  style={{
+                    color: "var(--color-royale)",
+                    borderColor: "var(--color-royale-border)",
+                  }}
+                >
+                  <FiRefreshCw size={13} />
+                  Auto-Fill SEO
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowSchemaPreview((s) => !s)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold border transition hover:bg-gray-100"
+                  style={{
+                    color: "var(--color-royale-brown)",
+                    borderColor: "var(--color-royale-border)",
+                  }}
+                >
+                  <FiCode size={13} />
+                  {showSchemaPreview ? "Hide Schema" : "Preview Schema"}
+                </button>
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 gap-4">
+              <div>
+                <label
+                  className="block text-sm font-semibold mb-2"
+                  style={{ color: "var(--color-royale-brown)" }}
+                >
+                  Schema.org Type
+                </label>
+                <select
+                  name="seo.schema"
+                  value={formData.seo?.schema || "Product"}
+                  onChange={handleInputChange}
+                  className="w-full px-4 py-2 rounded border focus:outline-none transition"
+                  style={{ borderColor: "var(--color-royale-border)" }}
+                  disabled={loading}
+                >
+                  <option value="Product">Product (Recommended)</option>
+                  <option value="IndividualProduct">IndividualProduct (One-of-a-kind Antique)</option>
+                  <option value="VisualArtwork">VisualArtwork (Sculpture / Art Piece)</option>
+                </select>
+              </div>
+
               <div>
                 <label
                   className="block text-sm font-semibold mb-2"
@@ -672,7 +668,7 @@ function ProductModalContent({
                   name="seo.metaTitle"
                   value={formData.seo?.metaTitle || ""}
                   onChange={handleInputChange}
-                  placeholder="e.g., Marquee Dining Hall - Heritage Furniture | royale Treasure"
+                  placeholder="Auto-generated from product name if left blank"
                   className="w-full px-4 py-2 rounded border focus:outline-none transition"
                   style={{ borderColor: "var(--color-royale-border)" }}
                   disabled={loading}
@@ -694,7 +690,7 @@ function ProductModalContent({
                   name="seo.metaDescription"
                   value={formData.seo?.metaDescription || ""}
                   onChange={handleInputChange}
-                  placeholder="e.g., Discover this exquisite heritage dining furniture piece."
+                  placeholder="Auto-generated from tagline and description if left blank"
                   rows="3"
                   className="w-full px-4 py-2 rounded border focus:outline-none transition"
                   style={{ borderColor: "var(--color-royale-border)" }}
@@ -718,12 +714,23 @@ function ProductModalContent({
                   name="seo.keywords"
                   value={formData.seo?.keywords || ""}
                   onChange={handleInputChange}
-                  placeholder="e.g., heritage furniture, dining hall, antique, handcrafted"
+                  placeholder="Auto-generated from category, material & origin if left blank"
                   className="w-full px-4 py-2 rounded border focus:outline-none transition"
                   style={{ borderColor: "var(--color-royale-border)" }}
                   disabled={loading}
                 />
               </div>
+
+              {showSchemaPreview && (
+                <div>
+                  <p className="text-xs font-semibold mb-1.5" style={{ color: "var(--color-royale-brown)" }}>
+                    Auto JSON-LD Schema Preview
+                  </p>
+                  <pre className="max-h-56 overflow-auto rounded border border-[#d4c4b0] bg-white p-3 text-[11px] leading-relaxed text-[#2b2b2b]">
+                    {JSON.stringify(liveSchemaPreview, null, 2)}
+                  </pre>
+                </div>
+              )}
             </div>
           </div>
 

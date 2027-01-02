@@ -17,8 +17,6 @@ function toCardSummary(p) {
     slug: p.slug,
     category: p.category || "Heritage Collection",
     tagline: p.tagline || "",
-    price: p.price || "",
-    priceRange: p.priceRange,
     mainImage: cover,
     images: cover ? [cover] : [],
     status: p.status || "in-stock",

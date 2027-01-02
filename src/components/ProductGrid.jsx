@@ -11,7 +11,6 @@ export function ProductCard({ product }) {
   const subtitle =
     product.tagline ||
     product.description?.substring(0, 60) ||
-    product.price ||
     "Heritage Piece";
 
   return (

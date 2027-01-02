@@ -79,28 +79,9 @@ const Fact = ({ label, value }) => (
   </p>
 );
 
-function formatPrice(p) {
-  if (p.price && typeof p.price === "string" && p.price.trim()) {
-    return p.price;
-  }
-  const min = Number(p.priceRange?.min);
-  const max = Number(p.priceRange?.max);
-  if (Number.isFinite(min) && min > 0 && Number.isFinite(max) && max > 0) {
-    return `₹${min.toLocaleString("en-IN")} - ₹${max.toLocaleString("en-IN")}`;
-  }
-  if (Number.isFinite(min) && min > 0) {
-    return `₹${min.toLocaleString("en-IN")}`;
-  }
-  if (Number.isFinite(max) && max > 0) {
-    return `Up to ₹${max.toLocaleString("en-IN")}`;
-  }
-  return "Contact for price";
-}
-
 // ═══════════════════════════════════════════════════════════════════════════════
 export default function ProductDetail({ product: p, related = [] }) {
   const title = p.title || p.name;
-  const price = formatPrice(p);
   const enquiryHref = `/begin-conversation?product=${encodeURIComponent(title)}`;
 
   const introParagraphs =
@@ -139,13 +120,6 @@ export default function ProductDetail({ product: p, related = [] }) {
               <Fact label="Material" value={p.material || "To be confirmed"} />
               <Fact label="Origin" value={p.origin || "To be confirmed"} />
             </div>
-
-            <p className={`${T} mt-4 text-[clamp(12px,1.35vw,20px)] font-bold leading-[1.4] text-[#2b2b2b] lg:mt-[1.2vw]`}>
-              Estimated Price Range:
-            </p>
-            <p className={`${T} mt-1 text-[clamp(13px,1.45vw,22px)] font-bold leading-[1.4] text-[#2b2b2b] lg:mt-[0.4vw]`}>
-              {price}
-            </p>
 
             <Link
               href={enquiryHref}

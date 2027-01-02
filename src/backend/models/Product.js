@@ -1,10 +1,15 @@
 // Product Model - MongoDB Atlas primary store with JSON/Blob/R2 fallback
-import { getMongoDb, isMongoConfigured } from "@/backend/lib/mongodb";
+import {
+  getMongoDb,
+  isMongoConfigured,
+  isMongoConnectionError,
+} from "@/backend/lib/mongodb";
 import {
   readLocalProductsFile,
   readProductsStore,
   writeProductsStore,
 } from "@/backend/lib/storage";
+import { buildAutoProductSeo } from "@/lib/seo";
 
 function slugify(value = "") {
   return value
@@ -49,48 +54,6 @@ function normalizeImages(imagesInput, mainImageInput) {
   return { images: list, mainImage };
 }
 
-function normalizePricing(priceInput, priceRangeInput) {
-  const range =
-    priceRangeInput && typeof priceRangeInput === "object"
-      ? {
-          min:
-            priceRangeInput.min !== undefined && priceRangeInput.min !== ""
-              ? Number(priceRangeInput.min)
-              : null,
-          max:
-            priceRangeInput.max !== undefined && priceRangeInput.max !== ""
-              ? Number(priceRangeInput.max)
-              : null,
-          currency: priceRangeInput.currency || "INR",
-        }
-      : null;
-
-  const hasValidMin = range && Number.isFinite(range.min) && range.min > 0;
-  const hasValidMax = range && Number.isFinite(range.max) && range.max > 0;
-
-  let price = typeof priceInput === "string" ? priceInput.trim() : "";
-  if (!price) {
-    if (hasValidMin && hasValidMax) {
-      price = `₹${range.min.toLocaleString("en-IN")} - ₹${range.max.toLocaleString("en-IN")}`;
-    } else if (hasValidMin) {
-      price = `₹${range.min.toLocaleString("en-IN")}`;
-    } else if (hasValidMax) {
-      price = `Up to ₹${range.max.toLocaleString("en-IN")}`;
-    }
-  }
-
-  const cleanRange =
-    hasValidMin || hasValidMax
-      ? {
-          min: hasValidMin ? range.min : 0,
-          max: hasValidMax ? range.max : range.min || 0,
-          currency: range.currency || "INR",
-        }
-      : undefined;
-
-  return { price, priceRange: cleanRange };
-}
-
 function buildProductRecord(data, products, existing = null) {
   const name = (data.name || data.title || existing?.name || "").trim();
   const slugSource =
@@ -102,11 +65,6 @@ function buildProductRecord(data, products, existing = null) {
   const { images, mainImage } = normalizeImages(
     data.images !== undefined ? data.images : existing?.images,
     data.mainImage !== undefined ? data.mainImage : existing?.mainImage
-  );
-
-  const { price, priceRange } = normalizePricing(
-    data.price !== undefined ? data.price : existing?.price,
-    data.priceRange !== undefined ? data.priceRange : existing?.priceRange
   );
 
   const description = (
@@ -151,15 +109,16 @@ function buildProductRecord(data, products, existing = null) {
       : existing?.details;
 
   const now = new Date().toISOString();
+  const nextId = existing
+    ? existing.id
+    : products.length > 0
+    ? Math.max(...products.map((p) => Number(p.id) || 0)) + 1
+    : 1;
 
-  return {
+  const baseRecord = {
     ...(existing || {}),
     ...data,
-    id: existing
-      ? existing.id
-      : products.length > 0
-      ? Math.max(...products.map((p) => Number(p.id) || 0)) + 1
-      : 1,
+    id: nextId,
     name,
     slug,
     category:
@@ -177,8 +136,6 @@ function buildProductRecord(data, products, existing = null) {
     origin:
       (data.origin ?? existing?.origin ?? "To be confirmed").trim() ||
       "To be confirmed",
-    price,
-    ...(priceRange ? { priceRange } : {}),
     mainImage,
     images,
     intro,
@@ -199,6 +156,14 @@ function buildProductRecord(data, products, existing = null) {
     },
     createdAt: existing?.createdAt || now,
     updatedAt: now,
+  };
+
+  delete baseRecord.price;
+  delete baseRecord.priceRange;
+
+  return {
+    ...baseRecord,
+    seo: buildAutoProductSeo(baseRecord),
   };
 }
 
@@ -223,8 +188,13 @@ export const ProductModel = {
     if (!Number.isFinite(numericId)) return undefined;
 
     if (isMongoConfigured()) {
-      const col = await getProductsCollection();
-      return col.findOne({ id: numericId }, { projection: { _id: 0 } });
+      try {
+        const col = await getProductsCollection();
+        return await col.findOne({ id: numericId }, { projection: { _id: 0, price: 0, priceRange: 0 } });
+      } catch (err) {
+        if (!isMongoConnectionError(err)) throw err;
+        console.warn("MongoDB unavailable in findById, falling back:", err.message);
+      }
     }
 
     const products = await readProductsStore();
@@ -233,8 +203,13 @@ export const ProductModel = {
 
   findBySlug: async (slug) => {
     if (isMongoConfigured()) {
-      const col = await getProductsCollection();
-      return col.findOne({ slug }, { projection: { _id: 0 } });
+      try {
+        const col = await getProductsCollection();
+        return await col.findOne({ slug }, { projection: { _id: 0, price: 0, priceRange: 0 } });
+      } catch (err) {
+        if (!isMongoConnectionError(err)) throw err;
+        console.warn("MongoDB unavailable in findBySlug, falling back:", err.message);
+      }
     }
 
     const products = await readProductsStore();
@@ -243,8 +218,13 @@ export const ProductModel = {
 
   getAll: async () => {
     if (isMongoConfigured()) {
-      const col = await getProductsCollection();
-      return col.find({}, { projection: { _id: 0 } }).sort({ id: 1 }).toArray();
+      try {
+        const col = await getProductsCollection();
+        return await col.find({}, { projection: { _id: 0, price: 0, priceRange: 0 } }).sort({ id: 1 }).toArray();
+      } catch (err) {
+        if (!isMongoConnectionError(err)) throw err;
+        console.warn("MongoDB unavailable in getAll, falling back:", err.message);
+      }
     }
 
     return readProductsStore();
@@ -252,11 +232,16 @@ export const ProductModel = {
 
   getFeatured: async () => {
     if (isMongoConfigured()) {
-      const col = await getProductsCollection();
-      return col
-        .find({ featured: true }, { projection: { _id: 0 } })
-        .sort({ id: 1 })
-        .toArray();
+      try {
+        const col = await getProductsCollection();
+        return await col
+          .find({ featured: true }, { projection: { _id: 0, price: 0, priceRange: 0 } })
+          .sort({ id: 1 })
+          .toArray();
+      } catch (err) {
+        if (!isMongoConnectionError(err)) throw err;
+        console.warn("MongoDB unavailable in getFeatured, falling back:", err.message);
+      }
     }
 
     const products = await readProductsStore();
@@ -265,11 +250,16 @@ export const ProductModel = {
 
   getByCategory: async (category) => {
     if (isMongoConfigured()) {
-      const col = await getProductsCollection();
-      return col
-        .find({ category }, { projection: { _id: 0 } })
-        .sort({ id: 1 })
-        .toArray();
+      try {
+        const col = await getProductsCollection();
+        return await col
+          .find({ category }, { projection: { _id: 0, price: 0, priceRange: 0 } })
+          .sort({ id: 1 })
+          .toArray();
+      } catch (err) {
+        if (!isMongoConnectionError(err)) throw err;
+        console.warn("MongoDB unavailable in getByCategory, falling back:", err.message);
+      }
     }
 
     const products = await readProductsStore();

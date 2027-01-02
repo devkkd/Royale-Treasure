@@ -1,13 +1,13 @@
 import ShopHeritagePage from "@/components/ShopHeritagePage";
 import { productController } from "@/backend/controllers/productController";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, getShopCollectionSchema } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
 export const metadata = buildPageMetadata({
   title: "Heritage & Antique Furniture in Jaipur | Royale Treasure",
   description:
-    "Source statement heritage furniture and artefacts for hotels, restaurants and private residences. Curated in Jaipur. Enquire for price and delivery.",
+    "Source statement heritage furniture and artefacts for hotels, restaurants and private residences. Curated in Jaipur. Enquire for curation and delivery.",
   path: "/shop-heritage",
   keywords:
     "heritage furniture jaipur, antique furniture india, bespoke dining table, stained glass furniture, royale treasure",
@@ -23,8 +23,6 @@ function toCardProduct(p) {
     slug: p.slug,
     category: p.category || "Heritage Collection",
     tagline: p.tagline || "",
-    price: p.price || "",
-    priceRange: p.priceRange,
     mainImage: cover,
     images: cover ? [cover] : [],
     status: p.status || "in-stock",
@@ -34,6 +32,15 @@ function toCardProduct(p) {
 export default async function Page() {
   const allProducts = await productController.getAllProducts();
   const cardProducts = (Array.isArray(allProducts) ? allProducts : []).map(toCardProduct);
+  const collectionSchema = getShopCollectionSchema(cardProducts);
 
-  return <ShopHeritagePage initialProducts={cardProducts} />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
+      />
+      <ShopHeritagePage initialProducts={cardProducts} />
+    </>
+  );
 }

@@ -25,7 +25,6 @@ export const products = [
     period: "To be confirmed",
     material: "Wood; species to be identified",
     origin: "To be confirmed",
-    price: "₹80,000 - ₹2,50,000",
     images: [
       "/images/products/1.webp",
     ],
@@ -98,7 +97,6 @@ export const products = [
     period: "Heritage Inspired | Restored & Curated",
     material: "Seasoned hardwood with hand-finished patina",
     origin: "Jaipur, Rajasthan, India",
-    price: "₹1,20,000 - ₹3,50,000",
     images: [
       "/images/products/2.webp",
     ],
@@ -161,7 +159,6 @@ export const products = [
     period: "Heritage Inspired | Restored Timber & Glass",
     material: "Hand-carved hardwood and artisanal stained glass",
     origin: "Jaipur, Rajasthan, India",
-    price: "₹95,000 - ₹2,80,000",
     images: [
       "/images/products/3.webp",
     ],
