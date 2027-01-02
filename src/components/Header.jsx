@@ -20,7 +20,7 @@ const rightLinks = [
   // { label: "Services", href: "/services", slide: null },
   { label: "Legacy", href: "/legacy", slide: null },
   { label: "Founding Team", href: "/founding-team", slide: null },
-  { label: "Blog", href: "/blog", slide: null },
+  // { label: "Blog", href: "/blog", slide: null },
   { label: "Visit", href: "/contact-us", slide: null },
 ];
 
