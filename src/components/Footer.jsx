@@ -143,7 +143,7 @@ export default function Footer() {
       {/* ── 3. Link columns — Desktop grid / Mobile accordion ── */}
 
       {/* Desktop */}
-      <div className="hidden md:grid grid-cols-3 gap-y-0 px-[7.07%] pb-[1.55vw] pt-[1.55vw]">
+      <div className="hidden md:grid grid-cols-3 mx-30 text-center gap-y-0 pb-[1.55vw] pt-[1.55vw]">
         {/* col 1 - Main Links */}
         <ul className={`${sans} text-[clamp(10px,1vw,14px)] uppercase leading-[1.5] text-[#2b2b2b]`}>
           {mainLinks.map((l) => (
