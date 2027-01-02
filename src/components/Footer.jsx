@@ -32,12 +32,14 @@ const A = ({ href, children }) => (
 );
 
 const mainLinks = [
-  { label: "Royale Treasure", href: "/" },
+  { label: "Story", href: "#story" },
+  { label: "Collection", href: "#collection" },
+  { label: "Spaces", href: "#spaces" },
+  { label: "What We Do", href: "#what-we-do" },
+  { label: "Shop Heritage", href: "/shop-heritage" },
   { label: "Legacy", href: "/legacy" },
-  { label: "Services", href: "/services" },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact Us", href: "/contact-us" },
-  { label: "Begin Conversation", href: "/begin-conversation" },
+  { label: "Founding Team", href: "/founding-team" },
+  { label: "Visit", href: "/contact-us" },
 ];
 
 const services = [
@@ -141,35 +143,23 @@ export default function Footer() {
       {/* ── 3. Link columns — Desktop grid / Mobile accordion ── */}
 
       {/* Desktop */}
-      <div className="hidden md:grid grid-cols-4 gap-y-0 px-[7.07%] pb-[1.55vw] pt-[1.55vw]">
-        {/* col 1 */}
+      <div className="hidden md:grid grid-cols-3 gap-y-0 px-[7.07%] pb-[1.55vw] pt-[1.55vw]">
+        {/* col 1 - Main Links */}
         <ul className={`${sans} text-[clamp(10px,1vw,14px)] uppercase leading-[1.5] text-[#2b2b2b]`}>
           {mainLinks.map((l) => (
             <li key={l.label}><A href={l.href}>{l.label}</A></li>
           ))}
         </ul>
 
-        {/* col 2 */}
-        <div>
-          <p className={smallBold}><A href="/services">Services</A></p>
-          <ul className={small}>
-            {services.map((s) => (
-              <li key={s.href}><A href={s.href}>{s.label}</A></li>
-            ))}
-          </ul>
-        </div>
-
-        {/* col 3 */}
+        {/* col 2 - Locations */}
         <div>
           <p className={smallBold}>Showroom</p>
           <p className={small}><Lines lines={["5 Jacob Road, Civil Lines\u00A0 Jaipur,", "Rajasthan India"]} /></p>
           <p className={`${smallBold} mt-[1.35vw]`}>Design Studio</p>
           <p className={small}><Lines lines={["A 131, First Floor, Ram Lane No. 4", "Jaipur, India"]} /></p>
-          {/* <p className={`${smallBold} mt-[1.35vw]`}>O'D Gulabee Jaipur</p>
-          <p className={small}><Lines lines={["The Kanota Courtyard\u00A0 Narain", "Niwas, Jaipur"]} /></p> */}
         </div>
 
-        {/* col 4 */}
+        {/* col 3 - Contact */}
         <div>
           <p className={smallBold}>Get in Touch</p>
           <p className={small}>
@@ -178,7 +168,6 @@ export default function Footer() {
             <A href="tel:+911414035354">0141 4035354</A>
           </p>
           <p className={`${small} mt-[1.35vw]`}>
-            {/* <A href="mailto:info@royaletreasure.com">info@royaletreasure.com</A><br /> */}
             <A href="mailto:theroyaleindia@gmail.com">theroyaleindia@gmail.com</A>
           </p>
           <p className={`${small} mt-[1.35vw]`}>
@@ -198,14 +187,6 @@ export default function Footer() {
           </ul>
         </MobileAccordion>
 
-        <MobileAccordion title="Services">
-          <ul className={`${small} flex flex-col gap-2`}>
-            {services.map((s) => (
-              <li key={s.href}><A href={s.href}>{s.label}</A></li>
-            ))}
-          </ul>
-        </MobileAccordion>
-
         <MobileAccordion title="Locations">
           <div className={`${small} flex flex-col gap-3`}>
             <div>
@@ -216,10 +197,6 @@ export default function Footer() {
               <p className="font-bold text-[#1f1f1f]">Design Studio</p>
               <p>A 131, First Floor, Ram Lane No. 4, Jaipur, India</p>
             </div>
-            {/* <div>
-              <p className="font-bold text-[#1f1f1f]">O'D Gulabee Jaipur</p>
-              <p>The Kanota Courtyard, Narain Niwas, Jaipur</p>
-            </div> */}
           </div>
         </MobileAccordion>
 
@@ -227,7 +204,6 @@ export default function Footer() {
           <div className={`${small} flex flex-col gap-2`}>
             <A href="tel:+919829065354">+91 9829065354</A>
             <A href="tel:+919413345495">+91 9413345495</A>
-            {/* <A href="mailto:info@royaletreasure.com">info@royaletreasure.com</A> */}
             <A href="mailto:theroyaleindia@gmail.com">theroyaleindia@gmail.com</A>
             <A href="https://www.royaletreasure.com">www.royaletreasure.com</A>
           </div>
